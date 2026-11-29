@@ -75,7 +75,7 @@ for c, who in inside.items():
 # 4-layer stack and pours
 dr = brd.find(".//designrules")
 ls = dr.find("param[@name='layerSetup']").get("value") if dr is not None else None
-if ls != "(1*2*15*16)": err.append("layer setup is %s" % ls)
+if ls != "(1*(2*15)*16)": err.append("layer setup is %s" % ls)
 pl = {(sg.get("name"), pg.get("layer")) for sg in brd.find(".//signals") for pg in sg.iter("polygon")}
 if pl != {("+5V", "1"), ("GND", "16")}: err.append("pours wrong: %s" % pl)
 # J1 on the top edge, port headers on the bottom edge, no JTAG parts

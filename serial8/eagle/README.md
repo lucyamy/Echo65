@@ -30,10 +30,10 @@
 | 15 | Route15 | signals |
 | 16 | Bottom | GND pour over the whole board |
 
-The board's design rules set `layerSetup = (1*2*15*16)`. All parts are through-hole, so every +5V
+The board's design rules set `layerSetup = (1*(2*15)*16)`. All parts are through-hole, so every +5V
 and GND pin joins its pour through a thermal relief, and no power tracks are needed. If Eagle
 reports problems with the design rules, load your usual `.dru` file and set Layers to
-`(1*2*15*16)`.
+`(1*(2*15)*16)`.
 
 ## Sheets
 1. Bus connector J1, card CPLD U5 (JTAG disabled), data buffer U6, pull-ups R2-R3
@@ -71,7 +71,7 @@ This is a first placement, meant to be adjusted while routing.
 
 `check_brd.py`:
 * The board's parts, packages, values and connections exactly match the schematic.
-* The layer setup is `(1*2*15*16)`, with a +5V pour on Top and a GND pour on Bottom.
+* The layer setup is `(1*(2*15)*16)`, with a +5V pour on Top and a GND pour on Bottom.
 * J1 is on the top edge and no JTAG parts remain.
 * Every pad is on the board, at least 0.5 mm from the edge.
 * Every pair of pads, across all parts, has at least 0.4 mm of copper gap.

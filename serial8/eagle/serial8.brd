@@ -427,7 +427,7 @@
 </classes>
 <designrules name="echo65-4layer">
 <description>4 layers: Top +5V pour, Route2 and Route15 signals, Bottom GND pour</description>
-<param name="layerSetup" value="(1*2*15*16)"/>
+<param name="layerSetup" value="(1*(2*15)*16)"/>
 </designrules>
 <elements>
 <element name="C1" library="echo65" package="C-0.2" value="100nF" x="13.9" y="36.33"/>
