@@ -1,3 +1,4 @@
 sim
 sim*
 *.vcd
+__pycache__/
