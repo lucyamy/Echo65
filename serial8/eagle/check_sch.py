@@ -86,6 +86,9 @@ for m in re.finditer(r"(input|output|inout)\s+(?:wire|reg)?\s*(\[(\d+):0\])?\s*(
         if not nm: continue
         if m.group(3): ports |= {"%s[%d]" % (nm, i) for i in range(int(m.group(3)) + 1)}
         else: ports.add(nm)
+for jp in ("14", "23", "62", "71"):
+    if jp in pad_net["U5"]: err.append("JTAG pin %s is connected" % jp)
+if "MAX7000_ENABLE_JTAG_BST_SUPPORT OFF" not in open("s8glue65_pins.tcl").read(): err.append("JTAG not disabled in tcl")
 if set(tcl.values()) != ports: err.append("tcl/Verilog port mismatch: %s" % (set(tcl.values()) ^ ports))
 for p, sig in tcl.items():
     if p not in pad_net["U5"]: err.append("CPLD pin %s (%s) not wired" % (p, sig))

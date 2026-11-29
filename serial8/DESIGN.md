@@ -129,12 +129,24 @@ that, but don't read LSR immediately after RBR.
 | U7 | 74ACT244 (DIP-20, socketed) | clock buffer (1 gate drives all 4 UARTs); unused inputs tied to GND |
 | U8-U11 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
-| J1 | 2x40 right-angle pin header (101.6 mm) | bus connector on the 102.87 mm edge (pinout provisional) |
+| J1 | 2x40 right-angle pin header (101.6 mm) | bus connector on the top 102.87 mm edge (pinout provisional) |
 | J3-J6 | 2x3 pin headers | one per port: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 and 6 GND |
-| J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
-| R1, R2 | 33 Ω | clock series resistors |
-| R3, R4 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
+| R1 | 33 Ω | clock series resistor |
+| R2, R3 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
 | C | 100 nF per IC, **inside each chip's socket** (4 inside the CPLD socket); 2 x 10 µF bulk; per MAX3232: 0.1 µF (C1) and 3 x 0.47 µF pump caps | Use open-frame/open-centre sockets and small, low-profile caps that fit under the chip |
+
+## CPLD programming (no JTAG)
+JTAG is turned off in the CPLD (`MAX7000_ENABLE_JTAG_BST_SUPPORT OFF` in `eagle/s8glue65_pins.tcl`),
+and the board has no JTAG header. Program the EPM7128S in a device programmer with a PLCC-84
+adapter, then fit it in its socket. Note that a MAX 7000S chip programmed with JTAG disabled can't
+later be reprogrammed through JTAG, only in a programmer, which suits a socketed chip.
+
+## Board
+* 102.87 x 100.33 mm, **4 layers**: Top = +5V pour, two inner layers (Route2, Route15) for signals,
+  Bottom = GND pour. All parts are through-hole, so power and ground pins connect straight to the
+  pours through thermal reliefs and need no routing.
+* J1 runs along the **top** edge; the port headers J3-J6 are on the bottom edge.
+* Eagle files, placement and checks: `eagle/README.md`.
 
 ## Logic levels: important
 At 5 V the TL16C750 inputs need **at least 3.5 V for a high** (0.7 x VCC). Every UART input here is
@@ -193,7 +205,7 @@ This matches TI's reference connection (datasheet Fig. 20).
 | `cs_n[3:0]` | out | UART n /CS2 |
 | `intrpt[3:0]`, `out2_n[3:0]` | in | UART n INTRPT, /OUT2 |
 
-That is 49 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. The exact pin numbers are in `eagle/s8glue65_pins.tcl`, generated with the schematic. If you're short of pins,
+That is 49 pins. JTAG is disabled, so all 64 I/O pins are usable; pins 14, 23, 62 and 71 (the JTAG pins) are left free. The exact pin numbers are in `eagle/s8glue65_pins.tcl`, generated with the schematic. If you're short of pins,
 `a[15:7]` can be replaced by a single card-select line from your system decoder.
 
 ## Serial connectors

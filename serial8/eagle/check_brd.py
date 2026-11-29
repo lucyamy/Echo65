@@ -50,7 +50,8 @@ box = {}
 for n, e in el.items():
     hx, hy = BODY[e.get("package")]
     if e.get("rot") in ("R90", "R270"): hx, hy = hy, hx
-    cx, cy = float(e.get("x")), float(e.get("y")) + OFFS.get(e.get("package"), 0)
+    off = OFFS.get(e.get("package"), 0) * (-1 if e.get("rot") == "R180" else 1)
+    cx, cy = float(e.get("x")), float(e.get("y")) + off
     box[n] = (cx - hx, cy - hy, cx + hx, cy + hy)
     if box[n][0] < 0 or box[n][1] < 0 or box[n][2] > W or box[n][3] > H: err.append("%s body off the board" % n)
 # decoupling caps: the generator's INSIDE table is the intent; read it from the generator
@@ -71,6 +72,16 @@ for c, who in inside.items():
     o = [p for p in pads if p[0] == who]; cp = [p for p in pads if p[0] == c]
     x0, x1 = min(p[2] for p in o), max(p[2] for p in o); y0, y1 = min(p[3] for p in o), max(p[3] for p in o)
     if not all(x0 < p[2] < x1 and y0 < p[3] < y1 for p in cp): err.append("%s not inside %s" % (c, who))
+# 4-layer stack and pours
+dr = brd.find(".//designrules")
+ls = dr.find("param[@name='layerSetup']").get("value") if dr is not None else None
+if ls != "(1*2*15*16)": err.append("layer setup is %s" % ls)
+pl = {(sg.get("name"), pg.get("layer")) for sg in brd.find(".//signals") for pg in sg.iter("polygon")}
+if pl != {("+5V", "1"), ("GND", "16")}: err.append("pours wrong: %s" % pl)
+# J1 on the top edge, port headers on the bottom edge, no JTAG parts
+j1 = el["J1"]
+if float(j1.get("y")) < H - 10 or j1.get("rot") != "R180": err.append("J1 not on the top edge")
+if any(n in el for n in ("J2", "R4", "R5", "R6")): err.append("JTAG parts still present")
 print("board %.2f x %.2f mm, %d elements, %d pads, %d signals, %d caps inside sockets"
       % (W, H, len(el), len(pads), len(bnets), len(inside)))
 print("\n".join(err) if err else "ALL BOARD CHECKS PASSED")

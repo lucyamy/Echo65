@@ -9,6 +9,8 @@
 <grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="15" name="Route15" color="4" fill="1" visible="yes" active="yes"/>
 <layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
 <layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
 <layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
@@ -1345,7 +1347,6 @@
 <part name="C8" library="echo65" deviceset="C" device="" value="100nF"/>
 <part name="C9" library="echo65" deviceset="C" device="" value="100nF"/>
 <part name="J1" library="echo65" deviceset="HDR2X40-RA" device="" value="BUS 2x40 RA"/>
-<part name="J2" library="echo65" deviceset="HDR2X5" device="" value="JTAG (ByteBlaster)"/>
 <part name="J3" library="echo65" deviceset="HDR2X3" device="" value="PORT 0"/>
 <part name="J4" library="echo65" deviceset="HDR2X3" device="" value="PORT 1"/>
 <part name="J5" library="echo65" deviceset="HDR2X3" device="" value="PORT 2"/>
@@ -1353,9 +1354,6 @@
 <part name="R1" library="echo65" deviceset="R" device="" value="33R"/>
 <part name="R2" library="echo65" deviceset="R" device="" value="3k3"/>
 <part name="R3" library="echo65" deviceset="R" device="" value="3k3"/>
-<part name="R4" library="echo65" deviceset="R" device="" value="1k"/>
-<part name="R5" library="echo65" deviceset="R" device="" value="1k"/>
-<part name="R6" library="echo65" deviceset="R" device="" value="1k"/>
 <part name="U1" library="echo65" deviceset="TL16C750" device="" value="TL16C750FN"/>
 <part name="U10" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
 <part name="U11" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
@@ -1372,18 +1370,14 @@
 <sheets>
 <sheet>
 <plain>
-<text x="0" y="285" size="3.81" layer="97">echo65 4-port serial card - sheet 1: Bus connector, card CPLD, data buffer, JTAG</text>
+<text x="0" y="285" size="3.81" layer="97">echo65 4-port serial card - sheet 1: Bus connector, card CPLD (JTAG disabled), data buffer</text>
 <text x="0" y="278" size="2.54" layer="97">J1 PINOUT IS PROVISIONAL - edit BUS_PINOUT in gen_eagle.py</text>
 <text x="0" y="273" size="2.54" layer="97">CPLD pins must match s8glue65_pins.tcl (generated together)</text>
 </plain>
 <instances>
 <instance part="J1" gate="G$1" x="25.4" y="165.1"/>
-<instance part="J2" gate="G$1" x="228.6" y="170.18"/>
 <instance part="R2" gate="G$1" x="228.6" y="149.86"/>
 <instance part="R3" gate="G$1" x="228.6" y="142.24"/>
-<instance part="R4" gate="G$1" x="228.6" y="134.62"/>
-<instance part="R5" gate="G$1" x="228.6" y="127"/>
-<instance part="R6" gate="G$1" x="228.6" y="119.38"/>
 <instance part="U5" gate="G$1" x="127" y="190.5"/>
 <instance part="U6" gate="G$1" x="228.6" y="228.6"/>
 </instances>
@@ -1412,11 +1406,6 @@
 <label x="36.83" y="116.84" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="J2" gate="G$1" pin="4"/>
-<wire x1="234.95" y1="172.72" x2="240.03" y2="172.72" width="0.1524" layer="91"/>
-<label x="240.03" y="172.72" size="1.27" layer="95"/>
-</segment>
-<segment>
 <pinref part="R2" gate="G$1" pin="2"/>
 <wire x1="233.68" y1="149.86" x2="238.76" y2="149.86" width="0.1524" layer="91"/>
 <label x="238.76" y="149.86" size="1.27" layer="95"/>
@@ -1425,16 +1414,6 @@
 <pinref part="R3" gate="G$1" pin="2"/>
 <wire x1="233.68" y1="142.24" x2="238.76" y2="142.24" width="0.1524" layer="91"/>
 <label x="238.76" y="142.24" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="R5" gate="G$1" pin="2"/>
-<wire x1="233.68" y1="127" x2="238.76" y2="127" width="0.1524" layer="91"/>
-<label x="238.76" y="127" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="R6" gate="G$1" pin="2"/>
-<wire x1="233.68" y1="119.38" x2="238.76" y2="119.38" width="0.1524" layer="91"/>
-<label x="238.76" y="119.38" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U5" gate="G$1" pin="VCC@3"/>
@@ -1844,21 +1823,6 @@
 <label x="36.83" y="114.3" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="J2" gate="G$1" pin="2"/>
-<wire x1="234.95" y1="175.26" x2="240.03" y2="175.26" width="0.1524" layer="91"/>
-<label x="240.03" y="175.26" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="J2" gate="G$1" pin="10"/>
-<wire x1="234.95" y1="165.1" x2="240.03" y2="165.1" width="0.1524" layer="91"/>
-<label x="240.03" y="165.1" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="R4" gate="G$1" pin="2"/>
-<wire x1="233.68" y1="134.62" x2="238.76" y2="134.62" width="0.1524" layer="91"/>
-<label x="238.76" y="134.62" size="1.27" layer="95"/>
-</segment>
-<segment>
 <pinref part="U5" gate="G$1" pin="GND@7"/>
 <wire x1="109.22" y1="226.06" x2="104.14" y2="226.06" width="0.1524" layer="91"/>
 <label x="104.14" y="226.06" size="1.27" layer="95" rot="R180"/>
@@ -2169,69 +2133,6 @@
 <pinref part="U5" gate="G$1" pin="IO25"/>
 <wire x1="109.22" y1="180.34" x2="104.14" y2="180.34" width="0.1524" layer="91"/>
 <label x="104.14" y="180.34" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="TCK" class="0">
-<segment>
-<pinref part="J2" gate="G$1" pin="1"/>
-<wire x1="222.25" y1="175.26" x2="217.17" y2="175.26" width="0.1524" layer="91"/>
-<label x="217.17" y="175.26" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="R4" gate="G$1" pin="1"/>
-<wire x1="223.52" y1="134.62" x2="218.44" y2="134.62" width="0.1524" layer="91"/>
-<label x="218.44" y="134.62" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U5" gate="G$1" pin="IO62/TCK"/>
-<wire x1="144.78" y1="193.04" x2="149.86" y2="193.04" width="0.1524" layer="91"/>
-<label x="149.86" y="193.04" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="TDI" class="0">
-<segment>
-<pinref part="J2" gate="G$1" pin="9"/>
-<wire x1="222.25" y1="165.1" x2="217.17" y2="165.1" width="0.1524" layer="91"/>
-<label x="217.17" y="165.1" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="R6" gate="G$1" pin="1"/>
-<wire x1="223.52" y1="119.38" x2="218.44" y2="119.38" width="0.1524" layer="91"/>
-<label x="218.44" y="119.38" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U5" gate="G$1" pin="IO14/TDI"/>
-<wire x1="109.22" y1="208.28" x2="104.14" y2="208.28" width="0.1524" layer="91"/>
-<label x="104.14" y="208.28" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="TDO" class="0">
-<segment>
-<pinref part="J2" gate="G$1" pin="3"/>
-<wire x1="222.25" y1="172.72" x2="217.17" y2="172.72" width="0.1524" layer="91"/>
-<label x="217.17" y="172.72" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U5" gate="G$1" pin="IO71/TDO"/>
-<wire x1="144.78" y1="170.18" x2="149.86" y2="170.18" width="0.1524" layer="91"/>
-<label x="149.86" y="170.18" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="TMS" class="0">
-<segment>
-<pinref part="J2" gate="G$1" pin="5"/>
-<wire x1="222.25" y1="170.18" x2="217.17" y2="170.18" width="0.1524" layer="91"/>
-<label x="217.17" y="170.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="R5" gate="G$1" pin="1"/>
-<wire x1="223.52" y1="127" x2="218.44" y2="127" width="0.1524" layer="91"/>
-<label x="218.44" y="127" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U5" gate="G$1" pin="IO23/TMS"/>
-<wire x1="109.22" y1="185.42" x2="104.14" y2="185.42" width="0.1524" layer="91"/>
-<label x="104.14" y="185.42" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="WR_N" class="0">

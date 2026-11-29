@@ -3,7 +3,7 @@
 | File | What it is |
 |---|---|
 | `serial8.sch` | The schematic, 4 sheets. Open it in Eagle 7.7. All symbols and footprints are inside it (library `echo65`), so no other library is needed. |
-| `serial8.brd` | The board: 102.87 x 100.33 mm outline and a first placement of every part. No tracks yet. |
+| `serial8.brd` | The board: 102.87 x 100.33 mm, 4 layers, +5V and GND pours, and a first placement of every part. No signal tracks yet. |
 | `gen_eagle.py` | Generates all the files here. Edit its tables and re-run `python3 gen_eagle.py`. |
 | `check_sch.py` | Re-reads `serial8.sch` and checks it (see below). |
 | `check_brd.py` | Re-reads `serial8.brd` and checks it against the schematic (see below). |
@@ -18,10 +18,25 @@
    consistent, and forward/back annotation works.
 2. Click **RATSNEST** to show the airwires. The board file holds the connections, but not the drawn
    airwires.
-3. Route it, by hand or with the autorouter. Two layers should be enough.
+3. Route the signals on the two inner layers only (Route2 and Route15). In the autorouter dialog,
+   set Top and Bottom to **N/A** so it doesn't put tracks on the power layers.
+4. Click **RATSNEST** again after routing. This also fills the pours.
+
+## Layer stack (4 layers)
+| Layer | Eagle name | Use |
+|---|---|---|
+| 1 | Top | +5V pour over the whole board (component side) |
+| 2 | Route2 | signals |
+| 15 | Route15 | signals |
+| 16 | Bottom | GND pour over the whole board |
+
+The board's design rules set `layerSetup = (1*2*15*16)`. All parts are through-hole, so every +5V
+and GND pin joins its pour through a thermal relief, and no power tracks are needed. If Eagle
+reports problems with the design rules, load your usual `.dru` file and set Layers to
+`(1*2*15*16)`.
 
 ## Sheets
-1. Bus connector J1, card CPLD U5, data buffer U6, JTAG header J2, pull-ups R2-R6
+1. Bus connector J1, card CPLD U5 (JTAG disabled), data buffer U6, pull-ups R2-R3
 2. Oscillator X1, clock buffer U7 and R1, decoupling capacitors C1-C15, bulk C32-C33
 3. UARTs U1-U4
 4. RS-232 transceivers U8-U11 (MAX3232), port headers J3-J6, charge-pump capacitors C16-C31
@@ -30,11 +45,12 @@ Nets are joined by **name labels**, not drawn wires. Two labels with the same na
 on any sheet.
 
 ## Board placement
-* J1 (2x40 right-angle) runs along the bottom 102.87 mm edge.
-* The CPLD sits bottom-left. The data buffer, clock buffer, oscillator, JTAG header, resistors and
-  bulk capacitors are to its right.
-* The four UARTs are in a row across the middle. Each port has a column above its UART: MAX3232,
-  then the 2x3 header at the top edge with its four pump capacitors either side.
+* J1 (2x40 right-angle) runs along the **top** 102.87 mm edge, with its body facing the edge.
+* The CPLD sits top-left, under J1. The data buffer, clock buffer, oscillator, resistors and bulk
+  capacitors are to its right.
+* The four UARTs are in a row across the middle. Each port has a column below its UART: MAX3232,
+  then the 2x3 header at the bottom edge with its four pump capacitors either side.
+* There is no JTAG header: JTAG is disabled and the CPLD is programmed in a socket programmer.
 * **Every 100 nF decoupling capacitor sits inside its chip's socket:** one in the middle of each
   PLCC and DIP socket, four inside the CPLD socket. Use **open-frame / open-centre sockets** and small,
   low-profile 0.2 in capacitors that fit under the chip. Fit the capacitors before the sockets.
@@ -49,11 +65,14 @@ This is a first placement, meant to be adjusted while routing.
 * Each UART's 44 pads go to the nets in the `DESIGN.md` wiring table (checked against the TI datasheet).
 * For every port, TXD, RXD, RTS and CTS run unbroken from the UART through the MAX3232 to the right
   header pins.
+* The JTAG pins are unconnected and the Quartus file turns JTAG off.
 * The CPLD pins match `s8glue65_pins.tcl`, and that file covers exactly the ports of `../s8glue65.v`.
 * No net has only one connection.
 
 `check_brd.py`:
 * The board's parts, packages, values and connections exactly match the schematic.
+* The layer setup is `(1*2*15*16)`, with a +5V pour on Top and a GND pour on Bottom.
+* J1 is on the top edge and no JTAG parts remain.
 * Every pad is on the board, at least 0.5 mm from the edge.
 * Every pair of pads, across all parts, has at least 0.4 mm of copper gap.
 * No two part bodies overlap, except each decoupling capacitor inside its own socket.
@@ -72,9 +91,12 @@ This is a first placement, meant to be adjusted while routing.
    datasheet. A MAX232A or MAX202 is a pin-for-pin substitute: slower (about 120-200 kbps instead
    of 250 kbps), but fine with these caps. A plain MAX232 needs 1 µF caps.
 4. **EPM7128SLC84 power, JTAG and dedicated-input pins** are from memory: VCC 3, 13, 26, 38, 43,
-   53, 66, 78; GND 7, 19, 32, 42, 47, 59, 72, 82; TDI 14, TMS 23, TCK 62, TDO 71; dedicated inputs 1,
-   2, 83, 84. Check them against the Altera MAX 7000S datasheet.
-5. Eagle's ERC may warn that power pins connect to nets without supply symbols (`+5V` and `GND` are
+   53, 66, 78; GND 7, 19, 32, 42, 47, 59, 72, 82; JTAG 14, 23, 62, 71 (left unconnected); dedicated
+   inputs 1, 2, 83, 84. Check them against the Altera MAX 7000S datasheet.
+5. **Quartus JTAG setting:** `s8glue65_pins.tcl` turns JTAG off with
+   `MAX7000_ENABLE_JTAG_BST_SUPPORT OFF`. If your Quartus version doesn't recognise that name, use
+   Assignments > Device > Device and Pin Options and untick "Enable JTAG BST support".
+6. Eagle's ERC may warn that power pins connect to nets without supply symbols (`+5V` and `GND` are
    plain named nets). That is expected.
 
 ## Port headers J3-J6
