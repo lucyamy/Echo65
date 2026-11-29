@@ -342,117 +342,97 @@
 <text x="-3.81" y="4.07" size="1.27" layer="25">&gt;NAME</text>
 <text x="-3.81" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
 </package>
-<package name="HDR2X50-RA">
-<pad name="1" x="-62.23" y="-1.27" drill="1" diameter="1.7" shape="square"/>
-<pad name="2" x="-62.23" y="1.27" drill="1" diameter="1.7"/>
-<pad name="3" x="-59.69" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="4" x="-59.69" y="1.27" drill="1" diameter="1.7"/>
-<pad name="5" x="-57.15" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="6" x="-57.15" y="1.27" drill="1" diameter="1.7"/>
-<pad name="7" x="-54.61" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="8" x="-54.61" y="1.27" drill="1" diameter="1.7"/>
-<pad name="9" x="-52.07" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="10" x="-52.07" y="1.27" drill="1" diameter="1.7"/>
-<pad name="11" x="-49.53" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="12" x="-49.53" y="1.27" drill="1" diameter="1.7"/>
-<pad name="13" x="-46.99" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="14" x="-46.99" y="1.27" drill="1" diameter="1.7"/>
-<pad name="15" x="-44.45" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="16" x="-44.45" y="1.27" drill="1" diameter="1.7"/>
-<pad name="17" x="-41.91" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="18" x="-41.91" y="1.27" drill="1" diameter="1.7"/>
-<pad name="19" x="-39.37" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="20" x="-39.37" y="1.27" drill="1" diameter="1.7"/>
-<pad name="21" x="-36.83" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="22" x="-36.83" y="1.27" drill="1" diameter="1.7"/>
-<pad name="23" x="-34.29" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="24" x="-34.29" y="1.27" drill="1" diameter="1.7"/>
-<pad name="25" x="-31.75" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="26" x="-31.75" y="1.27" drill="1" diameter="1.7"/>
-<pad name="27" x="-29.21" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="28" x="-29.21" y="1.27" drill="1" diameter="1.7"/>
-<pad name="29" x="-26.67" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="30" x="-26.67" y="1.27" drill="1" diameter="1.7"/>
-<pad name="31" x="-24.13" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="32" x="-24.13" y="1.27" drill="1" diameter="1.7"/>
-<pad name="33" x="-21.59" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="34" x="-21.59" y="1.27" drill="1" diameter="1.7"/>
-<pad name="35" x="-19.05" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="36" x="-19.05" y="1.27" drill="1" diameter="1.7"/>
-<pad name="37" x="-16.51" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="38" x="-16.51" y="1.27" drill="1" diameter="1.7"/>
-<pad name="39" x="-13.97" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="40" x="-13.97" y="1.27" drill="1" diameter="1.7"/>
-<pad name="41" x="-11.43" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="42" x="-11.43" y="1.27" drill="1" diameter="1.7"/>
-<pad name="43" x="-8.89" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="44" x="-8.89" y="1.27" drill="1" diameter="1.7"/>
-<pad name="45" x="-6.35" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="46" x="-6.35" y="1.27" drill="1" diameter="1.7"/>
-<pad name="47" x="-3.81" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="48" x="-3.81" y="1.27" drill="1" diameter="1.7"/>
-<pad name="49" x="-1.27" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="50" x="-1.27" y="1.27" drill="1" diameter="1.7"/>
-<pad name="51" x="1.27" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="52" x="1.27" y="1.27" drill="1" diameter="1.7"/>
-<pad name="53" x="3.81" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="54" x="3.81" y="1.27" drill="1" diameter="1.7"/>
-<pad name="55" x="6.35" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="56" x="6.35" y="1.27" drill="1" diameter="1.7"/>
-<pad name="57" x="8.89" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="58" x="8.89" y="1.27" drill="1" diameter="1.7"/>
-<pad name="59" x="11.43" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="60" x="11.43" y="1.27" drill="1" diameter="1.7"/>
-<pad name="61" x="13.97" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="62" x="13.97" y="1.27" drill="1" diameter="1.7"/>
-<pad name="63" x="16.51" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="64" x="16.51" y="1.27" drill="1" diameter="1.7"/>
-<pad name="65" x="19.05" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="66" x="19.05" y="1.27" drill="1" diameter="1.7"/>
-<pad name="67" x="21.59" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="68" x="21.59" y="1.27" drill="1" diameter="1.7"/>
-<pad name="69" x="24.13" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="70" x="24.13" y="1.27" drill="1" diameter="1.7"/>
-<pad name="71" x="26.67" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="72" x="26.67" y="1.27" drill="1" diameter="1.7"/>
-<pad name="73" x="29.21" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="74" x="29.21" y="1.27" drill="1" diameter="1.7"/>
-<pad name="75" x="31.75" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="76" x="31.75" y="1.27" drill="1" diameter="1.7"/>
-<pad name="77" x="34.29" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="78" x="34.29" y="1.27" drill="1" diameter="1.7"/>
-<pad name="79" x="36.83" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="80" x="36.83" y="1.27" drill="1" diameter="1.7"/>
-<pad name="81" x="39.37" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="82" x="39.37" y="1.27" drill="1" diameter="1.7"/>
-<pad name="83" x="41.91" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="84" x="41.91" y="1.27" drill="1" diameter="1.7"/>
-<pad name="85" x="44.45" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="86" x="44.45" y="1.27" drill="1" diameter="1.7"/>
-<pad name="87" x="46.99" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="88" x="46.99" y="1.27" drill="1" diameter="1.7"/>
-<pad name="89" x="49.53" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="90" x="49.53" y="1.27" drill="1" diameter="1.7"/>
-<pad name="91" x="52.07" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="92" x="52.07" y="1.27" drill="1" diameter="1.7"/>
-<pad name="93" x="54.61" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="94" x="54.61" y="1.27" drill="1" diameter="1.7"/>
-<pad name="95" x="57.15" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="96" x="57.15" y="1.27" drill="1" diameter="1.7"/>
-<pad name="97" x="59.69" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="98" x="59.69" y="1.27" drill="1" diameter="1.7"/>
-<pad name="99" x="62.23" y="-1.27" drill="1" diameter="1.7"/>
-<pad name="100" x="62.23" y="1.27" drill="1" diameter="1.7"/>
-<wire x1="-63.5" y1="-2.54" x2="63.5" y2="-2.54" width="0.2032" layer="21"/>
-<wire x1="63.5" y1="-2.54" x2="63.5" y2="2.54" width="0.2032" layer="21"/>
-<wire x1="63.5" y1="2.54" x2="-63.5" y2="2.54" width="0.2032" layer="21"/>
-<wire x1="-63.5" y1="2.54" x2="-63.5" y2="-2.54" width="0.2032" layer="21"/>
-<wire x1="-63.5" y1="-4.27" x2="63.5" y2="-4.27" width="0.2032" layer="21"/>
-<wire x1="63.5" y1="-4.27" x2="63.5" y2="-6.81" width="0.2032" layer="21"/>
-<wire x1="63.5" y1="-6.81" x2="-63.5" y2="-6.81" width="0.2032" layer="21"/>
-<wire x1="-63.5" y1="-6.81" x2="-63.5" y2="-4.27" width="0.2032" layer="21"/>
-<text x="-63.5" y="4.07" size="1.27" layer="25">&gt;NAME</text>
-<text x="-63.5" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
+<package name="HDR2X40-RA">
+<pad name="1" x="-49.53" y="-1.27" drill="1" diameter="1.7" shape="square"/>
+<pad name="2" x="-49.53" y="1.27" drill="1" diameter="1.7"/>
+<pad name="3" x="-46.99" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="4" x="-46.99" y="1.27" drill="1" diameter="1.7"/>
+<pad name="5" x="-44.45" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="6" x="-44.45" y="1.27" drill="1" diameter="1.7"/>
+<pad name="7" x="-41.91" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="8" x="-41.91" y="1.27" drill="1" diameter="1.7"/>
+<pad name="9" x="-39.37" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="10" x="-39.37" y="1.27" drill="1" diameter="1.7"/>
+<pad name="11" x="-36.83" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="12" x="-36.83" y="1.27" drill="1" diameter="1.7"/>
+<pad name="13" x="-34.29" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="14" x="-34.29" y="1.27" drill="1" diameter="1.7"/>
+<pad name="15" x="-31.75" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="16" x="-31.75" y="1.27" drill="1" diameter="1.7"/>
+<pad name="17" x="-29.21" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="18" x="-29.21" y="1.27" drill="1" diameter="1.7"/>
+<pad name="19" x="-26.67" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="20" x="-26.67" y="1.27" drill="1" diameter="1.7"/>
+<pad name="21" x="-24.13" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="22" x="-24.13" y="1.27" drill="1" diameter="1.7"/>
+<pad name="23" x="-21.59" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="24" x="-21.59" y="1.27" drill="1" diameter="1.7"/>
+<pad name="25" x="-19.05" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="26" x="-19.05" y="1.27" drill="1" diameter="1.7"/>
+<pad name="27" x="-16.51" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="28" x="-16.51" y="1.27" drill="1" diameter="1.7"/>
+<pad name="29" x="-13.97" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="30" x="-13.97" y="1.27" drill="1" diameter="1.7"/>
+<pad name="31" x="-11.43" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="32" x="-11.43" y="1.27" drill="1" diameter="1.7"/>
+<pad name="33" x="-8.89" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="34" x="-8.89" y="1.27" drill="1" diameter="1.7"/>
+<pad name="35" x="-6.35" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="36" x="-6.35" y="1.27" drill="1" diameter="1.7"/>
+<pad name="37" x="-3.81" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="38" x="-3.81" y="1.27" drill="1" diameter="1.7"/>
+<pad name="39" x="-1.27" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="40" x="-1.27" y="1.27" drill="1" diameter="1.7"/>
+<pad name="41" x="1.27" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="42" x="1.27" y="1.27" drill="1" diameter="1.7"/>
+<pad name="43" x="3.81" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="44" x="3.81" y="1.27" drill="1" diameter="1.7"/>
+<pad name="45" x="6.35" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="46" x="6.35" y="1.27" drill="1" diameter="1.7"/>
+<pad name="47" x="8.89" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="48" x="8.89" y="1.27" drill="1" diameter="1.7"/>
+<pad name="49" x="11.43" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="50" x="11.43" y="1.27" drill="1" diameter="1.7"/>
+<pad name="51" x="13.97" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="52" x="13.97" y="1.27" drill="1" diameter="1.7"/>
+<pad name="53" x="16.51" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="54" x="16.51" y="1.27" drill="1" diameter="1.7"/>
+<pad name="55" x="19.05" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="56" x="19.05" y="1.27" drill="1" diameter="1.7"/>
+<pad name="57" x="21.59" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="58" x="21.59" y="1.27" drill="1" diameter="1.7"/>
+<pad name="59" x="24.13" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="60" x="24.13" y="1.27" drill="1" diameter="1.7"/>
+<pad name="61" x="26.67" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="62" x="26.67" y="1.27" drill="1" diameter="1.7"/>
+<pad name="63" x="29.21" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="64" x="29.21" y="1.27" drill="1" diameter="1.7"/>
+<pad name="65" x="31.75" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="66" x="31.75" y="1.27" drill="1" diameter="1.7"/>
+<pad name="67" x="34.29" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="68" x="34.29" y="1.27" drill="1" diameter="1.7"/>
+<pad name="69" x="36.83" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="70" x="36.83" y="1.27" drill="1" diameter="1.7"/>
+<pad name="71" x="39.37" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="72" x="39.37" y="1.27" drill="1" diameter="1.7"/>
+<pad name="73" x="41.91" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="74" x="41.91" y="1.27" drill="1" diameter="1.7"/>
+<pad name="75" x="44.45" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="76" x="44.45" y="1.27" drill="1" diameter="1.7"/>
+<pad name="77" x="46.99" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="78" x="46.99" y="1.27" drill="1" diameter="1.7"/>
+<pad name="79" x="49.53" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="80" x="49.53" y="1.27" drill="1" diameter="1.7"/>
+<wire x1="-50.8" y1="-2.54" x2="50.8" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-2.54" x2="50.8" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="2.54" x2="-50.8" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="2.54" x2="-50.8" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="-4.27" x2="50.8" y2="-4.27" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-4.27" x2="50.8" y2="-6.81" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-6.81" x2="-50.8" y2="-6.81" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="-6.81" x2="-50.8" y2="-4.27" width="0.2032" layer="21"/>
+<text x="-50.8" y="4.07" size="1.27" layer="25">&gt;NAME</text>
+<text x="-50.8" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
 </package>
 <package name="R-AXIAL-0.4">
 <pad name="1" x="-5.08" y="0" drill="0.8" diameter="1.6"/>
@@ -746,113 +726,93 @@
 <text x="-3.81" y="5.88" size="1.778" layer="95">&gt;NAME</text>
 <text x="-3.81" y="-7.68" size="1.778" layer="96">&gt;VALUE</text>
 </symbol>
-<symbol name="HDR2X50">
-<pin name="1" x="-6.35" y="60.96" length="short" direction="pas"/>
-<pin name="3" x="-6.35" y="58.42" length="short" direction="pas"/>
-<pin name="5" x="-6.35" y="55.88" length="short" direction="pas"/>
-<pin name="7" x="-6.35" y="53.34" length="short" direction="pas"/>
-<pin name="9" x="-6.35" y="50.8" length="short" direction="pas"/>
-<pin name="11" x="-6.35" y="48.26" length="short" direction="pas"/>
-<pin name="13" x="-6.35" y="45.72" length="short" direction="pas"/>
-<pin name="15" x="-6.35" y="43.18" length="short" direction="pas"/>
-<pin name="17" x="-6.35" y="40.64" length="short" direction="pas"/>
-<pin name="19" x="-6.35" y="38.1" length="short" direction="pas"/>
-<pin name="21" x="-6.35" y="35.56" length="short" direction="pas"/>
-<pin name="23" x="-6.35" y="33.02" length="short" direction="pas"/>
-<pin name="25" x="-6.35" y="30.48" length="short" direction="pas"/>
-<pin name="27" x="-6.35" y="27.94" length="short" direction="pas"/>
-<pin name="29" x="-6.35" y="25.4" length="short" direction="pas"/>
-<pin name="31" x="-6.35" y="22.86" length="short" direction="pas"/>
-<pin name="33" x="-6.35" y="20.32" length="short" direction="pas"/>
-<pin name="35" x="-6.35" y="17.78" length="short" direction="pas"/>
-<pin name="37" x="-6.35" y="15.24" length="short" direction="pas"/>
-<pin name="39" x="-6.35" y="12.7" length="short" direction="pas"/>
-<pin name="41" x="-6.35" y="10.16" length="short" direction="pas"/>
-<pin name="43" x="-6.35" y="7.62" length="short" direction="pas"/>
-<pin name="45" x="-6.35" y="5.08" length="short" direction="pas"/>
-<pin name="47" x="-6.35" y="2.54" length="short" direction="pas"/>
-<pin name="49" x="-6.35" y="0" length="short" direction="pas"/>
-<pin name="51" x="-6.35" y="-2.54" length="short" direction="pas"/>
-<pin name="53" x="-6.35" y="-5.08" length="short" direction="pas"/>
-<pin name="55" x="-6.35" y="-7.62" length="short" direction="pas"/>
-<pin name="57" x="-6.35" y="-10.16" length="short" direction="pas"/>
-<pin name="59" x="-6.35" y="-12.7" length="short" direction="pas"/>
-<pin name="61" x="-6.35" y="-15.24" length="short" direction="pas"/>
-<pin name="63" x="-6.35" y="-17.78" length="short" direction="pas"/>
-<pin name="65" x="-6.35" y="-20.32" length="short" direction="pas"/>
-<pin name="67" x="-6.35" y="-22.86" length="short" direction="pas"/>
-<pin name="69" x="-6.35" y="-25.4" length="short" direction="pas"/>
-<pin name="71" x="-6.35" y="-27.94" length="short" direction="pas"/>
-<pin name="73" x="-6.35" y="-30.48" length="short" direction="pas"/>
-<pin name="75" x="-6.35" y="-33.02" length="short" direction="pas"/>
-<pin name="77" x="-6.35" y="-35.56" length="short" direction="pas"/>
-<pin name="79" x="-6.35" y="-38.1" length="short" direction="pas"/>
-<pin name="81" x="-6.35" y="-40.64" length="short" direction="pas"/>
-<pin name="83" x="-6.35" y="-43.18" length="short" direction="pas"/>
-<pin name="85" x="-6.35" y="-45.72" length="short" direction="pas"/>
-<pin name="87" x="-6.35" y="-48.26" length="short" direction="pas"/>
-<pin name="89" x="-6.35" y="-50.8" length="short" direction="pas"/>
-<pin name="91" x="-6.35" y="-53.34" length="short" direction="pas"/>
-<pin name="93" x="-6.35" y="-55.88" length="short" direction="pas"/>
-<pin name="95" x="-6.35" y="-58.42" length="short" direction="pas"/>
-<pin name="97" x="-6.35" y="-60.96" length="short" direction="pas"/>
-<pin name="99" x="-6.35" y="-63.5" length="short" direction="pas"/>
-<pin name="2" x="6.35" y="60.96" length="short" direction="pas" rot="R180"/>
-<pin name="4" x="6.35" y="58.42" length="short" direction="pas" rot="R180"/>
-<pin name="6" x="6.35" y="55.88" length="short" direction="pas" rot="R180"/>
-<pin name="8" x="6.35" y="53.34" length="short" direction="pas" rot="R180"/>
-<pin name="10" x="6.35" y="50.8" length="short" direction="pas" rot="R180"/>
-<pin name="12" x="6.35" y="48.26" length="short" direction="pas" rot="R180"/>
-<pin name="14" x="6.35" y="45.72" length="short" direction="pas" rot="R180"/>
-<pin name="16" x="6.35" y="43.18" length="short" direction="pas" rot="R180"/>
-<pin name="18" x="6.35" y="40.64" length="short" direction="pas" rot="R180"/>
-<pin name="20" x="6.35" y="38.1" length="short" direction="pas" rot="R180"/>
-<pin name="22" x="6.35" y="35.56" length="short" direction="pas" rot="R180"/>
-<pin name="24" x="6.35" y="33.02" length="short" direction="pas" rot="R180"/>
-<pin name="26" x="6.35" y="30.48" length="short" direction="pas" rot="R180"/>
-<pin name="28" x="6.35" y="27.94" length="short" direction="pas" rot="R180"/>
-<pin name="30" x="6.35" y="25.4" length="short" direction="pas" rot="R180"/>
-<pin name="32" x="6.35" y="22.86" length="short" direction="pas" rot="R180"/>
-<pin name="34" x="6.35" y="20.32" length="short" direction="pas" rot="R180"/>
-<pin name="36" x="6.35" y="17.78" length="short" direction="pas" rot="R180"/>
-<pin name="38" x="6.35" y="15.24" length="short" direction="pas" rot="R180"/>
-<pin name="40" x="6.35" y="12.7" length="short" direction="pas" rot="R180"/>
-<pin name="42" x="6.35" y="10.16" length="short" direction="pas" rot="R180"/>
-<pin name="44" x="6.35" y="7.62" length="short" direction="pas" rot="R180"/>
-<pin name="46" x="6.35" y="5.08" length="short" direction="pas" rot="R180"/>
-<pin name="48" x="6.35" y="2.54" length="short" direction="pas" rot="R180"/>
-<pin name="50" x="6.35" y="0" length="short" direction="pas" rot="R180"/>
-<pin name="52" x="6.35" y="-2.54" length="short" direction="pas" rot="R180"/>
-<pin name="54" x="6.35" y="-5.08" length="short" direction="pas" rot="R180"/>
-<pin name="56" x="6.35" y="-7.62" length="short" direction="pas" rot="R180"/>
-<pin name="58" x="6.35" y="-10.16" length="short" direction="pas" rot="R180"/>
-<pin name="60" x="6.35" y="-12.7" length="short" direction="pas" rot="R180"/>
-<pin name="62" x="6.35" y="-15.24" length="short" direction="pas" rot="R180"/>
-<pin name="64" x="6.35" y="-17.78" length="short" direction="pas" rot="R180"/>
-<pin name="66" x="6.35" y="-20.32" length="short" direction="pas" rot="R180"/>
-<pin name="68" x="6.35" y="-22.86" length="short" direction="pas" rot="R180"/>
-<pin name="70" x="6.35" y="-25.4" length="short" direction="pas" rot="R180"/>
-<pin name="72" x="6.35" y="-27.94" length="short" direction="pas" rot="R180"/>
-<pin name="74" x="6.35" y="-30.48" length="short" direction="pas" rot="R180"/>
-<pin name="76" x="6.35" y="-33.02" length="short" direction="pas" rot="R180"/>
-<pin name="78" x="6.35" y="-35.56" length="short" direction="pas" rot="R180"/>
-<pin name="80" x="6.35" y="-38.1" length="short" direction="pas" rot="R180"/>
-<pin name="82" x="6.35" y="-40.64" length="short" direction="pas" rot="R180"/>
-<pin name="84" x="6.35" y="-43.18" length="short" direction="pas" rot="R180"/>
-<pin name="86" x="6.35" y="-45.72" length="short" direction="pas" rot="R180"/>
-<pin name="88" x="6.35" y="-48.26" length="short" direction="pas" rot="R180"/>
-<pin name="90" x="6.35" y="-50.8" length="short" direction="pas" rot="R180"/>
-<pin name="92" x="6.35" y="-53.34" length="short" direction="pas" rot="R180"/>
-<pin name="94" x="6.35" y="-55.88" length="short" direction="pas" rot="R180"/>
-<pin name="96" x="6.35" y="-58.42" length="short" direction="pas" rot="R180"/>
-<pin name="98" x="6.35" y="-60.96" length="short" direction="pas" rot="R180"/>
-<pin name="100" x="6.35" y="-63.5" length="short" direction="pas" rot="R180"/>
-<wire x1="-3.81" y1="63.5" x2="3.81" y2="63.5" width="0.254" layer="94"/>
-<wire x1="3.81" y1="63.5" x2="3.81" y2="-66.04" width="0.254" layer="94"/>
-<wire x1="3.81" y1="-66.04" x2="-3.81" y2="-66.04" width="0.254" layer="94"/>
-<wire x1="-3.81" y1="-66.04" x2="-3.81" y2="63.5" width="0.254" layer="94"/>
-<text x="-3.81" y="64.3" size="1.778" layer="95">&gt;NAME</text>
-<text x="-3.81" y="-68.64" size="1.778" layer="96">&gt;VALUE</text>
+<symbol name="HDR2X40">
+<pin name="1" x="-6.35" y="48.26" length="short" direction="pas"/>
+<pin name="3" x="-6.35" y="45.72" length="short" direction="pas"/>
+<pin name="5" x="-6.35" y="43.18" length="short" direction="pas"/>
+<pin name="7" x="-6.35" y="40.64" length="short" direction="pas"/>
+<pin name="9" x="-6.35" y="38.1" length="short" direction="pas"/>
+<pin name="11" x="-6.35" y="35.56" length="short" direction="pas"/>
+<pin name="13" x="-6.35" y="33.02" length="short" direction="pas"/>
+<pin name="15" x="-6.35" y="30.48" length="short" direction="pas"/>
+<pin name="17" x="-6.35" y="27.94" length="short" direction="pas"/>
+<pin name="19" x="-6.35" y="25.4" length="short" direction="pas"/>
+<pin name="21" x="-6.35" y="22.86" length="short" direction="pas"/>
+<pin name="23" x="-6.35" y="20.32" length="short" direction="pas"/>
+<pin name="25" x="-6.35" y="17.78" length="short" direction="pas"/>
+<pin name="27" x="-6.35" y="15.24" length="short" direction="pas"/>
+<pin name="29" x="-6.35" y="12.7" length="short" direction="pas"/>
+<pin name="31" x="-6.35" y="10.16" length="short" direction="pas"/>
+<pin name="33" x="-6.35" y="7.62" length="short" direction="pas"/>
+<pin name="35" x="-6.35" y="5.08" length="short" direction="pas"/>
+<pin name="37" x="-6.35" y="2.54" length="short" direction="pas"/>
+<pin name="39" x="-6.35" y="0" length="short" direction="pas"/>
+<pin name="41" x="-6.35" y="-2.54" length="short" direction="pas"/>
+<pin name="43" x="-6.35" y="-5.08" length="short" direction="pas"/>
+<pin name="45" x="-6.35" y="-7.62" length="short" direction="pas"/>
+<pin name="47" x="-6.35" y="-10.16" length="short" direction="pas"/>
+<pin name="49" x="-6.35" y="-12.7" length="short" direction="pas"/>
+<pin name="51" x="-6.35" y="-15.24" length="short" direction="pas"/>
+<pin name="53" x="-6.35" y="-17.78" length="short" direction="pas"/>
+<pin name="55" x="-6.35" y="-20.32" length="short" direction="pas"/>
+<pin name="57" x="-6.35" y="-22.86" length="short" direction="pas"/>
+<pin name="59" x="-6.35" y="-25.4" length="short" direction="pas"/>
+<pin name="61" x="-6.35" y="-27.94" length="short" direction="pas"/>
+<pin name="63" x="-6.35" y="-30.48" length="short" direction="pas"/>
+<pin name="65" x="-6.35" y="-33.02" length="short" direction="pas"/>
+<pin name="67" x="-6.35" y="-35.56" length="short" direction="pas"/>
+<pin name="69" x="-6.35" y="-38.1" length="short" direction="pas"/>
+<pin name="71" x="-6.35" y="-40.64" length="short" direction="pas"/>
+<pin name="73" x="-6.35" y="-43.18" length="short" direction="pas"/>
+<pin name="75" x="-6.35" y="-45.72" length="short" direction="pas"/>
+<pin name="77" x="-6.35" y="-48.26" length="short" direction="pas"/>
+<pin name="79" x="-6.35" y="-50.8" length="short" direction="pas"/>
+<pin name="2" x="6.35" y="48.26" length="short" direction="pas" rot="R180"/>
+<pin name="4" x="6.35" y="45.72" length="short" direction="pas" rot="R180"/>
+<pin name="6" x="6.35" y="43.18" length="short" direction="pas" rot="R180"/>
+<pin name="8" x="6.35" y="40.64" length="short" direction="pas" rot="R180"/>
+<pin name="10" x="6.35" y="38.1" length="short" direction="pas" rot="R180"/>
+<pin name="12" x="6.35" y="35.56" length="short" direction="pas" rot="R180"/>
+<pin name="14" x="6.35" y="33.02" length="short" direction="pas" rot="R180"/>
+<pin name="16" x="6.35" y="30.48" length="short" direction="pas" rot="R180"/>
+<pin name="18" x="6.35" y="27.94" length="short" direction="pas" rot="R180"/>
+<pin name="20" x="6.35" y="25.4" length="short" direction="pas" rot="R180"/>
+<pin name="22" x="6.35" y="22.86" length="short" direction="pas" rot="R180"/>
+<pin name="24" x="6.35" y="20.32" length="short" direction="pas" rot="R180"/>
+<pin name="26" x="6.35" y="17.78" length="short" direction="pas" rot="R180"/>
+<pin name="28" x="6.35" y="15.24" length="short" direction="pas" rot="R180"/>
+<pin name="30" x="6.35" y="12.7" length="short" direction="pas" rot="R180"/>
+<pin name="32" x="6.35" y="10.16" length="short" direction="pas" rot="R180"/>
+<pin name="34" x="6.35" y="7.62" length="short" direction="pas" rot="R180"/>
+<pin name="36" x="6.35" y="5.08" length="short" direction="pas" rot="R180"/>
+<pin name="38" x="6.35" y="2.54" length="short" direction="pas" rot="R180"/>
+<pin name="40" x="6.35" y="0" length="short" direction="pas" rot="R180"/>
+<pin name="42" x="6.35" y="-2.54" length="short" direction="pas" rot="R180"/>
+<pin name="44" x="6.35" y="-5.08" length="short" direction="pas" rot="R180"/>
+<pin name="46" x="6.35" y="-7.62" length="short" direction="pas" rot="R180"/>
+<pin name="48" x="6.35" y="-10.16" length="short" direction="pas" rot="R180"/>
+<pin name="50" x="6.35" y="-12.7" length="short" direction="pas" rot="R180"/>
+<pin name="52" x="6.35" y="-15.24" length="short" direction="pas" rot="R180"/>
+<pin name="54" x="6.35" y="-17.78" length="short" direction="pas" rot="R180"/>
+<pin name="56" x="6.35" y="-20.32" length="short" direction="pas" rot="R180"/>
+<pin name="58" x="6.35" y="-22.86" length="short" direction="pas" rot="R180"/>
+<pin name="60" x="6.35" y="-25.4" length="short" direction="pas" rot="R180"/>
+<pin name="62" x="6.35" y="-27.94" length="short" direction="pas" rot="R180"/>
+<pin name="64" x="6.35" y="-30.48" length="short" direction="pas" rot="R180"/>
+<pin name="66" x="6.35" y="-33.02" length="short" direction="pas" rot="R180"/>
+<pin name="68" x="6.35" y="-35.56" length="short" direction="pas" rot="R180"/>
+<pin name="70" x="6.35" y="-38.1" length="short" direction="pas" rot="R180"/>
+<pin name="72" x="6.35" y="-40.64" length="short" direction="pas" rot="R180"/>
+<pin name="74" x="6.35" y="-43.18" length="short" direction="pas" rot="R180"/>
+<pin name="76" x="6.35" y="-45.72" length="short" direction="pas" rot="R180"/>
+<pin name="78" x="6.35" y="-48.26" length="short" direction="pas" rot="R180"/>
+<pin name="80" x="6.35" y="-50.8" length="short" direction="pas" rot="R180"/>
+<wire x1="-3.81" y1="50.8" x2="3.81" y2="50.8" width="0.254" layer="94"/>
+<wire x1="3.81" y1="50.8" x2="3.81" y2="-53.34" width="0.254" layer="94"/>
+<wire x1="3.81" y1="-53.34" x2="-3.81" y2="-53.34" width="0.254" layer="94"/>
+<wire x1="-3.81" y1="-53.34" x2="-3.81" y2="50.8" width="0.254" layer="94"/>
+<text x="-3.81" y="51.6" size="1.778" layer="95">&gt;NAME</text>
+<text x="-3.81" y="-55.94" size="1.778" layer="96">&gt;VALUE</text>
 </symbol>
 <symbol name="R">
 <pin name="1" x="-5.08" y="0" length="short" direction="pas"/>
@@ -1197,12 +1157,12 @@
 </device>
 </devices>
 </deviceset>
-<deviceset name="HDR2X50-RA" prefix="J" uservalue="yes">
+<deviceset name="HDR2X40-RA" prefix="J" uservalue="yes">
 <gates>
-<gate name="G$1" symbol="HDR2X50" x="0" y="0"/>
+<gate name="G$1" symbol="HDR2X40" x="0" y="0"/>
 </gates>
 <devices>
-<device name="" package="HDR2X50-RA">
+<device name="" package="HDR2X40-RA">
 <connects>
 <connect gate="G$1" pin="1" pad="1"/>
 <connect gate="G$1" pin="2" pad="2"/>
@@ -1284,26 +1244,6 @@
 <connect gate="G$1" pin="78" pad="78"/>
 <connect gate="G$1" pin="79" pad="79"/>
 <connect gate="G$1" pin="80" pad="80"/>
-<connect gate="G$1" pin="81" pad="81"/>
-<connect gate="G$1" pin="82" pad="82"/>
-<connect gate="G$1" pin="83" pad="83"/>
-<connect gate="G$1" pin="84" pad="84"/>
-<connect gate="G$1" pin="85" pad="85"/>
-<connect gate="G$1" pin="86" pad="86"/>
-<connect gate="G$1" pin="87" pad="87"/>
-<connect gate="G$1" pin="88" pad="88"/>
-<connect gate="G$1" pin="89" pad="89"/>
-<connect gate="G$1" pin="90" pad="90"/>
-<connect gate="G$1" pin="91" pad="91"/>
-<connect gate="G$1" pin="92" pad="92"/>
-<connect gate="G$1" pin="93" pad="93"/>
-<connect gate="G$1" pin="94" pad="94"/>
-<connect gate="G$1" pin="95" pad="95"/>
-<connect gate="G$1" pin="96" pad="96"/>
-<connect gate="G$1" pin="97" pad="97"/>
-<connect gate="G$1" pin="98" pad="98"/>
-<connect gate="G$1" pin="99" pad="99"/>
-<connect gate="G$1" pin="100" pad="100"/>
 </connects>
 <technologies>
 <technology name=""/>
@@ -1428,7 +1368,7 @@
 <part name="C7" library="echo65" deviceset="C" device="" value="100nF"/>
 <part name="C8" library="echo65" deviceset="C" device="" value="100nF"/>
 <part name="C9" library="echo65" deviceset="C" device="" value="100nF"/>
-<part name="J1" library="echo65" deviceset="HDR2X50-RA" device="" value="BUS 2x50 RA"/>
+<part name="J1" library="echo65" deviceset="HDR2X40-RA" device="" value="BUS 2x40 RA"/>
 <part name="J10" library="echo65" deviceset="HDR2X3" device="" value="PORT 7"/>
 <part name="J2" library="echo65" deviceset="HDR2X5" device="" value="JTAG (ByteBlaster)"/>
 <part name="J3" library="echo65" deviceset="HDR2X3" device="" value="PORT 0"/>
@@ -1490,23 +1430,23 @@
 <net name="+5V" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="3"/>
-<wire x1="19.05" y1="248.92" x2="13.97" y2="248.92" width="0.1524" layer="91"/>
-<label x="13.97" y="248.92" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="236.22" x2="13.97" y2="236.22" width="0.1524" layer="91"/>
+<label x="13.97" y="236.22" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="J1" gate="G$1" pin="4"/>
-<wire x1="31.75" y1="248.92" x2="36.83" y2="248.92" width="0.1524" layer="91"/>
-<label x="36.83" y="248.92" size="1.27" layer="95"/>
+<wire x1="31.75" y1="236.22" x2="36.83" y2="236.22" width="0.1524" layer="91"/>
+<label x="36.83" y="236.22" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="J1" gate="G$1" pin="97"/>
-<wire x1="19.05" y1="129.54" x2="13.97" y2="129.54" width="0.1524" layer="91"/>
-<label x="13.97" y="129.54" size="1.27" layer="95" rot="R180"/>
+<pinref part="J1" gate="G$1" pin="77"/>
+<wire x1="19.05" y1="142.24" x2="13.97" y2="142.24" width="0.1524" layer="91"/>
+<label x="13.97" y="142.24" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="J1" gate="G$1" pin="98"/>
-<wire x1="31.75" y1="129.54" x2="36.83" y2="129.54" width="0.1524" layer="91"/>
-<label x="36.83" y="129.54" size="1.27" layer="95"/>
+<pinref part="J1" gate="G$1" pin="78"/>
+<wire x1="31.75" y1="142.24" x2="36.83" y2="142.24" width="0.1524" layer="91"/>
+<label x="36.83" y="142.24" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="J2" gate="G$1" pin="4"/>
@@ -1582,8 +1522,8 @@
 <net name="A0" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="5"/>
-<wire x1="19.05" y1="246.38" x2="13.97" y2="246.38" width="0.1524" layer="91"/>
-<label x="13.97" y="246.38" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="233.68" x2="13.97" y2="233.68" width="0.1524" layer="91"/>
+<label x="13.97" y="233.68" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO4"/>
@@ -1594,8 +1534,8 @@
 <net name="A1" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="6"/>
-<wire x1="31.75" y1="246.38" x2="36.83" y2="246.38" width="0.1524" layer="91"/>
-<label x="36.83" y="246.38" size="1.27" layer="95"/>
+<wire x1="31.75" y1="233.68" x2="36.83" y2="233.68" width="0.1524" layer="91"/>
+<label x="36.83" y="233.68" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO5"/>
@@ -1606,8 +1546,8 @@
 <net name="A10" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="15"/>
-<wire x1="19.05" y1="233.68" x2="13.97" y2="233.68" width="0.1524" layer="91"/>
-<label x="13.97" y="233.68" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="220.98" x2="13.97" y2="220.98" width="0.1524" layer="91"/>
+<label x="13.97" y="220.98" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO17"/>
@@ -1618,8 +1558,8 @@
 <net name="A11" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="16"/>
-<wire x1="31.75" y1="233.68" x2="36.83" y2="233.68" width="0.1524" layer="91"/>
-<label x="36.83" y="233.68" size="1.27" layer="95"/>
+<wire x1="31.75" y1="220.98" x2="36.83" y2="220.98" width="0.1524" layer="91"/>
+<label x="36.83" y="220.98" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO18"/>
@@ -1630,8 +1570,8 @@
 <net name="A12" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="17"/>
-<wire x1="19.05" y1="231.14" x2="13.97" y2="231.14" width="0.1524" layer="91"/>
-<label x="13.97" y="231.14" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="218.44" x2="13.97" y2="218.44" width="0.1524" layer="91"/>
+<label x="13.97" y="218.44" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO20"/>
@@ -1642,8 +1582,8 @@
 <net name="A13" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="18"/>
-<wire x1="31.75" y1="231.14" x2="36.83" y2="231.14" width="0.1524" layer="91"/>
-<label x="36.83" y="231.14" size="1.27" layer="95"/>
+<wire x1="31.75" y1="218.44" x2="36.83" y2="218.44" width="0.1524" layer="91"/>
+<label x="36.83" y="218.44" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO21"/>
@@ -1654,8 +1594,8 @@
 <net name="A14" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="19"/>
-<wire x1="19.05" y1="228.6" x2="13.97" y2="228.6" width="0.1524" layer="91"/>
-<label x="13.97" y="228.6" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="215.9" x2="13.97" y2="215.9" width="0.1524" layer="91"/>
+<label x="13.97" y="215.9" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO22"/>
@@ -1666,8 +1606,8 @@
 <net name="A15" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="20"/>
-<wire x1="31.75" y1="228.6" x2="36.83" y2="228.6" width="0.1524" layer="91"/>
-<label x="36.83" y="228.6" size="1.27" layer="95"/>
+<wire x1="31.75" y1="215.9" x2="36.83" y2="215.9" width="0.1524" layer="91"/>
+<label x="36.83" y="215.9" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO24"/>
@@ -1678,8 +1618,8 @@
 <net name="A2" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="7"/>
-<wire x1="19.05" y1="243.84" x2="13.97" y2="243.84" width="0.1524" layer="91"/>
-<label x="13.97" y="243.84" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="231.14" x2="13.97" y2="231.14" width="0.1524" layer="91"/>
+<label x="13.97" y="231.14" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO6"/>
@@ -1690,8 +1630,8 @@
 <net name="A3" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="8"/>
-<wire x1="31.75" y1="243.84" x2="36.83" y2="243.84" width="0.1524" layer="91"/>
-<label x="36.83" y="243.84" size="1.27" layer="95"/>
+<wire x1="31.75" y1="231.14" x2="36.83" y2="231.14" width="0.1524" layer="91"/>
+<label x="36.83" y="231.14" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO8"/>
@@ -1702,8 +1642,8 @@
 <net name="A4" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="9"/>
-<wire x1="19.05" y1="241.3" x2="13.97" y2="241.3" width="0.1524" layer="91"/>
-<label x="13.97" y="241.3" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="228.6" x2="13.97" y2="228.6" width="0.1524" layer="91"/>
+<label x="13.97" y="228.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO9"/>
@@ -1714,8 +1654,8 @@
 <net name="A5" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="10"/>
-<wire x1="31.75" y1="241.3" x2="36.83" y2="241.3" width="0.1524" layer="91"/>
-<label x="36.83" y="241.3" size="1.27" layer="95"/>
+<wire x1="31.75" y1="228.6" x2="36.83" y2="228.6" width="0.1524" layer="91"/>
+<label x="36.83" y="228.6" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO10"/>
@@ -1726,8 +1666,8 @@
 <net name="A6" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="11"/>
-<wire x1="19.05" y1="238.76" x2="13.97" y2="238.76" width="0.1524" layer="91"/>
-<label x="13.97" y="238.76" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="226.06" x2="13.97" y2="226.06" width="0.1524" layer="91"/>
+<label x="13.97" y="226.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO11"/>
@@ -1738,8 +1678,8 @@
 <net name="A7" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="12"/>
-<wire x1="31.75" y1="238.76" x2="36.83" y2="238.76" width="0.1524" layer="91"/>
-<label x="36.83" y="238.76" size="1.27" layer="95"/>
+<wire x1="31.75" y1="226.06" x2="36.83" y2="226.06" width="0.1524" layer="91"/>
+<label x="36.83" y="226.06" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO12"/>
@@ -1750,8 +1690,8 @@
 <net name="A8" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="13"/>
-<wire x1="19.05" y1="236.22" x2="13.97" y2="236.22" width="0.1524" layer="91"/>
-<label x="13.97" y="236.22" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="223.52" x2="13.97" y2="223.52" width="0.1524" layer="91"/>
+<label x="13.97" y="223.52" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO15"/>
@@ -1762,8 +1702,8 @@
 <net name="A9" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="14"/>
-<wire x1="31.75" y1="236.22" x2="36.83" y2="236.22" width="0.1524" layer="91"/>
-<label x="36.83" y="236.22" size="1.27" layer="95"/>
+<wire x1="31.75" y1="223.52" x2="36.83" y2="223.52" width="0.1524" layer="91"/>
+<label x="36.83" y="223.52" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO16"/>
@@ -1854,8 +1794,8 @@
 <net name="D0" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="21"/>
-<wire x1="19.05" y1="226.06" x2="13.97" y2="226.06" width="0.1524" layer="91"/>
-<label x="13.97" y="226.06" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="213.36" x2="13.97" y2="213.36" width="0.1524" layer="91"/>
+<label x="13.97" y="213.36" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A1"/>
@@ -1866,8 +1806,8 @@
 <net name="D1" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="22"/>
-<wire x1="31.75" y1="226.06" x2="36.83" y2="226.06" width="0.1524" layer="91"/>
-<label x="36.83" y="226.06" size="1.27" layer="95"/>
+<wire x1="31.75" y1="213.36" x2="36.83" y2="213.36" width="0.1524" layer="91"/>
+<label x="36.83" y="213.36" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A2"/>
@@ -1878,8 +1818,8 @@
 <net name="D2" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="23"/>
-<wire x1="19.05" y1="223.52" x2="13.97" y2="223.52" width="0.1524" layer="91"/>
-<label x="13.97" y="223.52" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="210.82" x2="13.97" y2="210.82" width="0.1524" layer="91"/>
+<label x="13.97" y="210.82" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A3"/>
@@ -1890,8 +1830,8 @@
 <net name="D3" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="24"/>
-<wire x1="31.75" y1="223.52" x2="36.83" y2="223.52" width="0.1524" layer="91"/>
-<label x="36.83" y="223.52" size="1.27" layer="95"/>
+<wire x1="31.75" y1="210.82" x2="36.83" y2="210.82" width="0.1524" layer="91"/>
+<label x="36.83" y="210.82" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A4"/>
@@ -1902,8 +1842,8 @@
 <net name="D4" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="25"/>
-<wire x1="19.05" y1="220.98" x2="13.97" y2="220.98" width="0.1524" layer="91"/>
-<label x="13.97" y="220.98" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="208.28" x2="13.97" y2="208.28" width="0.1524" layer="91"/>
+<label x="13.97" y="208.28" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A5"/>
@@ -1914,8 +1854,8 @@
 <net name="D5" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="26"/>
-<wire x1="31.75" y1="220.98" x2="36.83" y2="220.98" width="0.1524" layer="91"/>
-<label x="36.83" y="220.98" size="1.27" layer="95"/>
+<wire x1="31.75" y1="208.28" x2="36.83" y2="208.28" width="0.1524" layer="91"/>
+<label x="36.83" y="208.28" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A6"/>
@@ -1926,8 +1866,8 @@
 <net name="D6" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="27"/>
-<wire x1="19.05" y1="218.44" x2="13.97" y2="218.44" width="0.1524" layer="91"/>
-<label x="13.97" y="218.44" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="205.74" x2="13.97" y2="205.74" width="0.1524" layer="91"/>
+<label x="13.97" y="205.74" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A7"/>
@@ -1938,8 +1878,8 @@
 <net name="D7" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="28"/>
-<wire x1="31.75" y1="218.44" x2="36.83" y2="218.44" width="0.1524" layer="91"/>
-<label x="36.83" y="218.44" size="1.27" layer="95"/>
+<wire x1="31.75" y1="205.74" x2="36.83" y2="205.74" width="0.1524" layer="91"/>
+<label x="36.83" y="205.74" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U10" gate="G$1" pin="A8"/>
@@ -1950,23 +1890,23 @@
 <net name="GND" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="1"/>
-<wire x1="19.05" y1="251.46" x2="13.97" y2="251.46" width="0.1524" layer="91"/>
-<label x="13.97" y="251.46" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="238.76" x2="13.97" y2="238.76" width="0.1524" layer="91"/>
+<label x="13.97" y="238.76" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="J1" gate="G$1" pin="2"/>
-<wire x1="31.75" y1="251.46" x2="36.83" y2="251.46" width="0.1524" layer="91"/>
-<label x="36.83" y="251.46" size="1.27" layer="95"/>
+<wire x1="31.75" y1="238.76" x2="36.83" y2="238.76" width="0.1524" layer="91"/>
+<label x="36.83" y="238.76" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="J1" gate="G$1" pin="99"/>
-<wire x1="19.05" y1="127" x2="13.97" y2="127" width="0.1524" layer="91"/>
-<label x="13.97" y="127" size="1.27" layer="95" rot="R180"/>
+<pinref part="J1" gate="G$1" pin="79"/>
+<wire x1="19.05" y1="139.7" x2="13.97" y2="139.7" width="0.1524" layer="91"/>
+<label x="13.97" y="139.7" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="J1" gate="G$1" pin="100"/>
-<wire x1="31.75" y1="127" x2="36.83" y2="127" width="0.1524" layer="91"/>
-<label x="36.83" y="127" size="1.27" layer="95"/>
+<pinref part="J1" gate="G$1" pin="80"/>
+<wire x1="31.75" y1="139.7" x2="36.83" y2="139.7" width="0.1524" layer="91"/>
+<label x="36.83" y="139.7" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="J2" gate="G$1" pin="2"/>
@@ -2098,8 +2038,8 @@
 <net name="IRQ_N" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="32"/>
-<wire x1="31.75" y1="213.36" x2="36.83" y2="213.36" width="0.1524" layer="91"/>
-<label x="36.83" y="213.36" size="1.27" layer="95"/>
+<wire x1="31.75" y1="200.66" x2="36.83" y2="200.66" width="0.1524" layer="91"/>
+<label x="36.83" y="200.66" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="R3" gate="G$1" pin="1"/>
@@ -2295,8 +2235,8 @@
 <net name="PHI2" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="30"/>
-<wire x1="31.75" y1="215.9" x2="36.83" y2="215.9" width="0.1524" layer="91"/>
-<label x="36.83" y="215.9" size="1.27" layer="95"/>
+<wire x1="31.75" y1="203.2" x2="36.83" y2="203.2" width="0.1524" layer="91"/>
+<label x="36.83" y="203.2" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IN83/GCLK1"/>
@@ -2307,8 +2247,8 @@
 <net name="RDY" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="33"/>
-<wire x1="19.05" y1="210.82" x2="13.97" y2="210.82" width="0.1524" layer="91"/>
-<label x="13.97" y="210.82" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="198.12" x2="13.97" y2="198.12" width="0.1524" layer="91"/>
+<label x="13.97" y="198.12" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="R4" gate="G$1" pin="1"/>
@@ -2331,8 +2271,8 @@
 <net name="RES_N" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="31"/>
-<wire x1="19.05" y1="213.36" x2="13.97" y2="213.36" width="0.1524" layer="91"/>
-<label x="13.97" y="213.36" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="200.66" x2="13.97" y2="200.66" width="0.1524" layer="91"/>
+<label x="13.97" y="200.66" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IN1/GCLRN"/>
@@ -2343,8 +2283,8 @@
 <net name="RW" class="0">
 <segment>
 <pinref part="J1" gate="G$1" pin="29"/>
-<wire x1="19.05" y1="215.9" x2="13.97" y2="215.9" width="0.1524" layer="91"/>
-<label x="13.97" y="215.9" size="1.27" layer="95" rot="R180"/>
+<wire x1="19.05" y1="203.2" x2="13.97" y2="203.2" width="0.1524" layer="91"/>
+<label x="13.97" y="203.2" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U9" gate="G$1" pin="IO25"/>

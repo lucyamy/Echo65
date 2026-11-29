@@ -128,7 +128,7 @@ that, but don't read LSR immediately after RBR.
 | U11 | 74ACT244 (DIP-20, socketed) | clock fan-out (2 gates, one per 4 UARTs); tie unused inputs to GND |
 | U12-U19 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
-| J1 | 2x50 right-angle pin header | bus connector (pinout provisional) |
+| J1 | 2x40 right-angle pin header (101.6 mm) | bus connector on the 102.87 mm edge (pinout provisional) |
 | J3-J10 | 2x3 pin headers | one per port: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 and 6 GND |
 | J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
 | R1, R2 | 33 Ω | clock series resistors |

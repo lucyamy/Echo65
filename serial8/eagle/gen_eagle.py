@@ -24,13 +24,13 @@ def f(v):
 # 1. EDITABLE TABLES
 # =============================================================================
 
-# --- J1: 2x50 right-angle bus header. PROVISIONAL pinout - edit when final. ---
+# --- J1: 2x40 right-angle bus header (101.6 mm). PROVISIONAL pinout - edit when final. ---
 BUS_PINOUT = {
     1: "GND", 2: "GND", 3: "+5V", 4: "+5V",
     **{5 + i: "A%d" % i for i in range(16)},          # 5..20  A0..A15
     **{21 + i: "D%d" % i for i in range(8)},          # 21..28 D0..D7
     29: "RW", 30: "PHI2", 31: "RES_N", 32: "IRQ_N", 33: "RDY",
-    97: "+5V", 98: "+5V", 99: "GND", 100: "GND",
+    77: "+5V", 78: "+5V", 79: "GND", 80: "GND",
 }
 
 # --- CPLD (EPM7128SLC84) signal -> pin. Must match the Quartus assignment. ---
@@ -170,7 +170,7 @@ def header(rows, cols, name, right_angle=False):
 
 header(2, 5, "HDR2X5")
 header(2, 3, "HDR2X3")
-header(2, 50, "HDR2X50-RA", right_angle=True)
+header(2, 40, "HDR2X40-RA", right_angle=True)
 
 pkg("R-AXIAL-0.4", pad(1, -5.08, 0, 0.8, 1.6) + pad(2, 5.08, 0, 0.8, 1.6) +
     rect_outline(-3.0, -1.0, 3.0, 1.0) + names(-3.0, 1.5))
@@ -316,10 +316,10 @@ def header_sym(name, n):
                 [(str(p), "pas") for p in range(2, n + 1, 2)], 7.62)
 header_sym("HDR2X5", 10)
 header_sym("HDR2X3", 6)
-header_sym("HDR2X50", 100)
+header_sym("HDR2X40", 80)
 device("HDR2X5", "HDR2X5", "HDR2X5", {str(p): p for p in range(1, 11)}, "J")
 device("HDR2X3", "HDR2X3", "HDR2X3", {str(p): p for p in range(1, 7)}, "J")
-device("HDR2X50-RA", "HDR2X50", "HDR2X50-RA", {str(p): p for p in range(1, 101)}, "J")
+device("HDR2X40-RA", "HDR2X40", "HDR2X40-RA", {str(p): p for p in range(1, 81)}, "J")
 
 # --- passives ---
 two_pin_symbol("R", "1", "2", "R")
@@ -350,7 +350,7 @@ def cap(sheet, x, y, n1, n2, value="100nF"):
 
 # ---------- sheet 1: bus connector, CPLD, data buffer, JTAG ----------
 sheet_titles[1] = "Bus connector, card CPLD, data buffer, JTAG"
-part("J1", "HDR2X50-RA", "BUS 2x50 RA", 1, 25.4, 190.5,
+part("J1", "HDR2X40-RA", "BUS 2x40 RA", 1, 25.4, 190.5,
      {str(p): n for p, n in BUS_PINOUT.items()})
 
 used = set(CPLD_VCC) | set(CPLD_GND) | set(CPLD_JTAG.values()) | {1, 2, 83, 84}
