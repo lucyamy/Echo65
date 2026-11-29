@@ -247,6 +247,32 @@
 <text x="-2.6" y="10.72" size="1.27" layer="25">&gt;NAME</text>
 <text x="-2.6" y="9.22" size="1.27" layer="27">&gt;VALUE</text>
 </package>
+<package name="DIP16">
+<pad name="1" x="-3.81" y="8.89" drill="0.8" diameter="1.6" shape="square"/>
+<pad name="2" x="-3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="3" x="-3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="4" x="-3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="5" x="-3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="6" x="-3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="7" x="-3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="8" x="-3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="9" x="3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="10" x="3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="11" x="3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="12" x="3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="13" x="3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="14" x="3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="15" x="3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="16" x="3.81" y="8.89" drill="0.8" diameter="1.6"/>
+<wire x1="-2.6" y1="-10.49" x2="2.6" y2="-10.49" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="-10.49" x2="2.6" y2="10.49" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="10.49" x2="-2.6" y2="10.49" width="0.2032" layer="21"/>
+<wire x1="-2.6" y1="10.49" x2="-2.6" y2="-10.49" width="0.2032" layer="21"/>
+<wire x1="-1" y1="10.49" x2="0" y2="9.49" width="0.127" layer="21"/>
+<wire x1="0" y1="9.49" x2="1" y2="10.49" width="0.127" layer="21"/>
+<text x="-2.6" y="11.99" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.6" y="10.49" size="1.27" layer="27">&gt;VALUE</text>
+</package>
 <package name="SOIC28W">
 <smd name="1" x="-4.7" y="8.255" dx="2" dy="0.6" layer="1"/>
 <smd name="15" x="4.7" y="-8.255" dx="2" dy="0.6" layer="1"/>
@@ -650,41 +676,29 @@
 <text x="-6.35" y="3.34" size="1.778" layer="95">&gt;NAME</text>
 <text x="-6.35" y="-7.68" size="1.778" layer="96">&gt;VALUE</text>
 </symbol>
-<symbol name="MAX3243">
-<pin name="DIN1" x="-12.7" y="20.32" length="short" direction="in"/>
-<pin name="DIN2" x="-12.7" y="17.78" length="short" direction="in"/>
-<pin name="DIN3" x="-12.7" y="15.24" length="short" direction="in"/>
-<pin name="ROUT1" x="-12.7" y="10.16" length="short" direction="out"/>
-<pin name="ROUT2" x="-12.7" y="7.62" length="short" direction="out"/>
-<pin name="ROUT3" x="-12.7" y="5.08" length="short" direction="out"/>
-<pin name="ROUT4" x="-12.7" y="2.54" length="short" direction="out"/>
-<pin name="ROUT5" x="-12.7" y="0" length="short" direction="out"/>
-<pin name="ROUT2B" x="-12.7" y="-2.54" length="short" direction="out"/>
-<pin name="FORCEON" x="-12.7" y="-7.62" length="short" direction="in"/>
-<pin name="!FORCEOFF" x="-12.7" y="-10.16" length="short" direction="in"/>
-<pin name="!INVALID" x="-12.7" y="-12.7" length="short" direction="out"/>
-<pin name="VCC" x="-12.7" y="-17.78" length="short" direction="pwr"/>
-<pin name="GND" x="-12.7" y="-20.32" length="short" direction="pwr"/>
-<pin name="DOUT1" x="12.7" y="20.32" length="short" direction="out" rot="R180"/>
-<pin name="DOUT2" x="12.7" y="17.78" length="short" direction="out" rot="R180"/>
-<pin name="DOUT3" x="12.7" y="15.24" length="short" direction="out" rot="R180"/>
-<pin name="RIN1" x="12.7" y="10.16" length="short" direction="in" rot="R180"/>
-<pin name="RIN2" x="12.7" y="7.62" length="short" direction="in" rot="R180"/>
-<pin name="RIN3" x="12.7" y="5.08" length="short" direction="in" rot="R180"/>
-<pin name="RIN4" x="12.7" y="2.54" length="short" direction="in" rot="R180"/>
-<pin name="RIN5" x="12.7" y="0" length="short" direction="in" rot="R180"/>
-<pin name="C1+" x="12.7" y="-5.08" length="short" direction="pas" rot="R180"/>
-<pin name="C1-" x="12.7" y="-7.62" length="short" direction="pas" rot="R180"/>
-<pin name="C2+" x="12.7" y="-10.16" length="short" direction="pas" rot="R180"/>
-<pin name="C2-" x="12.7" y="-12.7" length="short" direction="pas" rot="R180"/>
-<pin name="V+" x="12.7" y="-17.78" length="short" direction="pas" rot="R180"/>
-<pin name="V-" x="12.7" y="-20.32" length="short" direction="pas" rot="R180"/>
-<wire x1="-10.16" y1="22.86" x2="10.16" y2="22.86" width="0.254" layer="94"/>
-<wire x1="10.16" y1="22.86" x2="10.16" y2="-22.86" width="0.254" layer="94"/>
-<wire x1="10.16" y1="-22.86" x2="-10.16" y2="-22.86" width="0.254" layer="94"/>
-<wire x1="-10.16" y1="-22.86" x2="-10.16" y2="22.86" width="0.254" layer="94"/>
-<text x="-10.16" y="23.66" size="1.778" layer="95">&gt;NAME</text>
-<text x="-10.16" y="-25.46" size="1.778" layer="96">&gt;VALUE</text>
+<symbol name="MAX3232">
+<pin name="T1IN" x="-10.16" y="15.24" length="short" direction="in"/>
+<pin name="T2IN" x="-10.16" y="12.7" length="short" direction="in"/>
+<pin name="R1OUT" x="-10.16" y="7.62" length="short" direction="out"/>
+<pin name="R2OUT" x="-10.16" y="5.08" length="short" direction="out"/>
+<pin name="VCC" x="-10.16" y="0" length="short" direction="pwr"/>
+<pin name="GND" x="-10.16" y="-2.54" length="short" direction="pwr"/>
+<pin name="T1OUT" x="10.16" y="15.24" length="short" direction="out" rot="R180"/>
+<pin name="T2OUT" x="10.16" y="12.7" length="short" direction="out" rot="R180"/>
+<pin name="R1IN" x="10.16" y="7.62" length="short" direction="in" rot="R180"/>
+<pin name="R2IN" x="10.16" y="5.08" length="short" direction="in" rot="R180"/>
+<pin name="C1+" x="10.16" y="0" length="short" direction="pas" rot="R180"/>
+<pin name="C1-" x="10.16" y="-2.54" length="short" direction="pas" rot="R180"/>
+<pin name="C2+" x="10.16" y="-5.08" length="short" direction="pas" rot="R180"/>
+<pin name="C2-" x="10.16" y="-7.62" length="short" direction="pas" rot="R180"/>
+<pin name="V+" x="10.16" y="-12.7" length="short" direction="pas" rot="R180"/>
+<pin name="V-" x="10.16" y="-15.24" length="short" direction="pas" rot="R180"/>
+<wire x1="-7.62" y1="17.78" x2="7.62" y2="17.78" width="0.254" layer="94"/>
+<wire x1="7.62" y1="17.78" x2="7.62" y2="-17.78" width="0.254" layer="94"/>
+<wire x1="7.62" y1="-17.78" x2="-7.62" y2="-17.78" width="0.254" layer="94"/>
+<wire x1="-7.62" y1="-17.78" x2="-7.62" y2="17.78" width="0.254" layer="94"/>
+<text x="-7.62" y="18.58" size="1.778" layer="95">&gt;NAME</text>
+<text x="-7.62" y="-20.38" size="1.778" layer="96">&gt;VALUE</text>
 </symbol>
 <symbol name="HDR2X5">
 <pin name="1" x="-6.35" y="5.08" length="short" direction="pas"/>
@@ -1081,41 +1095,29 @@
 </device>
 </devices>
 </deviceset>
-<deviceset name="MAX3243" prefix="U" uservalue="yes">
+<deviceset name="MAX3232" prefix="U" uservalue="yes">
 <gates>
-<gate name="G$1" symbol="MAX3243" x="0" y="0"/>
+<gate name="G$1" symbol="MAX3232" x="0" y="0"/>
 </gates>
 <devices>
-<device name="" package="SOIC28W">
+<device name="" package="DIP16">
 <connects>
-<connect gate="G$1" pin="C2+" pad="1"/>
-<connect gate="G$1" pin="C2-" pad="2"/>
-<connect gate="G$1" pin="V-" pad="3"/>
-<connect gate="G$1" pin="RIN1" pad="4"/>
-<connect gate="G$1" pin="RIN2" pad="5"/>
-<connect gate="G$1" pin="RIN3" pad="6"/>
-<connect gate="G$1" pin="RIN4" pad="7"/>
-<connect gate="G$1" pin="RIN5" pad="8"/>
-<connect gate="G$1" pin="DOUT1" pad="9"/>
-<connect gate="G$1" pin="DOUT2" pad="10"/>
-<connect gate="G$1" pin="DOUT3" pad="11"/>
-<connect gate="G$1" pin="DIN3" pad="12"/>
-<connect gate="G$1" pin="DIN2" pad="13"/>
-<connect gate="G$1" pin="DIN1" pad="14"/>
-<connect gate="G$1" pin="ROUT5" pad="15"/>
-<connect gate="G$1" pin="ROUT4" pad="16"/>
-<connect gate="G$1" pin="ROUT3" pad="17"/>
-<connect gate="G$1" pin="ROUT2" pad="18"/>
-<connect gate="G$1" pin="ROUT1" pad="19"/>
-<connect gate="G$1" pin="ROUT2B" pad="20"/>
-<connect gate="G$1" pin="!INVALID" pad="21"/>
-<connect gate="G$1" pin="!FORCEOFF" pad="22"/>
-<connect gate="G$1" pin="FORCEON" pad="23"/>
-<connect gate="G$1" pin="C1-" pad="24"/>
-<connect gate="G$1" pin="GND" pad="25"/>
-<connect gate="G$1" pin="VCC" pad="26"/>
-<connect gate="G$1" pin="V+" pad="27"/>
-<connect gate="G$1" pin="C1+" pad="28"/>
+<connect gate="G$1" pin="C1+" pad="1"/>
+<connect gate="G$1" pin="V+" pad="2"/>
+<connect gate="G$1" pin="C1-" pad="3"/>
+<connect gate="G$1" pin="C2+" pad="4"/>
+<connect gate="G$1" pin="C2-" pad="5"/>
+<connect gate="G$1" pin="V-" pad="6"/>
+<connect gate="G$1" pin="T2OUT" pad="7"/>
+<connect gate="G$1" pin="R2IN" pad="8"/>
+<connect gate="G$1" pin="R2OUT" pad="9"/>
+<connect gate="G$1" pin="T2IN" pad="10"/>
+<connect gate="G$1" pin="T1IN" pad="11"/>
+<connect gate="G$1" pin="R1OUT" pad="12"/>
+<connect gate="G$1" pin="R1IN" pad="13"/>
+<connect gate="G$1" pin="T1OUT" pad="14"/>
+<connect gate="G$1" pin="GND" pad="15"/>
+<connect gate="G$1" pin="VCC" pad="16"/>
 </connects>
 <technologies>
 <technology name=""/>
@@ -1398,14 +1400,14 @@
 <part name="U1" library="echo65" deviceset="TL16C750" device="" value="TL16C750FN"/>
 <part name="U10" library="echo65" deviceset="74ACT245" device="" value="74ACT245"/>
 <part name="U11" library="echo65" deviceset="74ACT244" device="" value="74ACT244"/>
-<part name="U12" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U13" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U14" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U15" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U16" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U17" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U18" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
-<part name="U19" library="echo65" deviceset="MAX3243" device="" value="MAX3243CDW"/>
+<part name="U12" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U13" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U14" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U15" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U16" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U17" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U18" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
+<part name="U19" library="echo65" deviceset="MAX3232" device="" value="MAX3232CPE"/>
 <part name="U2" library="echo65" deviceset="TL16C750" device="" value="TL16C750FN"/>
 <part name="U3" library="echo65" deviceset="TL16C750" device="" value="TL16C750FN"/>
 <part name="U4" library="echo65" deviceset="TL16C750" device="" value="TL16C750FN"/>
@@ -2725,6 +2727,11 @@
 <label x="30.48" y="167.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U1" gate="G$1" pin="!RI"/>
+<wire x1="66.04" y1="218.44" x2="71.12" y2="218.44" width="0.1524" layer="91"/>
+<label x="71.12" y="218.44" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U2" gate="G$1" pin="CS0"/>
 <wire x1="162.56" y1="203.2" x2="157.48" y2="203.2" width="0.1524" layer="91"/>
 <label x="157.48" y="203.2" size="1.27" layer="95" rot="R180"/>
@@ -2738,6 +2745,11 @@
 <pinref part="U2" gate="G$1" pin="VCC"/>
 <wire x1="162.56" y1="167.64" x2="157.48" y2="167.64" width="0.1524" layer="91"/>
 <label x="157.48" y="167.64" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U2" gate="G$1" pin="!RI"/>
+<wire x1="193.04" y1="218.44" x2="198.12" y2="218.44" width="0.1524" layer="91"/>
+<label x="198.12" y="218.44" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U3" gate="G$1" pin="CS0"/>
@@ -2755,6 +2767,11 @@
 <label x="30.48" y="66.04" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U3" gate="G$1" pin="!RI"/>
+<wire x1="66.04" y1="116.84" x2="71.12" y2="116.84" width="0.1524" layer="91"/>
+<label x="71.12" y="116.84" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U4" gate="G$1" pin="CS0"/>
 <wire x1="162.56" y1="101.6" x2="157.48" y2="101.6" width="0.1524" layer="91"/>
 <label x="157.48" y="101.6" size="1.27" layer="95" rot="R180"/>
@@ -2768,6 +2785,11 @@
 <pinref part="U4" gate="G$1" pin="VCC"/>
 <wire x1="162.56" y1="66.04" x2="157.48" y2="66.04" width="0.1524" layer="91"/>
 <label x="157.48" y="66.04" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U4" gate="G$1" pin="!RI"/>
+<wire x1="193.04" y1="116.84" x2="198.12" y2="116.84" width="0.1524" layer="91"/>
+<label x="198.12" y="116.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="BAUD0" class="0">
@@ -2896,90 +2918,6 @@
 <label x="198.12" y="124.46" size="1.27" layer="95"/>
 </segment>
 </net>
-<net name="DCD0_N" class="0">
-<segment>
-<pinref part="U1" gate="G$1" pin="!DCD"/>
-<wire x1="66.04" y1="220.98" x2="71.12" y2="220.98" width="0.1524" layer="91"/>
-<label x="71.12" y="220.98" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD1_N" class="0">
-<segment>
-<pinref part="U2" gate="G$1" pin="!DCD"/>
-<wire x1="193.04" y1="220.98" x2="198.12" y2="220.98" width="0.1524" layer="91"/>
-<label x="198.12" y="220.98" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD2_N" class="0">
-<segment>
-<pinref part="U3" gate="G$1" pin="!DCD"/>
-<wire x1="66.04" y1="119.38" x2="71.12" y2="119.38" width="0.1524" layer="91"/>
-<label x="71.12" y="119.38" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD3_N" class="0">
-<segment>
-<pinref part="U4" gate="G$1" pin="!DCD"/>
-<wire x1="193.04" y1="119.38" x2="198.12" y2="119.38" width="0.1524" layer="91"/>
-<label x="198.12" y="119.38" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR0_N" class="0">
-<segment>
-<pinref part="U1" gate="G$1" pin="!DSR"/>
-<wire x1="66.04" y1="223.52" x2="71.12" y2="223.52" width="0.1524" layer="91"/>
-<label x="71.12" y="223.52" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR1_N" class="0">
-<segment>
-<pinref part="U2" gate="G$1" pin="!DSR"/>
-<wire x1="193.04" y1="223.52" x2="198.12" y2="223.52" width="0.1524" layer="91"/>
-<label x="198.12" y="223.52" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR2_N" class="0">
-<segment>
-<pinref part="U3" gate="G$1" pin="!DSR"/>
-<wire x1="66.04" y1="121.92" x2="71.12" y2="121.92" width="0.1524" layer="91"/>
-<label x="71.12" y="121.92" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR3_N" class="0">
-<segment>
-<pinref part="U4" gate="G$1" pin="!DSR"/>
-<wire x1="193.04" y1="121.92" x2="198.12" y2="121.92" width="0.1524" layer="91"/>
-<label x="198.12" y="121.92" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR0_N" class="0">
-<segment>
-<pinref part="U1" gate="G$1" pin="!DTR"/>
-<wire x1="66.04" y1="228.6" x2="71.12" y2="228.6" width="0.1524" layer="91"/>
-<label x="71.12" y="228.6" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR1_N" class="0">
-<segment>
-<pinref part="U2" gate="G$1" pin="!DTR"/>
-<wire x1="193.04" y1="228.6" x2="198.12" y2="228.6" width="0.1524" layer="91"/>
-<label x="198.12" y="228.6" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR2_N" class="0">
-<segment>
-<pinref part="U3" gate="G$1" pin="!DTR"/>
-<wire x1="66.04" y1="127" x2="71.12" y2="127" width="0.1524" layer="91"/>
-<label x="71.12" y="127" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR3_N" class="0">
-<segment>
-<pinref part="U4" gate="G$1" pin="!DTR"/>
-<wire x1="193.04" y1="127" x2="198.12" y2="127" width="0.1524" layer="91"/>
-<label x="198.12" y="127" size="1.27" layer="95"/>
-</segment>
-</net>
 <net name="GND" class="0">
 <segment>
 <pinref part="U1" gate="G$1" pin="!ADS"/>
@@ -3002,6 +2940,16 @@
 <label x="30.48" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U1" gate="G$1" pin="!DSR"/>
+<wire x1="66.04" y1="223.52" x2="71.12" y2="223.52" width="0.1524" layer="91"/>
+<label x="71.12" y="223.52" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U1" gate="G$1" pin="!DCD"/>
+<wire x1="66.04" y1="220.98" x2="71.12" y2="220.98" width="0.1524" layer="91"/>
+<label x="71.12" y="220.98" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U2" gate="G$1" pin="!ADS"/>
 <wire x1="162.56" y1="208.28" x2="157.48" y2="208.28" width="0.1524" layer="91"/>
 <label x="157.48" y="208.28" size="1.27" layer="95" rot="R180"/>
@@ -3020,6 +2968,16 @@
 <pinref part="U2" gate="G$1" pin="VSS"/>
 <wire x1="162.56" y1="165.1" x2="157.48" y2="165.1" width="0.1524" layer="91"/>
 <label x="157.48" y="165.1" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U2" gate="G$1" pin="!DSR"/>
+<wire x1="193.04" y1="223.52" x2="198.12" y2="223.52" width="0.1524" layer="91"/>
+<label x="198.12" y="223.52" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U2" gate="G$1" pin="!DCD"/>
+<wire x1="193.04" y1="220.98" x2="198.12" y2="220.98" width="0.1524" layer="91"/>
+<label x="198.12" y="220.98" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U3" gate="G$1" pin="!ADS"/>
@@ -3042,6 +3000,16 @@
 <label x="30.48" y="63.5" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U3" gate="G$1" pin="!DSR"/>
+<wire x1="66.04" y1="121.92" x2="71.12" y2="121.92" width="0.1524" layer="91"/>
+<label x="71.12" y="121.92" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U3" gate="G$1" pin="!DCD"/>
+<wire x1="66.04" y1="119.38" x2="71.12" y2="119.38" width="0.1524" layer="91"/>
+<label x="71.12" y="119.38" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U4" gate="G$1" pin="!ADS"/>
 <wire x1="162.56" y1="106.68" x2="157.48" y2="106.68" width="0.1524" layer="91"/>
 <label x="157.48" y="106.68" size="1.27" layer="95" rot="R180"/>
@@ -3060,6 +3028,16 @@
 <pinref part="U4" gate="G$1" pin="VSS"/>
 <wire x1="162.56" y1="63.5" x2="157.48" y2="63.5" width="0.1524" layer="91"/>
 <label x="157.48" y="63.5" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U4" gate="G$1" pin="!DSR"/>
+<wire x1="193.04" y1="121.92" x2="198.12" y2="121.92" width="0.1524" layer="91"/>
+<label x="198.12" y="121.92" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U4" gate="G$1" pin="!DCD"/>
+<wire x1="193.04" y1="119.38" x2="198.12" y2="119.38" width="0.1524" layer="91"/>
+<label x="198.12" y="119.38" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="INT0" class="0">
@@ -3404,34 +3382,6 @@
 <label x="157.48" y="91.44" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
-<net name="RI0_N" class="0">
-<segment>
-<pinref part="U1" gate="G$1" pin="!RI"/>
-<wire x1="66.04" y1="218.44" x2="71.12" y2="218.44" width="0.1524" layer="91"/>
-<label x="71.12" y="218.44" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI1_N" class="0">
-<segment>
-<pinref part="U2" gate="G$1" pin="!RI"/>
-<wire x1="193.04" y1="218.44" x2="198.12" y2="218.44" width="0.1524" layer="91"/>
-<label x="198.12" y="218.44" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI2_N" class="0">
-<segment>
-<pinref part="U3" gate="G$1" pin="!RI"/>
-<wire x1="66.04" y1="116.84" x2="71.12" y2="116.84" width="0.1524" layer="91"/>
-<label x="71.12" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI3_N" class="0">
-<segment>
-<pinref part="U4" gate="G$1" pin="!RI"/>
-<wire x1="193.04" y1="116.84" x2="198.12" y2="116.84" width="0.1524" layer="91"/>
-<label x="198.12" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
 <net name="RTS0_N" class="0">
 <segment>
 <pinref part="U1" gate="G$1" pin="!RTS"/>
@@ -3570,6 +3520,11 @@
 <label x="30.48" y="167.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U5" gate="G$1" pin="!RI"/>
+<wire x1="66.04" y1="218.44" x2="71.12" y2="218.44" width="0.1524" layer="91"/>
+<label x="71.12" y="218.44" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U6" gate="G$1" pin="CS0"/>
 <wire x1="162.56" y1="203.2" x2="157.48" y2="203.2" width="0.1524" layer="91"/>
 <label x="157.48" y="203.2" size="1.27" layer="95" rot="R180"/>
@@ -3583,6 +3538,11 @@
 <pinref part="U6" gate="G$1" pin="VCC"/>
 <wire x1="162.56" y1="167.64" x2="157.48" y2="167.64" width="0.1524" layer="91"/>
 <label x="157.48" y="167.64" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U6" gate="G$1" pin="!RI"/>
+<wire x1="193.04" y1="218.44" x2="198.12" y2="218.44" width="0.1524" layer="91"/>
+<label x="198.12" y="218.44" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U7" gate="G$1" pin="CS0"/>
@@ -3600,6 +3560,11 @@
 <label x="30.48" y="66.04" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U7" gate="G$1" pin="!RI"/>
+<wire x1="66.04" y1="116.84" x2="71.12" y2="116.84" width="0.1524" layer="91"/>
+<label x="71.12" y="116.84" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U8" gate="G$1" pin="CS0"/>
 <wire x1="162.56" y1="101.6" x2="157.48" y2="101.6" width="0.1524" layer="91"/>
 <label x="157.48" y="101.6" size="1.27" layer="95" rot="R180"/>
@@ -3613,6 +3578,11 @@
 <pinref part="U8" gate="G$1" pin="VCC"/>
 <wire x1="162.56" y1="66.04" x2="157.48" y2="66.04" width="0.1524" layer="91"/>
 <label x="157.48" y="66.04" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U8" gate="G$1" pin="!RI"/>
+<wire x1="193.04" y1="116.84" x2="198.12" y2="116.84" width="0.1524" layer="91"/>
+<label x="198.12" y="116.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="BAUD4" class="0">
@@ -3741,90 +3711,6 @@
 <label x="198.12" y="124.46" size="1.27" layer="95"/>
 </segment>
 </net>
-<net name="DCD4_N" class="0">
-<segment>
-<pinref part="U5" gate="G$1" pin="!DCD"/>
-<wire x1="66.04" y1="220.98" x2="71.12" y2="220.98" width="0.1524" layer="91"/>
-<label x="71.12" y="220.98" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD5_N" class="0">
-<segment>
-<pinref part="U6" gate="G$1" pin="!DCD"/>
-<wire x1="193.04" y1="220.98" x2="198.12" y2="220.98" width="0.1524" layer="91"/>
-<label x="198.12" y="220.98" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD6_N" class="0">
-<segment>
-<pinref part="U7" gate="G$1" pin="!DCD"/>
-<wire x1="66.04" y1="119.38" x2="71.12" y2="119.38" width="0.1524" layer="91"/>
-<label x="71.12" y="119.38" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DCD7_N" class="0">
-<segment>
-<pinref part="U8" gate="G$1" pin="!DCD"/>
-<wire x1="193.04" y1="119.38" x2="198.12" y2="119.38" width="0.1524" layer="91"/>
-<label x="198.12" y="119.38" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR4_N" class="0">
-<segment>
-<pinref part="U5" gate="G$1" pin="!DSR"/>
-<wire x1="66.04" y1="223.52" x2="71.12" y2="223.52" width="0.1524" layer="91"/>
-<label x="71.12" y="223.52" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR5_N" class="0">
-<segment>
-<pinref part="U6" gate="G$1" pin="!DSR"/>
-<wire x1="193.04" y1="223.52" x2="198.12" y2="223.52" width="0.1524" layer="91"/>
-<label x="198.12" y="223.52" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR6_N" class="0">
-<segment>
-<pinref part="U7" gate="G$1" pin="!DSR"/>
-<wire x1="66.04" y1="121.92" x2="71.12" y2="121.92" width="0.1524" layer="91"/>
-<label x="71.12" y="121.92" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DSR7_N" class="0">
-<segment>
-<pinref part="U8" gate="G$1" pin="!DSR"/>
-<wire x1="193.04" y1="121.92" x2="198.12" y2="121.92" width="0.1524" layer="91"/>
-<label x="198.12" y="121.92" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR4_N" class="0">
-<segment>
-<pinref part="U5" gate="G$1" pin="!DTR"/>
-<wire x1="66.04" y1="228.6" x2="71.12" y2="228.6" width="0.1524" layer="91"/>
-<label x="71.12" y="228.6" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR5_N" class="0">
-<segment>
-<pinref part="U6" gate="G$1" pin="!DTR"/>
-<wire x1="193.04" y1="228.6" x2="198.12" y2="228.6" width="0.1524" layer="91"/>
-<label x="198.12" y="228.6" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR6_N" class="0">
-<segment>
-<pinref part="U7" gate="G$1" pin="!DTR"/>
-<wire x1="66.04" y1="127" x2="71.12" y2="127" width="0.1524" layer="91"/>
-<label x="71.12" y="127" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="DTR7_N" class="0">
-<segment>
-<pinref part="U8" gate="G$1" pin="!DTR"/>
-<wire x1="193.04" y1="127" x2="198.12" y2="127" width="0.1524" layer="91"/>
-<label x="198.12" y="127" size="1.27" layer="95"/>
-</segment>
-</net>
 <net name="GND" class="0">
 <segment>
 <pinref part="U5" gate="G$1" pin="!ADS"/>
@@ -3847,6 +3733,16 @@
 <label x="30.48" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U5" gate="G$1" pin="!DSR"/>
+<wire x1="66.04" y1="223.52" x2="71.12" y2="223.52" width="0.1524" layer="91"/>
+<label x="71.12" y="223.52" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U5" gate="G$1" pin="!DCD"/>
+<wire x1="66.04" y1="220.98" x2="71.12" y2="220.98" width="0.1524" layer="91"/>
+<label x="71.12" y="220.98" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U6" gate="G$1" pin="!ADS"/>
 <wire x1="162.56" y1="208.28" x2="157.48" y2="208.28" width="0.1524" layer="91"/>
 <label x="157.48" y="208.28" size="1.27" layer="95" rot="R180"/>
@@ -3865,6 +3761,16 @@
 <pinref part="U6" gate="G$1" pin="VSS"/>
 <wire x1="162.56" y1="165.1" x2="157.48" y2="165.1" width="0.1524" layer="91"/>
 <label x="157.48" y="165.1" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U6" gate="G$1" pin="!DSR"/>
+<wire x1="193.04" y1="223.52" x2="198.12" y2="223.52" width="0.1524" layer="91"/>
+<label x="198.12" y="223.52" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U6" gate="G$1" pin="!DCD"/>
+<wire x1="193.04" y1="220.98" x2="198.12" y2="220.98" width="0.1524" layer="91"/>
+<label x="198.12" y="220.98" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U7" gate="G$1" pin="!ADS"/>
@@ -3887,6 +3793,16 @@
 <label x="30.48" y="63.5" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="U7" gate="G$1" pin="!DSR"/>
+<wire x1="66.04" y1="121.92" x2="71.12" y2="121.92" width="0.1524" layer="91"/>
+<label x="71.12" y="121.92" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U7" gate="G$1" pin="!DCD"/>
+<wire x1="66.04" y1="119.38" x2="71.12" y2="119.38" width="0.1524" layer="91"/>
+<label x="71.12" y="119.38" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="U8" gate="G$1" pin="!ADS"/>
 <wire x1="162.56" y1="106.68" x2="157.48" y2="106.68" width="0.1524" layer="91"/>
 <label x="157.48" y="106.68" size="1.27" layer="95" rot="R180"/>
@@ -3905,6 +3821,16 @@
 <pinref part="U8" gate="G$1" pin="VSS"/>
 <wire x1="162.56" y1="63.5" x2="157.48" y2="63.5" width="0.1524" layer="91"/>
 <label x="157.48" y="63.5" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="U8" gate="G$1" pin="!DSR"/>
+<wire x1="193.04" y1="121.92" x2="198.12" y2="121.92" width="0.1524" layer="91"/>
+<label x="198.12" y="121.92" size="1.27" layer="95"/>
+</segment>
+<segment>
+<pinref part="U8" gate="G$1" pin="!DCD"/>
+<wire x1="193.04" y1="119.38" x2="198.12" y2="119.38" width="0.1524" layer="91"/>
+<label x="198.12" y="119.38" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="INT4" class="0">
@@ -4249,34 +4175,6 @@
 <label x="157.48" y="91.44" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
-<net name="RI4_N" class="0">
-<segment>
-<pinref part="U5" gate="G$1" pin="!RI"/>
-<wire x1="66.04" y1="218.44" x2="71.12" y2="218.44" width="0.1524" layer="91"/>
-<label x="71.12" y="218.44" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI5_N" class="0">
-<segment>
-<pinref part="U6" gate="G$1" pin="!RI"/>
-<wire x1="193.04" y1="218.44" x2="198.12" y2="218.44" width="0.1524" layer="91"/>
-<label x="198.12" y="218.44" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI6_N" class="0">
-<segment>
-<pinref part="U7" gate="G$1" pin="!RI"/>
-<wire x1="66.04" y1="116.84" x2="71.12" y2="116.84" width="0.1524" layer="91"/>
-<label x="71.12" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI7_N" class="0">
-<segment>
-<pinref part="U8" gate="G$1" pin="!RI"/>
-<wire x1="193.04" y1="116.84" x2="198.12" y2="116.84" width="0.1524" layer="91"/>
-<label x="198.12" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
 <net name="RTS4_N" class="0">
 <segment>
 <pinref part="U5" gate="G$1" pin="!RTS"/>
@@ -4388,7 +4286,7 @@
 <sheet>
 <plain>
 <text x="0" y="285" size="3.81" layer="97">echo65 8-port serial card - sheet 5: RS-232 ports 0-3</text>
-<text x="0" y="278" size="2.54" layer="97">MAX3243 pinout and pump capacitor values: check against the datasheet</text>
+<text x="0" y="278" size="2.54" layer="97">MAX3232 (DIP-16, MAX232 pinout). Only TXD/RXD/RTS/CTS are used.</text>
 </plain>
 <instances>
 <instance part="C16" gate="G$1" x="210.82" y="238.76"/>
@@ -4445,64 +4343,24 @@
 <label x="200.66" y="17.78" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U12" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="220.98" x2="45.72" y2="220.98" width="0.1524" layer="91"/>
-<label x="45.72" y="220.98" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U12" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="218.44" x2="45.72" y2="218.44" width="0.1524" layer="91"/>
-<label x="45.72" y="218.44" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
 <pinref part="U12" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="210.82" x2="45.72" y2="210.82" width="0.1524" layer="91"/>
-<label x="45.72" y="210.82" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="157.48" x2="45.72" y2="157.48" width="0.1524" layer="91"/>
-<label x="45.72" y="157.48" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="154.94" x2="45.72" y2="154.94" width="0.1524" layer="91"/>
-<label x="45.72" y="154.94" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="228.6" x2="48.26" y2="228.6" width="0.1524" layer="91"/>
+<label x="48.26" y="228.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="147.32" x2="45.72" y2="147.32" width="0.1524" layer="91"/>
-<label x="45.72" y="147.32" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="93.98" x2="45.72" y2="93.98" width="0.1524" layer="91"/>
-<label x="45.72" y="93.98" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="91.44" x2="45.72" y2="91.44" width="0.1524" layer="91"/>
-<label x="45.72" y="91.44" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="165.1" x2="48.26" y2="165.1" width="0.1524" layer="91"/>
+<label x="48.26" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="83.82" x2="45.72" y2="83.82" width="0.1524" layer="91"/>
-<label x="45.72" y="83.82" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="30.48" x2="45.72" y2="30.48" width="0.1524" layer="91"/>
-<label x="45.72" y="30.48" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="27.94" x2="45.72" y2="27.94" width="0.1524" layer="91"/>
-<label x="45.72" y="27.94" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="101.6" x2="48.26" y2="101.6" width="0.1524" layer="91"/>
+<label x="48.26" y="101.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="20.32" x2="45.72" y2="20.32" width="0.1524" layer="91"/>
-<label x="45.72" y="20.32" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="38.1" x2="48.26" y2="38.1" width="0.1524" layer="91"/>
+<label x="48.26" y="38.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="C1N_0" class="0">
@@ -4513,8 +4371,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="220.98" x2="81.28" y2="220.98" width="0.1524" layer="91"/>
-<label x="81.28" y="220.98" size="1.27" layer="95"/>
+<wire x1="73.66" y1="226.06" x2="78.74" y2="226.06" width="0.1524" layer="91"/>
+<label x="78.74" y="226.06" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_1" class="0">
@@ -4525,8 +4383,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="157.48" x2="81.28" y2="157.48" width="0.1524" layer="91"/>
-<label x="81.28" y="157.48" size="1.27" layer="95"/>
+<wire x1="73.66" y1="162.56" x2="78.74" y2="162.56" width="0.1524" layer="91"/>
+<label x="78.74" y="162.56" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_2" class="0">
@@ -4537,8 +4395,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="93.98" x2="81.28" y2="93.98" width="0.1524" layer="91"/>
-<label x="81.28" y="93.98" size="1.27" layer="95"/>
+<wire x1="73.66" y1="99.06" x2="78.74" y2="99.06" width="0.1524" layer="91"/>
+<label x="78.74" y="99.06" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_3" class="0">
@@ -4549,8 +4407,8 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="30.48" x2="81.28" y2="30.48" width="0.1524" layer="91"/>
-<label x="81.28" y="30.48" size="1.27" layer="95"/>
+<wire x1="73.66" y1="35.56" x2="78.74" y2="35.56" width="0.1524" layer="91"/>
+<label x="78.74" y="35.56" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_0" class="0">
@@ -4561,8 +4419,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="223.52" x2="81.28" y2="223.52" width="0.1524" layer="91"/>
-<label x="81.28" y="223.52" size="1.27" layer="95"/>
+<wire x1="73.66" y1="228.6" x2="78.74" y2="228.6" width="0.1524" layer="91"/>
+<label x="78.74" y="228.6" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_1" class="0">
@@ -4573,8 +4431,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="160.02" x2="81.28" y2="160.02" width="0.1524" layer="91"/>
-<label x="81.28" y="160.02" size="1.27" layer="95"/>
+<wire x1="73.66" y1="165.1" x2="78.74" y2="165.1" width="0.1524" layer="91"/>
+<label x="78.74" y="165.1" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_2" class="0">
@@ -4585,8 +4443,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="96.52" x2="81.28" y2="96.52" width="0.1524" layer="91"/>
-<label x="81.28" y="96.52" size="1.27" layer="95"/>
+<wire x1="73.66" y1="101.6" x2="78.74" y2="101.6" width="0.1524" layer="91"/>
+<label x="78.74" y="101.6" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_3" class="0">
@@ -4597,8 +4455,8 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="33.02" x2="81.28" y2="33.02" width="0.1524" layer="91"/>
-<label x="81.28" y="33.02" size="1.27" layer="95"/>
+<wire x1="73.66" y1="38.1" x2="78.74" y2="38.1" width="0.1524" layer="91"/>
+<label x="78.74" y="38.1" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_0" class="0">
@@ -4609,8 +4467,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="215.9" x2="81.28" y2="215.9" width="0.1524" layer="91"/>
-<label x="81.28" y="215.9" size="1.27" layer="95"/>
+<wire x1="73.66" y1="220.98" x2="78.74" y2="220.98" width="0.1524" layer="91"/>
+<label x="78.74" y="220.98" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_1" class="0">
@@ -4621,8 +4479,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="152.4" x2="81.28" y2="152.4" width="0.1524" layer="91"/>
-<label x="81.28" y="152.4" size="1.27" layer="95"/>
+<wire x1="73.66" y1="157.48" x2="78.74" y2="157.48" width="0.1524" layer="91"/>
+<label x="78.74" y="157.48" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_2" class="0">
@@ -4633,8 +4491,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="88.9" x2="81.28" y2="88.9" width="0.1524" layer="91"/>
-<label x="81.28" y="88.9" size="1.27" layer="95"/>
+<wire x1="73.66" y1="93.98" x2="78.74" y2="93.98" width="0.1524" layer="91"/>
+<label x="78.74" y="93.98" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_3" class="0">
@@ -4645,8 +4503,8 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="25.4" x2="81.28" y2="25.4" width="0.1524" layer="91"/>
-<label x="81.28" y="25.4" size="1.27" layer="95"/>
+<wire x1="73.66" y1="30.48" x2="78.74" y2="30.48" width="0.1524" layer="91"/>
+<label x="78.74" y="30.48" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_0" class="0">
@@ -4657,8 +4515,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="218.44" x2="81.28" y2="218.44" width="0.1524" layer="91"/>
-<label x="81.28" y="218.44" size="1.27" layer="95"/>
+<wire x1="73.66" y1="223.52" x2="78.74" y2="223.52" width="0.1524" layer="91"/>
+<label x="78.74" y="223.52" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_1" class="0">
@@ -4669,8 +4527,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="154.94" x2="81.28" y2="154.94" width="0.1524" layer="91"/>
-<label x="81.28" y="154.94" size="1.27" layer="95"/>
+<wire x1="73.66" y1="160.02" x2="78.74" y2="160.02" width="0.1524" layer="91"/>
+<label x="78.74" y="160.02" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_2" class="0">
@@ -4681,8 +4539,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="91.44" x2="81.28" y2="91.44" width="0.1524" layer="91"/>
-<label x="81.28" y="91.44" size="1.27" layer="95"/>
+<wire x1="73.66" y1="96.52" x2="78.74" y2="96.52" width="0.1524" layer="91"/>
+<label x="78.74" y="96.52" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_3" class="0">
@@ -4693,120 +4551,36 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="27.94" x2="81.28" y2="27.94" width="0.1524" layer="91"/>
-<label x="81.28" y="27.94" size="1.27" layer="95"/>
+<wire x1="73.66" y1="33.02" x2="78.74" y2="33.02" width="0.1524" layer="91"/>
+<label x="78.74" y="33.02" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="CTS0_N" class="0">
 <segment>
-<pinref part="U12" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="236.22" x2="45.72" y2="236.22" width="0.1524" layer="91"/>
-<label x="45.72" y="236.22" size="1.27" layer="95" rot="R180"/>
+<pinref part="U12" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="233.68" x2="48.26" y2="233.68" width="0.1524" layer="91"/>
+<label x="48.26" y="233.68" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS1_N" class="0">
 <segment>
-<pinref part="U13" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="172.72" x2="45.72" y2="172.72" width="0.1524" layer="91"/>
-<label x="45.72" y="172.72" size="1.27" layer="95" rot="R180"/>
+<pinref part="U13" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="170.18" x2="48.26" y2="170.18" width="0.1524" layer="91"/>
+<label x="48.26" y="170.18" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS2_N" class="0">
 <segment>
-<pinref part="U14" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="109.22" x2="45.72" y2="109.22" width="0.1524" layer="91"/>
-<label x="45.72" y="109.22" size="1.27" layer="95" rot="R180"/>
+<pinref part="U14" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="106.68" x2="48.26" y2="106.68" width="0.1524" layer="91"/>
+<label x="48.26" y="106.68" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS3_N" class="0">
 <segment>
-<pinref part="U15" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="45.72" x2="45.72" y2="45.72" width="0.1524" layer="91"/>
-<label x="45.72" y="45.72" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD0_N" class="0">
-<segment>
-<pinref part="U12" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="231.14" x2="45.72" y2="231.14" width="0.1524" layer="91"/>
-<label x="45.72" y="231.14" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD1_N" class="0">
-<segment>
-<pinref part="U13" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="167.64" x2="45.72" y2="167.64" width="0.1524" layer="91"/>
-<label x="45.72" y="167.64" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD2_N" class="0">
-<segment>
-<pinref part="U14" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="104.14" x2="45.72" y2="104.14" width="0.1524" layer="91"/>
-<label x="45.72" y="104.14" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD3_N" class="0">
-<segment>
-<pinref part="U15" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="40.64" x2="45.72" y2="40.64" width="0.1524" layer="91"/>
-<label x="45.72" y="40.64" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR0_N" class="0">
-<segment>
-<pinref part="U12" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="233.68" x2="45.72" y2="233.68" width="0.1524" layer="91"/>
-<label x="45.72" y="233.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR1_N" class="0">
-<segment>
-<pinref part="U13" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="170.18" x2="45.72" y2="170.18" width="0.1524" layer="91"/>
-<label x="45.72" y="170.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR2_N" class="0">
-<segment>
-<pinref part="U14" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="106.68" x2="45.72" y2="106.68" width="0.1524" layer="91"/>
-<label x="45.72" y="106.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR3_N" class="0">
-<segment>
-<pinref part="U15" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="43.18" x2="45.72" y2="43.18" width="0.1524" layer="91"/>
-<label x="45.72" y="43.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR0_N" class="0">
-<segment>
-<pinref part="U12" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="243.84" x2="45.72" y2="243.84" width="0.1524" layer="91"/>
-<label x="45.72" y="243.84" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR1_N" class="0">
-<segment>
-<pinref part="U13" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="180.34" x2="45.72" y2="180.34" width="0.1524" layer="91"/>
-<label x="45.72" y="180.34" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR2_N" class="0">
-<segment>
-<pinref part="U14" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="116.84" x2="45.72" y2="116.84" width="0.1524" layer="91"/>
-<label x="45.72" y="116.84" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR3_N" class="0">
-<segment>
-<pinref part="U15" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="53.34" x2="45.72" y2="53.34" width="0.1524" layer="91"/>
-<label x="45.72" y="53.34" size="1.27" layer="95" rot="R180"/>
+<pinref part="U15" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="43.18" x2="48.26" y2="43.18" width="0.1524" layer="91"/>
+<label x="48.26" y="43.18" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="GND" class="0">
@@ -4892,23 +4666,23 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="208.28" x2="45.72" y2="208.28" width="0.1524" layer="91"/>
-<label x="45.72" y="208.28" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="226.06" x2="48.26" y2="226.06" width="0.1524" layer="91"/>
+<label x="48.26" y="226.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="144.78" x2="45.72" y2="144.78" width="0.1524" layer="91"/>
-<label x="45.72" y="144.78" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="162.56" x2="48.26" y2="162.56" width="0.1524" layer="91"/>
+<label x="48.26" y="162.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="81.28" x2="45.72" y2="81.28" width="0.1524" layer="91"/>
-<label x="45.72" y="81.28" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="99.06" x2="48.26" y2="99.06" width="0.1524" layer="91"/>
+<label x="48.26" y="99.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="17.78" x2="45.72" y2="17.78" width="0.1524" layer="91"/>
-<label x="45.72" y="17.78" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="35.56" x2="48.26" y2="35.56" width="0.1524" layer="91"/>
+<label x="48.26" y="35.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="P0_CTS" class="0">
@@ -4918,57 +4692,9 @@
 <label x="171.45" y="228.6" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U12" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="236.22" x2="81.28" y2="236.22" width="0.1524" layer="91"/>
-<label x="81.28" y="236.22" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P0_DCD" class="0">
-<segment>
-<pinref part="J3" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="233.68" x2="148.59" y2="233.68" width="0.1524" layer="91"/>
-<label x="148.59" y="233.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U12" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="231.14" x2="81.28" y2="231.14" width="0.1524" layer="91"/>
-<label x="81.28" y="231.14" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P0_DSR" class="0">
-<segment>
-<pinref part="J3" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="233.68" x2="171.45" y2="233.68" width="0.1524" layer="91"/>
-<label x="171.45" y="233.68" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U12" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="233.68" x2="81.28" y2="233.68" width="0.1524" layer="91"/>
-<label x="81.28" y="233.68" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P0_DTR" class="0">
-<segment>
-<pinref part="J3" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="226.06" x2="148.59" y2="226.06" width="0.1524" layer="91"/>
-<label x="148.59" y="226.06" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U12" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="243.84" x2="81.28" y2="243.84" width="0.1524" layer="91"/>
-<label x="81.28" y="243.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P0_RI" class="0">
-<segment>
-<pinref part="J3" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="226.06" x2="171.45" y2="226.06" width="0.1524" layer="91"/>
-<label x="171.45" y="226.06" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U12" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="228.6" x2="81.28" y2="228.6" width="0.1524" layer="91"/>
-<label x="81.28" y="228.6" size="1.27" layer="95"/>
+<pinref part="U12" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="233.68" x2="78.74" y2="233.68" width="0.1524" layer="91"/>
+<label x="78.74" y="233.68" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P0_RTS" class="0">
@@ -4978,9 +4704,9 @@
 <label x="171.45" y="231.14" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U12" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="246.38" x2="81.28" y2="246.38" width="0.1524" layer="91"/>
-<label x="81.28" y="246.38" size="1.27" layer="95"/>
+<pinref part="U12" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="241.3" x2="78.74" y2="241.3" width="0.1524" layer="91"/>
+<label x="78.74" y="241.3" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P0_RXD" class="0">
@@ -4990,9 +4716,9 @@
 <label x="148.59" y="231.14" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U12" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="238.76" x2="81.28" y2="238.76" width="0.1524" layer="91"/>
-<label x="81.28" y="238.76" size="1.27" layer="95"/>
+<pinref part="U12" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="236.22" x2="78.74" y2="236.22" width="0.1524" layer="91"/>
+<label x="78.74" y="236.22" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P0_TXD" class="0">
@@ -5002,9 +4728,9 @@
 <label x="148.59" y="228.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U12" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="248.92" x2="81.28" y2="248.92" width="0.1524" layer="91"/>
-<label x="81.28" y="248.92" size="1.27" layer="95"/>
+<pinref part="U12" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="243.84" x2="78.74" y2="243.84" width="0.1524" layer="91"/>
+<label x="78.74" y="243.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P1_CTS" class="0">
@@ -5014,57 +4740,9 @@
 <label x="171.45" y="165.1" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U13" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="172.72" x2="81.28" y2="172.72" width="0.1524" layer="91"/>
-<label x="81.28" y="172.72" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P1_DCD" class="0">
-<segment>
-<pinref part="J4" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="170.18" x2="148.59" y2="170.18" width="0.1524" layer="91"/>
-<label x="148.59" y="170.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="167.64" x2="81.28" y2="167.64" width="0.1524" layer="91"/>
-<label x="81.28" y="167.64" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P1_DSR" class="0">
-<segment>
-<pinref part="J4" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="170.18" x2="171.45" y2="170.18" width="0.1524" layer="91"/>
-<label x="171.45" y="170.18" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="170.18" x2="81.28" y2="170.18" width="0.1524" layer="91"/>
-<label x="81.28" y="170.18" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P1_DTR" class="0">
-<segment>
-<pinref part="J4" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="162.56" x2="148.59" y2="162.56" width="0.1524" layer="91"/>
-<label x="148.59" y="162.56" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="180.34" x2="81.28" y2="180.34" width="0.1524" layer="91"/>
-<label x="81.28" y="180.34" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P1_RI" class="0">
-<segment>
-<pinref part="J4" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="162.56" x2="171.45" y2="162.56" width="0.1524" layer="91"/>
-<label x="171.45" y="162.56" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U13" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="165.1" x2="81.28" y2="165.1" width="0.1524" layer="91"/>
-<label x="81.28" y="165.1" size="1.27" layer="95"/>
+<pinref part="U13" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="170.18" x2="78.74" y2="170.18" width="0.1524" layer="91"/>
+<label x="78.74" y="170.18" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P1_RTS" class="0">
@@ -5074,9 +4752,9 @@
 <label x="171.45" y="167.64" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U13" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="182.88" x2="81.28" y2="182.88" width="0.1524" layer="91"/>
-<label x="81.28" y="182.88" size="1.27" layer="95"/>
+<pinref part="U13" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="177.8" x2="78.74" y2="177.8" width="0.1524" layer="91"/>
+<label x="78.74" y="177.8" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P1_RXD" class="0">
@@ -5086,9 +4764,9 @@
 <label x="148.59" y="167.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U13" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="175.26" x2="81.28" y2="175.26" width="0.1524" layer="91"/>
-<label x="81.28" y="175.26" size="1.27" layer="95"/>
+<pinref part="U13" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="172.72" x2="78.74" y2="172.72" width="0.1524" layer="91"/>
+<label x="78.74" y="172.72" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P1_TXD" class="0">
@@ -5098,9 +4776,9 @@
 <label x="148.59" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U13" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="185.42" x2="81.28" y2="185.42" width="0.1524" layer="91"/>
-<label x="81.28" y="185.42" size="1.27" layer="95"/>
+<pinref part="U13" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="180.34" x2="78.74" y2="180.34" width="0.1524" layer="91"/>
+<label x="78.74" y="180.34" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P2_CTS" class="0">
@@ -5110,57 +4788,9 @@
 <label x="171.45" y="101.6" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U14" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="109.22" x2="81.28" y2="109.22" width="0.1524" layer="91"/>
-<label x="81.28" y="109.22" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P2_DCD" class="0">
-<segment>
-<pinref part="J5" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="106.68" x2="148.59" y2="106.68" width="0.1524" layer="91"/>
-<label x="148.59" y="106.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="104.14" x2="81.28" y2="104.14" width="0.1524" layer="91"/>
-<label x="81.28" y="104.14" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P2_DSR" class="0">
-<segment>
-<pinref part="J5" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="106.68" x2="171.45" y2="106.68" width="0.1524" layer="91"/>
-<label x="171.45" y="106.68" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="106.68" x2="81.28" y2="106.68" width="0.1524" layer="91"/>
-<label x="81.28" y="106.68" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P2_DTR" class="0">
-<segment>
-<pinref part="J5" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="99.06" x2="148.59" y2="99.06" width="0.1524" layer="91"/>
-<label x="148.59" y="99.06" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="116.84" x2="81.28" y2="116.84" width="0.1524" layer="91"/>
-<label x="81.28" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P2_RI" class="0">
-<segment>
-<pinref part="J5" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="99.06" x2="171.45" y2="99.06" width="0.1524" layer="91"/>
-<label x="171.45" y="99.06" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U14" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="101.6" x2="81.28" y2="101.6" width="0.1524" layer="91"/>
-<label x="81.28" y="101.6" size="1.27" layer="95"/>
+<pinref part="U14" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="106.68" x2="78.74" y2="106.68" width="0.1524" layer="91"/>
+<label x="78.74" y="106.68" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P2_RTS" class="0">
@@ -5170,9 +4800,9 @@
 <label x="171.45" y="104.14" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U14" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="119.38" x2="81.28" y2="119.38" width="0.1524" layer="91"/>
-<label x="81.28" y="119.38" size="1.27" layer="95"/>
+<pinref part="U14" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="114.3" x2="78.74" y2="114.3" width="0.1524" layer="91"/>
+<label x="78.74" y="114.3" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P2_RXD" class="0">
@@ -5182,9 +4812,9 @@
 <label x="148.59" y="104.14" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U14" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="111.76" x2="81.28" y2="111.76" width="0.1524" layer="91"/>
-<label x="81.28" y="111.76" size="1.27" layer="95"/>
+<pinref part="U14" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="109.22" x2="78.74" y2="109.22" width="0.1524" layer="91"/>
+<label x="78.74" y="109.22" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P2_TXD" class="0">
@@ -5194,9 +4824,9 @@
 <label x="148.59" y="101.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U14" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="121.92" x2="81.28" y2="121.92" width="0.1524" layer="91"/>
-<label x="81.28" y="121.92" size="1.27" layer="95"/>
+<pinref part="U14" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="116.84" x2="78.74" y2="116.84" width="0.1524" layer="91"/>
+<label x="78.74" y="116.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P3_CTS" class="0">
@@ -5206,57 +4836,9 @@
 <label x="171.45" y="38.1" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U15" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="45.72" x2="81.28" y2="45.72" width="0.1524" layer="91"/>
-<label x="81.28" y="45.72" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P3_DCD" class="0">
-<segment>
-<pinref part="J6" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="43.18" x2="148.59" y2="43.18" width="0.1524" layer="91"/>
-<label x="148.59" y="43.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="40.64" x2="81.28" y2="40.64" width="0.1524" layer="91"/>
-<label x="81.28" y="40.64" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P3_DSR" class="0">
-<segment>
-<pinref part="J6" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="43.18" x2="171.45" y2="43.18" width="0.1524" layer="91"/>
-<label x="171.45" y="43.18" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="43.18" x2="81.28" y2="43.18" width="0.1524" layer="91"/>
-<label x="81.28" y="43.18" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P3_DTR" class="0">
-<segment>
-<pinref part="J6" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="35.56" x2="148.59" y2="35.56" width="0.1524" layer="91"/>
-<label x="148.59" y="35.56" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="53.34" x2="81.28" y2="53.34" width="0.1524" layer="91"/>
-<label x="81.28" y="53.34" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P3_RI" class="0">
-<segment>
-<pinref part="J6" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="35.56" x2="171.45" y2="35.56" width="0.1524" layer="91"/>
-<label x="171.45" y="35.56" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U15" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="38.1" x2="81.28" y2="38.1" width="0.1524" layer="91"/>
-<label x="81.28" y="38.1" size="1.27" layer="95"/>
+<pinref part="U15" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="43.18" x2="78.74" y2="43.18" width="0.1524" layer="91"/>
+<label x="78.74" y="43.18" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P3_RTS" class="0">
@@ -5266,9 +4848,9 @@
 <label x="171.45" y="40.64" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U15" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="55.88" x2="81.28" y2="55.88" width="0.1524" layer="91"/>
-<label x="81.28" y="55.88" size="1.27" layer="95"/>
+<pinref part="U15" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="50.8" x2="78.74" y2="50.8" width="0.1524" layer="91"/>
+<label x="78.74" y="50.8" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P3_RXD" class="0">
@@ -5278,9 +4860,9 @@
 <label x="148.59" y="40.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U15" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="48.26" x2="81.28" y2="48.26" width="0.1524" layer="91"/>
-<label x="81.28" y="48.26" size="1.27" layer="95"/>
+<pinref part="U15" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="45.72" x2="78.74" y2="45.72" width="0.1524" layer="91"/>
+<label x="78.74" y="45.72" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P3_TXD" class="0">
@@ -5290,121 +4872,93 @@
 <label x="148.59" y="38.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U15" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="58.42" x2="81.28" y2="58.42" width="0.1524" layer="91"/>
-<label x="81.28" y="58.42" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI0_N" class="0">
-<segment>
-<pinref part="U12" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="228.6" x2="45.72" y2="228.6" width="0.1524" layer="91"/>
-<label x="45.72" y="228.6" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI1_N" class="0">
-<segment>
-<pinref part="U13" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="165.1" x2="45.72" y2="165.1" width="0.1524" layer="91"/>
-<label x="45.72" y="165.1" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI2_N" class="0">
-<segment>
-<pinref part="U14" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="101.6" x2="45.72" y2="101.6" width="0.1524" layer="91"/>
-<label x="45.72" y="101.6" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI3_N" class="0">
-<segment>
-<pinref part="U15" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="38.1" x2="45.72" y2="38.1" width="0.1524" layer="91"/>
-<label x="45.72" y="38.1" size="1.27" layer="95" rot="R180"/>
+<pinref part="U15" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="53.34" x2="78.74" y2="53.34" width="0.1524" layer="91"/>
+<label x="78.74" y="53.34" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="RTS0_N" class="0">
 <segment>
-<pinref part="U12" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="246.38" x2="45.72" y2="246.38" width="0.1524" layer="91"/>
-<label x="45.72" y="246.38" size="1.27" layer="95" rot="R180"/>
+<pinref part="U12" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="241.3" x2="48.26" y2="241.3" width="0.1524" layer="91"/>
+<label x="48.26" y="241.3" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS1_N" class="0">
 <segment>
-<pinref part="U13" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="182.88" x2="45.72" y2="182.88" width="0.1524" layer="91"/>
-<label x="45.72" y="182.88" size="1.27" layer="95" rot="R180"/>
+<pinref part="U13" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="177.8" x2="48.26" y2="177.8" width="0.1524" layer="91"/>
+<label x="48.26" y="177.8" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS2_N" class="0">
 <segment>
-<pinref part="U14" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="119.38" x2="45.72" y2="119.38" width="0.1524" layer="91"/>
-<label x="45.72" y="119.38" size="1.27" layer="95" rot="R180"/>
+<pinref part="U14" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="114.3" x2="48.26" y2="114.3" width="0.1524" layer="91"/>
+<label x="48.26" y="114.3" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS3_N" class="0">
 <segment>
-<pinref part="U15" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="55.88" x2="45.72" y2="55.88" width="0.1524" layer="91"/>
-<label x="45.72" y="55.88" size="1.27" layer="95" rot="R180"/>
+<pinref part="U15" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="50.8" x2="48.26" y2="50.8" width="0.1524" layer="91"/>
+<label x="48.26" y="50.8" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN0" class="0">
 <segment>
-<pinref part="U12" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="238.76" x2="45.72" y2="238.76" width="0.1524" layer="91"/>
-<label x="45.72" y="238.76" size="1.27" layer="95" rot="R180"/>
+<pinref part="U12" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="236.22" x2="48.26" y2="236.22" width="0.1524" layer="91"/>
+<label x="48.26" y="236.22" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN1" class="0">
 <segment>
-<pinref part="U13" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="175.26" x2="45.72" y2="175.26" width="0.1524" layer="91"/>
-<label x="45.72" y="175.26" size="1.27" layer="95" rot="R180"/>
+<pinref part="U13" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="172.72" x2="48.26" y2="172.72" width="0.1524" layer="91"/>
+<label x="48.26" y="172.72" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN2" class="0">
 <segment>
-<pinref part="U14" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="111.76" x2="45.72" y2="111.76" width="0.1524" layer="91"/>
-<label x="45.72" y="111.76" size="1.27" layer="95" rot="R180"/>
+<pinref part="U14" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="109.22" x2="48.26" y2="109.22" width="0.1524" layer="91"/>
+<label x="48.26" y="109.22" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN3" class="0">
 <segment>
-<pinref part="U15" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="48.26" x2="45.72" y2="48.26" width="0.1524" layer="91"/>
-<label x="45.72" y="48.26" size="1.27" layer="95" rot="R180"/>
+<pinref part="U15" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="45.72" x2="48.26" y2="45.72" width="0.1524" layer="91"/>
+<label x="48.26" y="45.72" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT0" class="0">
 <segment>
-<pinref part="U12" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="248.92" x2="45.72" y2="248.92" width="0.1524" layer="91"/>
-<label x="45.72" y="248.92" size="1.27" layer="95" rot="R180"/>
+<pinref part="U12" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="243.84" x2="48.26" y2="243.84" width="0.1524" layer="91"/>
+<label x="48.26" y="243.84" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT1" class="0">
 <segment>
-<pinref part="U13" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="185.42" x2="45.72" y2="185.42" width="0.1524" layer="91"/>
-<label x="45.72" y="185.42" size="1.27" layer="95" rot="R180"/>
+<pinref part="U13" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="180.34" x2="48.26" y2="180.34" width="0.1524" layer="91"/>
+<label x="48.26" y="180.34" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT2" class="0">
 <segment>
-<pinref part="U14" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="121.92" x2="45.72" y2="121.92" width="0.1524" layer="91"/>
-<label x="45.72" y="121.92" size="1.27" layer="95" rot="R180"/>
+<pinref part="U14" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="116.84" x2="48.26" y2="116.84" width="0.1524" layer="91"/>
+<label x="48.26" y="116.84" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT3" class="0">
 <segment>
-<pinref part="U15" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="58.42" x2="45.72" y2="58.42" width="0.1524" layer="91"/>
-<label x="45.72" y="58.42" size="1.27" layer="95" rot="R180"/>
+<pinref part="U15" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="53.34" x2="48.26" y2="53.34" width="0.1524" layer="91"/>
+<label x="48.26" y="53.34" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="VN_0" class="0">
@@ -5415,8 +4969,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="208.28" x2="81.28" y2="208.28" width="0.1524" layer="91"/>
-<label x="81.28" y="208.28" size="1.27" layer="95"/>
+<wire x1="73.66" y1="213.36" x2="78.74" y2="213.36" width="0.1524" layer="91"/>
+<label x="78.74" y="213.36" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_1" class="0">
@@ -5427,8 +4981,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="144.78" x2="81.28" y2="144.78" width="0.1524" layer="91"/>
-<label x="81.28" y="144.78" size="1.27" layer="95"/>
+<wire x1="73.66" y1="149.86" x2="78.74" y2="149.86" width="0.1524" layer="91"/>
+<label x="78.74" y="149.86" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_2" class="0">
@@ -5439,8 +4993,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="81.28" x2="81.28" y2="81.28" width="0.1524" layer="91"/>
-<label x="81.28" y="81.28" size="1.27" layer="95"/>
+<wire x1="73.66" y1="86.36" x2="78.74" y2="86.36" width="0.1524" layer="91"/>
+<label x="78.74" y="86.36" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_3" class="0">
@@ -5451,8 +5005,8 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="17.78" x2="81.28" y2="17.78" width="0.1524" layer="91"/>
-<label x="81.28" y="17.78" size="1.27" layer="95"/>
+<wire x1="73.66" y1="22.86" x2="78.74" y2="22.86" width="0.1524" layer="91"/>
+<label x="78.74" y="22.86" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_0" class="0">
@@ -5463,8 +5017,8 @@
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="210.82" x2="81.28" y2="210.82" width="0.1524" layer="91"/>
-<label x="81.28" y="210.82" size="1.27" layer="95"/>
+<wire x1="73.66" y1="215.9" x2="78.74" y2="215.9" width="0.1524" layer="91"/>
+<label x="78.74" y="215.9" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_1" class="0">
@@ -5475,8 +5029,8 @@
 </segment>
 <segment>
 <pinref part="U13" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="147.32" x2="81.28" y2="147.32" width="0.1524" layer="91"/>
-<label x="81.28" y="147.32" size="1.27" layer="95"/>
+<wire x1="73.66" y1="152.4" x2="78.74" y2="152.4" width="0.1524" layer="91"/>
+<label x="78.74" y="152.4" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_2" class="0">
@@ -5487,8 +5041,8 @@
 </segment>
 <segment>
 <pinref part="U14" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="83.82" x2="81.28" y2="83.82" width="0.1524" layer="91"/>
-<label x="81.28" y="83.82" size="1.27" layer="95"/>
+<wire x1="73.66" y1="88.9" x2="78.74" y2="88.9" width="0.1524" layer="91"/>
+<label x="78.74" y="88.9" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_3" class="0">
@@ -5499,8 +5053,8 @@
 </segment>
 <segment>
 <pinref part="U15" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="20.32" x2="81.28" y2="20.32" width="0.1524" layer="91"/>
-<label x="81.28" y="20.32" size="1.27" layer="95"/>
+<wire x1="73.66" y1="25.4" x2="78.74" y2="25.4" width="0.1524" layer="91"/>
+<label x="78.74" y="25.4" size="1.27" layer="95"/>
 </segment>
 </net>
 </nets>
@@ -5508,7 +5062,7 @@
 <sheet>
 <plain>
 <text x="0" y="285" size="3.81" layer="97">echo65 8-port serial card - sheet 6: RS-232 ports 4-7</text>
-<text x="0" y="278" size="2.54" layer="97">MAX3243 pinout and pump capacitor values: check against the datasheet</text>
+<text x="0" y="278" size="2.54" layer="97">MAX3232 (DIP-16, MAX232 pinout). Only TXD/RXD/RTS/CTS are used.</text>
 </plain>
 <instances>
 <instance part="C36" gate="G$1" x="210.82" y="238.76"/>
@@ -5565,64 +5119,24 @@
 <label x="200.66" y="17.78" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U16" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="220.98" x2="45.72" y2="220.98" width="0.1524" layer="91"/>
-<label x="45.72" y="220.98" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U16" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="218.44" x2="45.72" y2="218.44" width="0.1524" layer="91"/>
-<label x="45.72" y="218.44" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
 <pinref part="U16" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="210.82" x2="45.72" y2="210.82" width="0.1524" layer="91"/>
-<label x="45.72" y="210.82" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="157.48" x2="45.72" y2="157.48" width="0.1524" layer="91"/>
-<label x="45.72" y="157.48" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="154.94" x2="45.72" y2="154.94" width="0.1524" layer="91"/>
-<label x="45.72" y="154.94" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="228.6" x2="48.26" y2="228.6" width="0.1524" layer="91"/>
+<label x="48.26" y="228.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="147.32" x2="45.72" y2="147.32" width="0.1524" layer="91"/>
-<label x="45.72" y="147.32" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="93.98" x2="45.72" y2="93.98" width="0.1524" layer="91"/>
-<label x="45.72" y="93.98" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="91.44" x2="45.72" y2="91.44" width="0.1524" layer="91"/>
-<label x="45.72" y="91.44" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="165.1" x2="48.26" y2="165.1" width="0.1524" layer="91"/>
+<label x="48.26" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="83.82" x2="45.72" y2="83.82" width="0.1524" layer="91"/>
-<label x="45.72" y="83.82" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="FORCEON"/>
-<wire x1="50.8" y1="30.48" x2="45.72" y2="30.48" width="0.1524" layer="91"/>
-<label x="45.72" y="30.48" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="!FORCEOFF"/>
-<wire x1="50.8" y1="27.94" x2="45.72" y2="27.94" width="0.1524" layer="91"/>
-<label x="45.72" y="27.94" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="101.6" x2="48.26" y2="101.6" width="0.1524" layer="91"/>
+<label x="48.26" y="101.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="VCC"/>
-<wire x1="50.8" y1="20.32" x2="45.72" y2="20.32" width="0.1524" layer="91"/>
-<label x="45.72" y="20.32" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="38.1" x2="48.26" y2="38.1" width="0.1524" layer="91"/>
+<label x="48.26" y="38.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="C1N_4" class="0">
@@ -5633,8 +5147,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="220.98" x2="81.28" y2="220.98" width="0.1524" layer="91"/>
-<label x="81.28" y="220.98" size="1.27" layer="95"/>
+<wire x1="73.66" y1="226.06" x2="78.74" y2="226.06" width="0.1524" layer="91"/>
+<label x="78.74" y="226.06" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_5" class="0">
@@ -5645,8 +5159,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="157.48" x2="81.28" y2="157.48" width="0.1524" layer="91"/>
-<label x="81.28" y="157.48" size="1.27" layer="95"/>
+<wire x1="73.66" y1="162.56" x2="78.74" y2="162.56" width="0.1524" layer="91"/>
+<label x="78.74" y="162.56" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_6" class="0">
@@ -5657,8 +5171,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="93.98" x2="81.28" y2="93.98" width="0.1524" layer="91"/>
-<label x="81.28" y="93.98" size="1.27" layer="95"/>
+<wire x1="73.66" y1="99.06" x2="78.74" y2="99.06" width="0.1524" layer="91"/>
+<label x="78.74" y="99.06" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1N_7" class="0">
@@ -5669,8 +5183,8 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="C1-"/>
-<wire x1="76.2" y1="30.48" x2="81.28" y2="30.48" width="0.1524" layer="91"/>
-<label x="81.28" y="30.48" size="1.27" layer="95"/>
+<wire x1="73.66" y1="35.56" x2="78.74" y2="35.56" width="0.1524" layer="91"/>
+<label x="78.74" y="35.56" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_4" class="0">
@@ -5681,8 +5195,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="223.52" x2="81.28" y2="223.52" width="0.1524" layer="91"/>
-<label x="81.28" y="223.52" size="1.27" layer="95"/>
+<wire x1="73.66" y1="228.6" x2="78.74" y2="228.6" width="0.1524" layer="91"/>
+<label x="78.74" y="228.6" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_5" class="0">
@@ -5693,8 +5207,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="160.02" x2="81.28" y2="160.02" width="0.1524" layer="91"/>
-<label x="81.28" y="160.02" size="1.27" layer="95"/>
+<wire x1="73.66" y1="165.1" x2="78.74" y2="165.1" width="0.1524" layer="91"/>
+<label x="78.74" y="165.1" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_6" class="0">
@@ -5705,8 +5219,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="96.52" x2="81.28" y2="96.52" width="0.1524" layer="91"/>
-<label x="81.28" y="96.52" size="1.27" layer="95"/>
+<wire x1="73.66" y1="101.6" x2="78.74" y2="101.6" width="0.1524" layer="91"/>
+<label x="78.74" y="101.6" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C1P_7" class="0">
@@ -5717,8 +5231,8 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="C1+"/>
-<wire x1="76.2" y1="33.02" x2="81.28" y2="33.02" width="0.1524" layer="91"/>
-<label x="81.28" y="33.02" size="1.27" layer="95"/>
+<wire x1="73.66" y1="38.1" x2="78.74" y2="38.1" width="0.1524" layer="91"/>
+<label x="78.74" y="38.1" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_4" class="0">
@@ -5729,8 +5243,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="215.9" x2="81.28" y2="215.9" width="0.1524" layer="91"/>
-<label x="81.28" y="215.9" size="1.27" layer="95"/>
+<wire x1="73.66" y1="220.98" x2="78.74" y2="220.98" width="0.1524" layer="91"/>
+<label x="78.74" y="220.98" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_5" class="0">
@@ -5741,8 +5255,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="152.4" x2="81.28" y2="152.4" width="0.1524" layer="91"/>
-<label x="81.28" y="152.4" size="1.27" layer="95"/>
+<wire x1="73.66" y1="157.48" x2="78.74" y2="157.48" width="0.1524" layer="91"/>
+<label x="78.74" y="157.48" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_6" class="0">
@@ -5753,8 +5267,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="88.9" x2="81.28" y2="88.9" width="0.1524" layer="91"/>
-<label x="81.28" y="88.9" size="1.27" layer="95"/>
+<wire x1="73.66" y1="93.98" x2="78.74" y2="93.98" width="0.1524" layer="91"/>
+<label x="78.74" y="93.98" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2N_7" class="0">
@@ -5765,8 +5279,8 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="C2-"/>
-<wire x1="76.2" y1="25.4" x2="81.28" y2="25.4" width="0.1524" layer="91"/>
-<label x="81.28" y="25.4" size="1.27" layer="95"/>
+<wire x1="73.66" y1="30.48" x2="78.74" y2="30.48" width="0.1524" layer="91"/>
+<label x="78.74" y="30.48" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_4" class="0">
@@ -5777,8 +5291,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="218.44" x2="81.28" y2="218.44" width="0.1524" layer="91"/>
-<label x="81.28" y="218.44" size="1.27" layer="95"/>
+<wire x1="73.66" y1="223.52" x2="78.74" y2="223.52" width="0.1524" layer="91"/>
+<label x="78.74" y="223.52" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_5" class="0">
@@ -5789,8 +5303,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="154.94" x2="81.28" y2="154.94" width="0.1524" layer="91"/>
-<label x="81.28" y="154.94" size="1.27" layer="95"/>
+<wire x1="73.66" y1="160.02" x2="78.74" y2="160.02" width="0.1524" layer="91"/>
+<label x="78.74" y="160.02" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_6" class="0">
@@ -5801,8 +5315,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="91.44" x2="81.28" y2="91.44" width="0.1524" layer="91"/>
-<label x="81.28" y="91.44" size="1.27" layer="95"/>
+<wire x1="73.66" y1="96.52" x2="78.74" y2="96.52" width="0.1524" layer="91"/>
+<label x="78.74" y="96.52" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="C2P_7" class="0">
@@ -5813,120 +5327,36 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="C2+"/>
-<wire x1="76.2" y1="27.94" x2="81.28" y2="27.94" width="0.1524" layer="91"/>
-<label x="81.28" y="27.94" size="1.27" layer="95"/>
+<wire x1="73.66" y1="33.02" x2="78.74" y2="33.02" width="0.1524" layer="91"/>
+<label x="78.74" y="33.02" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="CTS4_N" class="0">
 <segment>
-<pinref part="U16" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="236.22" x2="45.72" y2="236.22" width="0.1524" layer="91"/>
-<label x="45.72" y="236.22" size="1.27" layer="95" rot="R180"/>
+<pinref part="U16" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="233.68" x2="48.26" y2="233.68" width="0.1524" layer="91"/>
+<label x="48.26" y="233.68" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS5_N" class="0">
 <segment>
-<pinref part="U17" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="172.72" x2="45.72" y2="172.72" width="0.1524" layer="91"/>
-<label x="45.72" y="172.72" size="1.27" layer="95" rot="R180"/>
+<pinref part="U17" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="170.18" x2="48.26" y2="170.18" width="0.1524" layer="91"/>
+<label x="48.26" y="170.18" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS6_N" class="0">
 <segment>
-<pinref part="U18" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="109.22" x2="45.72" y2="109.22" width="0.1524" layer="91"/>
-<label x="45.72" y="109.22" size="1.27" layer="95" rot="R180"/>
+<pinref part="U18" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="106.68" x2="48.26" y2="106.68" width="0.1524" layer="91"/>
+<label x="48.26" y="106.68" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="CTS7_N" class="0">
 <segment>
-<pinref part="U19" gate="G$1" pin="ROUT2"/>
-<wire x1="50.8" y1="45.72" x2="45.72" y2="45.72" width="0.1524" layer="91"/>
-<label x="45.72" y="45.72" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD4_N" class="0">
-<segment>
-<pinref part="U16" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="231.14" x2="45.72" y2="231.14" width="0.1524" layer="91"/>
-<label x="45.72" y="231.14" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD5_N" class="0">
-<segment>
-<pinref part="U17" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="167.64" x2="45.72" y2="167.64" width="0.1524" layer="91"/>
-<label x="45.72" y="167.64" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD6_N" class="0">
-<segment>
-<pinref part="U18" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="104.14" x2="45.72" y2="104.14" width="0.1524" layer="91"/>
-<label x="45.72" y="104.14" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DCD7_N" class="0">
-<segment>
-<pinref part="U19" gate="G$1" pin="ROUT4"/>
-<wire x1="50.8" y1="40.64" x2="45.72" y2="40.64" width="0.1524" layer="91"/>
-<label x="45.72" y="40.64" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR4_N" class="0">
-<segment>
-<pinref part="U16" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="233.68" x2="45.72" y2="233.68" width="0.1524" layer="91"/>
-<label x="45.72" y="233.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR5_N" class="0">
-<segment>
-<pinref part="U17" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="170.18" x2="45.72" y2="170.18" width="0.1524" layer="91"/>
-<label x="45.72" y="170.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR6_N" class="0">
-<segment>
-<pinref part="U18" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="106.68" x2="45.72" y2="106.68" width="0.1524" layer="91"/>
-<label x="45.72" y="106.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DSR7_N" class="0">
-<segment>
-<pinref part="U19" gate="G$1" pin="ROUT3"/>
-<wire x1="50.8" y1="43.18" x2="45.72" y2="43.18" width="0.1524" layer="91"/>
-<label x="45.72" y="43.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR4_N" class="0">
-<segment>
-<pinref part="U16" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="243.84" x2="45.72" y2="243.84" width="0.1524" layer="91"/>
-<label x="45.72" y="243.84" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR5_N" class="0">
-<segment>
-<pinref part="U17" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="180.34" x2="45.72" y2="180.34" width="0.1524" layer="91"/>
-<label x="45.72" y="180.34" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR6_N" class="0">
-<segment>
-<pinref part="U18" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="116.84" x2="45.72" y2="116.84" width="0.1524" layer="91"/>
-<label x="45.72" y="116.84" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="DTR7_N" class="0">
-<segment>
-<pinref part="U19" gate="G$1" pin="DIN3"/>
-<wire x1="50.8" y1="53.34" x2="45.72" y2="53.34" width="0.1524" layer="91"/>
-<label x="45.72" y="53.34" size="1.27" layer="95" rot="R180"/>
+<pinref part="U19" gate="G$1" pin="R2OUT"/>
+<wire x1="53.34" y1="43.18" x2="48.26" y2="43.18" width="0.1524" layer="91"/>
+<label x="48.26" y="43.18" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="GND" class="0">
@@ -6012,23 +5442,23 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="208.28" x2="45.72" y2="208.28" width="0.1524" layer="91"/>
-<label x="45.72" y="208.28" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="226.06" x2="48.26" y2="226.06" width="0.1524" layer="91"/>
+<label x="48.26" y="226.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="144.78" x2="45.72" y2="144.78" width="0.1524" layer="91"/>
-<label x="45.72" y="144.78" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="162.56" x2="48.26" y2="162.56" width="0.1524" layer="91"/>
+<label x="48.26" y="162.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="81.28" x2="45.72" y2="81.28" width="0.1524" layer="91"/>
-<label x="45.72" y="81.28" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="99.06" x2="48.26" y2="99.06" width="0.1524" layer="91"/>
+<label x="48.26" y="99.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="GND"/>
-<wire x1="50.8" y1="17.78" x2="45.72" y2="17.78" width="0.1524" layer="91"/>
-<label x="45.72" y="17.78" size="1.27" layer="95" rot="R180"/>
+<wire x1="53.34" y1="35.56" x2="48.26" y2="35.56" width="0.1524" layer="91"/>
+<label x="48.26" y="35.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="P4_CTS" class="0">
@@ -6038,57 +5468,9 @@
 <label x="171.45" y="228.6" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U16" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="236.22" x2="81.28" y2="236.22" width="0.1524" layer="91"/>
-<label x="81.28" y="236.22" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P4_DCD" class="0">
-<segment>
-<pinref part="J7" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="233.68" x2="148.59" y2="233.68" width="0.1524" layer="91"/>
-<label x="148.59" y="233.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U16" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="231.14" x2="81.28" y2="231.14" width="0.1524" layer="91"/>
-<label x="81.28" y="231.14" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P4_DSR" class="0">
-<segment>
-<pinref part="J7" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="233.68" x2="171.45" y2="233.68" width="0.1524" layer="91"/>
-<label x="171.45" y="233.68" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U16" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="233.68" x2="81.28" y2="233.68" width="0.1524" layer="91"/>
-<label x="81.28" y="233.68" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P4_DTR" class="0">
-<segment>
-<pinref part="J7" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="226.06" x2="148.59" y2="226.06" width="0.1524" layer="91"/>
-<label x="148.59" y="226.06" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U16" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="243.84" x2="81.28" y2="243.84" width="0.1524" layer="91"/>
-<label x="81.28" y="243.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P4_RI" class="0">
-<segment>
-<pinref part="J7" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="226.06" x2="171.45" y2="226.06" width="0.1524" layer="91"/>
-<label x="171.45" y="226.06" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U16" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="228.6" x2="81.28" y2="228.6" width="0.1524" layer="91"/>
-<label x="81.28" y="228.6" size="1.27" layer="95"/>
+<pinref part="U16" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="233.68" x2="78.74" y2="233.68" width="0.1524" layer="91"/>
+<label x="78.74" y="233.68" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P4_RTS" class="0">
@@ -6098,9 +5480,9 @@
 <label x="171.45" y="231.14" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U16" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="246.38" x2="81.28" y2="246.38" width="0.1524" layer="91"/>
-<label x="81.28" y="246.38" size="1.27" layer="95"/>
+<pinref part="U16" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="241.3" x2="78.74" y2="241.3" width="0.1524" layer="91"/>
+<label x="78.74" y="241.3" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P4_RXD" class="0">
@@ -6110,9 +5492,9 @@
 <label x="148.59" y="231.14" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U16" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="238.76" x2="81.28" y2="238.76" width="0.1524" layer="91"/>
-<label x="81.28" y="238.76" size="1.27" layer="95"/>
+<pinref part="U16" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="236.22" x2="78.74" y2="236.22" width="0.1524" layer="91"/>
+<label x="78.74" y="236.22" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P4_TXD" class="0">
@@ -6122,9 +5504,9 @@
 <label x="148.59" y="228.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U16" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="248.92" x2="81.28" y2="248.92" width="0.1524" layer="91"/>
-<label x="81.28" y="248.92" size="1.27" layer="95"/>
+<pinref part="U16" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="243.84" x2="78.74" y2="243.84" width="0.1524" layer="91"/>
+<label x="78.74" y="243.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P5_CTS" class="0">
@@ -6134,57 +5516,9 @@
 <label x="171.45" y="165.1" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U17" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="172.72" x2="81.28" y2="172.72" width="0.1524" layer="91"/>
-<label x="81.28" y="172.72" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P5_DCD" class="0">
-<segment>
-<pinref part="J8" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="170.18" x2="148.59" y2="170.18" width="0.1524" layer="91"/>
-<label x="148.59" y="170.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="167.64" x2="81.28" y2="167.64" width="0.1524" layer="91"/>
-<label x="81.28" y="167.64" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P5_DSR" class="0">
-<segment>
-<pinref part="J8" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="170.18" x2="171.45" y2="170.18" width="0.1524" layer="91"/>
-<label x="171.45" y="170.18" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="170.18" x2="81.28" y2="170.18" width="0.1524" layer="91"/>
-<label x="81.28" y="170.18" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P5_DTR" class="0">
-<segment>
-<pinref part="J8" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="162.56" x2="148.59" y2="162.56" width="0.1524" layer="91"/>
-<label x="148.59" y="162.56" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="180.34" x2="81.28" y2="180.34" width="0.1524" layer="91"/>
-<label x="81.28" y="180.34" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P5_RI" class="0">
-<segment>
-<pinref part="J8" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="162.56" x2="171.45" y2="162.56" width="0.1524" layer="91"/>
-<label x="171.45" y="162.56" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U17" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="165.1" x2="81.28" y2="165.1" width="0.1524" layer="91"/>
-<label x="81.28" y="165.1" size="1.27" layer="95"/>
+<pinref part="U17" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="170.18" x2="78.74" y2="170.18" width="0.1524" layer="91"/>
+<label x="78.74" y="170.18" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P5_RTS" class="0">
@@ -6194,9 +5528,9 @@
 <label x="171.45" y="167.64" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U17" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="182.88" x2="81.28" y2="182.88" width="0.1524" layer="91"/>
-<label x="81.28" y="182.88" size="1.27" layer="95"/>
+<pinref part="U17" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="177.8" x2="78.74" y2="177.8" width="0.1524" layer="91"/>
+<label x="78.74" y="177.8" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P5_RXD" class="0">
@@ -6206,9 +5540,9 @@
 <label x="148.59" y="167.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U17" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="175.26" x2="81.28" y2="175.26" width="0.1524" layer="91"/>
-<label x="81.28" y="175.26" size="1.27" layer="95"/>
+<pinref part="U17" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="172.72" x2="78.74" y2="172.72" width="0.1524" layer="91"/>
+<label x="78.74" y="172.72" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P5_TXD" class="0">
@@ -6218,9 +5552,9 @@
 <label x="148.59" y="165.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U17" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="185.42" x2="81.28" y2="185.42" width="0.1524" layer="91"/>
-<label x="81.28" y="185.42" size="1.27" layer="95"/>
+<pinref part="U17" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="180.34" x2="78.74" y2="180.34" width="0.1524" layer="91"/>
+<label x="78.74" y="180.34" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P6_CTS" class="0">
@@ -6230,57 +5564,9 @@
 <label x="171.45" y="101.6" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U18" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="109.22" x2="81.28" y2="109.22" width="0.1524" layer="91"/>
-<label x="81.28" y="109.22" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P6_DCD" class="0">
-<segment>
-<pinref part="J9" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="106.68" x2="148.59" y2="106.68" width="0.1524" layer="91"/>
-<label x="148.59" y="106.68" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="104.14" x2="81.28" y2="104.14" width="0.1524" layer="91"/>
-<label x="81.28" y="104.14" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P6_DSR" class="0">
-<segment>
-<pinref part="J9" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="106.68" x2="171.45" y2="106.68" width="0.1524" layer="91"/>
-<label x="171.45" y="106.68" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="106.68" x2="81.28" y2="106.68" width="0.1524" layer="91"/>
-<label x="81.28" y="106.68" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P6_DTR" class="0">
-<segment>
-<pinref part="J9" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="99.06" x2="148.59" y2="99.06" width="0.1524" layer="91"/>
-<label x="148.59" y="99.06" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="116.84" x2="81.28" y2="116.84" width="0.1524" layer="91"/>
-<label x="81.28" y="116.84" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P6_RI" class="0">
-<segment>
-<pinref part="J9" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="99.06" x2="171.45" y2="99.06" width="0.1524" layer="91"/>
-<label x="171.45" y="99.06" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U18" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="101.6" x2="81.28" y2="101.6" width="0.1524" layer="91"/>
-<label x="81.28" y="101.6" size="1.27" layer="95"/>
+<pinref part="U18" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="106.68" x2="78.74" y2="106.68" width="0.1524" layer="91"/>
+<label x="78.74" y="106.68" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P6_RTS" class="0">
@@ -6290,9 +5576,9 @@
 <label x="171.45" y="104.14" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U18" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="119.38" x2="81.28" y2="119.38" width="0.1524" layer="91"/>
-<label x="81.28" y="119.38" size="1.27" layer="95"/>
+<pinref part="U18" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="114.3" x2="78.74" y2="114.3" width="0.1524" layer="91"/>
+<label x="78.74" y="114.3" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P6_RXD" class="0">
@@ -6302,9 +5588,9 @@
 <label x="148.59" y="104.14" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U18" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="111.76" x2="81.28" y2="111.76" width="0.1524" layer="91"/>
-<label x="81.28" y="111.76" size="1.27" layer="95"/>
+<pinref part="U18" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="109.22" x2="78.74" y2="109.22" width="0.1524" layer="91"/>
+<label x="78.74" y="109.22" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P6_TXD" class="0">
@@ -6314,9 +5600,9 @@
 <label x="148.59" y="101.6" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U18" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="121.92" x2="81.28" y2="121.92" width="0.1524" layer="91"/>
-<label x="81.28" y="121.92" size="1.27" layer="95"/>
+<pinref part="U18" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="116.84" x2="78.74" y2="116.84" width="0.1524" layer="91"/>
+<label x="78.74" y="116.84" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P7_CTS" class="0">
@@ -6326,57 +5612,9 @@
 <label x="171.45" y="38.1" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U19" gate="G$1" pin="RIN2"/>
-<wire x1="76.2" y1="45.72" x2="81.28" y2="45.72" width="0.1524" layer="91"/>
-<label x="81.28" y="45.72" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P7_DCD" class="0">
-<segment>
-<pinref part="J10" gate="G$1" pin="1"/>
-<wire x1="153.67" y1="43.18" x2="148.59" y2="43.18" width="0.1524" layer="91"/>
-<label x="148.59" y="43.18" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="RIN4"/>
-<wire x1="76.2" y1="40.64" x2="81.28" y2="40.64" width="0.1524" layer="91"/>
-<label x="81.28" y="40.64" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P7_DSR" class="0">
-<segment>
-<pinref part="J10" gate="G$1" pin="2"/>
-<wire x1="166.37" y1="43.18" x2="171.45" y2="43.18" width="0.1524" layer="91"/>
-<label x="171.45" y="43.18" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="RIN3"/>
-<wire x1="76.2" y1="43.18" x2="81.28" y2="43.18" width="0.1524" layer="91"/>
-<label x="81.28" y="43.18" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P7_DTR" class="0">
-<segment>
-<pinref part="J10" gate="G$1" pin="7"/>
-<wire x1="153.67" y1="35.56" x2="148.59" y2="35.56" width="0.1524" layer="91"/>
-<label x="148.59" y="35.56" size="1.27" layer="95" rot="R180"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="DOUT3"/>
-<wire x1="76.2" y1="53.34" x2="81.28" y2="53.34" width="0.1524" layer="91"/>
-<label x="81.28" y="53.34" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="P7_RI" class="0">
-<segment>
-<pinref part="J10" gate="G$1" pin="8"/>
-<wire x1="166.37" y1="35.56" x2="171.45" y2="35.56" width="0.1524" layer="91"/>
-<label x="171.45" y="35.56" size="1.27" layer="95"/>
-</segment>
-<segment>
-<pinref part="U19" gate="G$1" pin="RIN5"/>
-<wire x1="76.2" y1="38.1" x2="81.28" y2="38.1" width="0.1524" layer="91"/>
-<label x="81.28" y="38.1" size="1.27" layer="95"/>
+<pinref part="U19" gate="G$1" pin="R2IN"/>
+<wire x1="73.66" y1="43.18" x2="78.74" y2="43.18" width="0.1524" layer="91"/>
+<label x="78.74" y="43.18" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P7_RTS" class="0">
@@ -6386,9 +5624,9 @@
 <label x="171.45" y="40.64" size="1.27" layer="95"/>
 </segment>
 <segment>
-<pinref part="U19" gate="G$1" pin="DOUT2"/>
-<wire x1="76.2" y1="55.88" x2="81.28" y2="55.88" width="0.1524" layer="91"/>
-<label x="81.28" y="55.88" size="1.27" layer="95"/>
+<pinref part="U19" gate="G$1" pin="T2OUT"/>
+<wire x1="73.66" y1="50.8" x2="78.74" y2="50.8" width="0.1524" layer="91"/>
+<label x="78.74" y="50.8" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P7_RXD" class="0">
@@ -6398,9 +5636,9 @@
 <label x="148.59" y="40.64" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U19" gate="G$1" pin="RIN1"/>
-<wire x1="76.2" y1="48.26" x2="81.28" y2="48.26" width="0.1524" layer="91"/>
-<label x="81.28" y="48.26" size="1.27" layer="95"/>
+<pinref part="U19" gate="G$1" pin="R1IN"/>
+<wire x1="73.66" y1="45.72" x2="78.74" y2="45.72" width="0.1524" layer="91"/>
+<label x="78.74" y="45.72" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="P7_TXD" class="0">
@@ -6410,121 +5648,93 @@
 <label x="148.59" y="38.1" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
-<pinref part="U19" gate="G$1" pin="DOUT1"/>
-<wire x1="76.2" y1="58.42" x2="81.28" y2="58.42" width="0.1524" layer="91"/>
-<label x="81.28" y="58.42" size="1.27" layer="95"/>
-</segment>
-</net>
-<net name="RI4_N" class="0">
-<segment>
-<pinref part="U16" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="228.6" x2="45.72" y2="228.6" width="0.1524" layer="91"/>
-<label x="45.72" y="228.6" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI5_N" class="0">
-<segment>
-<pinref part="U17" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="165.1" x2="45.72" y2="165.1" width="0.1524" layer="91"/>
-<label x="45.72" y="165.1" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI6_N" class="0">
-<segment>
-<pinref part="U18" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="101.6" x2="45.72" y2="101.6" width="0.1524" layer="91"/>
-<label x="45.72" y="101.6" size="1.27" layer="95" rot="R180"/>
-</segment>
-</net>
-<net name="RI7_N" class="0">
-<segment>
-<pinref part="U19" gate="G$1" pin="ROUT5"/>
-<wire x1="50.8" y1="38.1" x2="45.72" y2="38.1" width="0.1524" layer="91"/>
-<label x="45.72" y="38.1" size="1.27" layer="95" rot="R180"/>
+<pinref part="U19" gate="G$1" pin="T1OUT"/>
+<wire x1="73.66" y1="53.34" x2="78.74" y2="53.34" width="0.1524" layer="91"/>
+<label x="78.74" y="53.34" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="RTS4_N" class="0">
 <segment>
-<pinref part="U16" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="246.38" x2="45.72" y2="246.38" width="0.1524" layer="91"/>
-<label x="45.72" y="246.38" size="1.27" layer="95" rot="R180"/>
+<pinref part="U16" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="241.3" x2="48.26" y2="241.3" width="0.1524" layer="91"/>
+<label x="48.26" y="241.3" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS5_N" class="0">
 <segment>
-<pinref part="U17" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="182.88" x2="45.72" y2="182.88" width="0.1524" layer="91"/>
-<label x="45.72" y="182.88" size="1.27" layer="95" rot="R180"/>
+<pinref part="U17" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="177.8" x2="48.26" y2="177.8" width="0.1524" layer="91"/>
+<label x="48.26" y="177.8" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS6_N" class="0">
 <segment>
-<pinref part="U18" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="119.38" x2="45.72" y2="119.38" width="0.1524" layer="91"/>
-<label x="45.72" y="119.38" size="1.27" layer="95" rot="R180"/>
+<pinref part="U18" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="114.3" x2="48.26" y2="114.3" width="0.1524" layer="91"/>
+<label x="48.26" y="114.3" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="RTS7_N" class="0">
 <segment>
-<pinref part="U19" gate="G$1" pin="DIN2"/>
-<wire x1="50.8" y1="55.88" x2="45.72" y2="55.88" width="0.1524" layer="91"/>
-<label x="45.72" y="55.88" size="1.27" layer="95" rot="R180"/>
+<pinref part="U19" gate="G$1" pin="T2IN"/>
+<wire x1="53.34" y1="50.8" x2="48.26" y2="50.8" width="0.1524" layer="91"/>
+<label x="48.26" y="50.8" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN4" class="0">
 <segment>
-<pinref part="U16" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="238.76" x2="45.72" y2="238.76" width="0.1524" layer="91"/>
-<label x="45.72" y="238.76" size="1.27" layer="95" rot="R180"/>
+<pinref part="U16" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="236.22" x2="48.26" y2="236.22" width="0.1524" layer="91"/>
+<label x="48.26" y="236.22" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN5" class="0">
 <segment>
-<pinref part="U17" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="175.26" x2="45.72" y2="175.26" width="0.1524" layer="91"/>
-<label x="45.72" y="175.26" size="1.27" layer="95" rot="R180"/>
+<pinref part="U17" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="172.72" x2="48.26" y2="172.72" width="0.1524" layer="91"/>
+<label x="48.26" y="172.72" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN6" class="0">
 <segment>
-<pinref part="U18" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="111.76" x2="45.72" y2="111.76" width="0.1524" layer="91"/>
-<label x="45.72" y="111.76" size="1.27" layer="95" rot="R180"/>
+<pinref part="U18" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="109.22" x2="48.26" y2="109.22" width="0.1524" layer="91"/>
+<label x="48.26" y="109.22" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SIN7" class="0">
 <segment>
-<pinref part="U19" gate="G$1" pin="ROUT1"/>
-<wire x1="50.8" y1="48.26" x2="45.72" y2="48.26" width="0.1524" layer="91"/>
-<label x="45.72" y="48.26" size="1.27" layer="95" rot="R180"/>
+<pinref part="U19" gate="G$1" pin="R1OUT"/>
+<wire x1="53.34" y1="45.72" x2="48.26" y2="45.72" width="0.1524" layer="91"/>
+<label x="48.26" y="45.72" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT4" class="0">
 <segment>
-<pinref part="U16" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="248.92" x2="45.72" y2="248.92" width="0.1524" layer="91"/>
-<label x="45.72" y="248.92" size="1.27" layer="95" rot="R180"/>
+<pinref part="U16" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="243.84" x2="48.26" y2="243.84" width="0.1524" layer="91"/>
+<label x="48.26" y="243.84" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT5" class="0">
 <segment>
-<pinref part="U17" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="185.42" x2="45.72" y2="185.42" width="0.1524" layer="91"/>
-<label x="45.72" y="185.42" size="1.27" layer="95" rot="R180"/>
+<pinref part="U17" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="180.34" x2="48.26" y2="180.34" width="0.1524" layer="91"/>
+<label x="48.26" y="180.34" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT6" class="0">
 <segment>
-<pinref part="U18" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="121.92" x2="45.72" y2="121.92" width="0.1524" layer="91"/>
-<label x="45.72" y="121.92" size="1.27" layer="95" rot="R180"/>
+<pinref part="U18" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="116.84" x2="48.26" y2="116.84" width="0.1524" layer="91"/>
+<label x="48.26" y="116.84" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="SOUT7" class="0">
 <segment>
-<pinref part="U19" gate="G$1" pin="DIN1"/>
-<wire x1="50.8" y1="58.42" x2="45.72" y2="58.42" width="0.1524" layer="91"/>
-<label x="45.72" y="58.42" size="1.27" layer="95" rot="R180"/>
+<pinref part="U19" gate="G$1" pin="T1IN"/>
+<wire x1="53.34" y1="53.34" x2="48.26" y2="53.34" width="0.1524" layer="91"/>
+<label x="48.26" y="53.34" size="1.27" layer="95" rot="R180"/>
 </segment>
 </net>
 <net name="VN_4" class="0">
@@ -6535,8 +5745,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="208.28" x2="81.28" y2="208.28" width="0.1524" layer="91"/>
-<label x="81.28" y="208.28" size="1.27" layer="95"/>
+<wire x1="73.66" y1="213.36" x2="78.74" y2="213.36" width="0.1524" layer="91"/>
+<label x="78.74" y="213.36" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_5" class="0">
@@ -6547,8 +5757,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="144.78" x2="81.28" y2="144.78" width="0.1524" layer="91"/>
-<label x="81.28" y="144.78" size="1.27" layer="95"/>
+<wire x1="73.66" y1="149.86" x2="78.74" y2="149.86" width="0.1524" layer="91"/>
+<label x="78.74" y="149.86" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_6" class="0">
@@ -6559,8 +5769,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="81.28" x2="81.28" y2="81.28" width="0.1524" layer="91"/>
-<label x="81.28" y="81.28" size="1.27" layer="95"/>
+<wire x1="73.66" y1="86.36" x2="78.74" y2="86.36" width="0.1524" layer="91"/>
+<label x="78.74" y="86.36" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VN_7" class="0">
@@ -6571,8 +5781,8 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="V-"/>
-<wire x1="76.2" y1="17.78" x2="81.28" y2="17.78" width="0.1524" layer="91"/>
-<label x="81.28" y="17.78" size="1.27" layer="95"/>
+<wire x1="73.66" y1="22.86" x2="78.74" y2="22.86" width="0.1524" layer="91"/>
+<label x="78.74" y="22.86" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_4" class="0">
@@ -6583,8 +5793,8 @@
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="210.82" x2="81.28" y2="210.82" width="0.1524" layer="91"/>
-<label x="81.28" y="210.82" size="1.27" layer="95"/>
+<wire x1="73.66" y1="215.9" x2="78.74" y2="215.9" width="0.1524" layer="91"/>
+<label x="78.74" y="215.9" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_5" class="0">
@@ -6595,8 +5805,8 @@
 </segment>
 <segment>
 <pinref part="U17" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="147.32" x2="81.28" y2="147.32" width="0.1524" layer="91"/>
-<label x="81.28" y="147.32" size="1.27" layer="95"/>
+<wire x1="73.66" y1="152.4" x2="78.74" y2="152.4" width="0.1524" layer="91"/>
+<label x="78.74" y="152.4" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_6" class="0">
@@ -6607,8 +5817,8 @@
 </segment>
 <segment>
 <pinref part="U18" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="83.82" x2="81.28" y2="83.82" width="0.1524" layer="91"/>
-<label x="81.28" y="83.82" size="1.27" layer="95"/>
+<wire x1="73.66" y1="88.9" x2="78.74" y2="88.9" width="0.1524" layer="91"/>
+<label x="78.74" y="88.9" size="1.27" layer="95"/>
 </segment>
 </net>
 <net name="VP_7" class="0">
@@ -6619,8 +5829,8 @@
 </segment>
 <segment>
 <pinref part="U19" gate="G$1" pin="V+"/>
-<wire x1="76.2" y1="20.32" x2="81.28" y2="20.32" width="0.1524" layer="91"/>
-<label x="81.28" y="20.32" size="1.27" layer="95"/>
+<wire x1="73.66" y1="25.4" x2="78.74" y2="25.4" width="0.1524" layer="91"/>
+<label x="78.74" y="25.4" size="1.27" layer="95"/>
 </segment>
 </net>
 </nets>

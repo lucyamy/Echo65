@@ -59,9 +59,21 @@ for n in range(8):
            "11": "SIN%d" % n, "13": "SOUT%d" % n, "14": "+5V", "15": "+5V", "16": "CS%d_N" % n,
            "18": "CLK0" if n < 4 else "CLK1", "20": "WR_N", "21": "GND", "22": "GND", "24": "RD_N",
            "25": "GND", "28": "GND", "29": "LA2", "30": "LA1", "31": "LA0", "33": "INT%d" % n,
-           "35": "OUT2_%d_N" % n, "36": "RTS%d_N" % n, "37": "DTR%d_N" % n, "39": "MR",
-           "40": "CTS%d_N" % n, "41": "DSR%d_N" % n, "42": "DCD%d_N" % n, "43": "RI%d_N" % n, "44": "+5V"}
+           "35": "OUT2_%d_N" % n, "36": "RTS%d_N" % n, "39": "MR",
+           "40": "CTS%d_N" % n, "41": "GND", "42": "GND", "43": "+5V", "44": "+5V"}
     if g != exp: err.append("%s wiring differs: %s" % (u, set(g.items()) ^ set(exp.items())))
+# 5b. transceiver + header per port: TXD, RXD, RTS, CTS end to end
+for n in range(8):
+    u, j, x = "U%d" % (n + 1), "J%d" % (3 + n), "U%d" % (12 + n)
+    chain = [((u, "13"), (x, "11")), ((x, "14"), (j, "5")),      # TXD: SOUT -> T1IN, T1OUT -> hdr 5
+             ((u, "36"), (x, "10")), ((x, "7"), (j, "4")),       # RTS: /RTS -> T2IN, T2OUT -> hdr 4
+             ((j, "3"), (x, "13")), ((x, "12"), (u, "11")),      # RXD: hdr 3 -> R1IN, R1OUT -> SIN
+             ((j, "6"), (x, "8")), ((x, "9"), (u, "40"))]        # CTS: hdr 6 -> R2IN, R2OUT -> /CTS
+    for (p1, d1), (p2, d2) in chain:
+        if pad_net[p1].get(d1) is None or pad_net[p1].get(d1) != pad_net[p2].get(d2):
+            err.append("port %d: %s.%s not joined to %s.%s" % (n, p1, d1, p2, d2))
+    if set(pad_net[j]) != {"3", "4", "5", "6", "9"} or pad_net[j]["9"] != "GND":
+        err.append("%s header pins wrong" % j)
 # 6. CPLD pins vs Quartus tcl vs Verilog ports
 tcl = dict(re.findall(r"PIN_(\d+) -to (\S+)", open("s8glue65_pins.tcl").read()))
 ports = set()

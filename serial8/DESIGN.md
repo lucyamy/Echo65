@@ -21,7 +21,7 @@ is in `isa/`.
                                             └─ RDY  (open-drain) to 65C02 RDY
 U1..U8 INTRPT, /OUT2 ───────────> U9 CPLD
 14.7456 MHz osc X1 ──> U11 74ACT244 (2 gates) ──> U1..U8 XIN
-U1..U8 serial pins <──> U12..U19 MAX3243 <──> J3..J10 2x5 headers ──> IDC cables to DB9M
+U1..U8 TXD/RXD/RTS/CTS <──> U12..U19 MAX3232 <──> J3..J10 2x5 headers ──> IDC cables to DB9M
 ```
 
 ## Memory map (128 bytes; base set by the `BASE` parameter, default $C000)
@@ -126,19 +126,19 @@ that, but don't read LSR immediately after RBR.
 | U9 | EPM7128SLC84-7 in a through-hole PLCC-84 socket | 22 flip-flops, 61 I/O pins; **VCCIO = 5 V** |
 | U10 | 74ACT245 (DIP-20, socketed) | data buffer; A = 65C02 bus, B = local bus |
 | U11 | 74ACT244 (DIP-20, socketed) | clock fan-out (2 gates, one per 4 UARTs); tie unused inputs to GND |
-| U12-U19 | MAX3243CDW (SOIC-28) | 3 drivers / 5 receivers per port, 5 V, 250 kbps. The only surface-mount parts: no through-hole part with this driver/receiver mix exists |
+| U12-U19 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
 | J1 | 2x50 right-angle pin header | bus connector (pinout provisional) |
 | J3-J10 | 2x5 pin headers | one per port, PC COM-header pinout |
 | J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
 | R1, R2 | 33 Ω | clock series resistors |
 | R3, R4 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
-| C | 100 nF per IC, 2 x 10 µF bulk; MAX3243 pump caps per its datasheet | |
+| C | 100 nF per IC, 2 x 10 µF bulk; per MAX3232: 0.1 µF (C1) and 3 x 0.47 µF | |
 
 ## Logic levels: important
 At 5 V the TL16C750 inputs need **at least 3.5 V for a high** (0.7 x VCC). Every UART input here is
 driven by a CMOS-output part: the CPLD at VCCIO = 5 V (check its VOH in the datasheet), the 74ACT245/244,
-and the MAX3243 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C02 bus and the UARTs.
+and the MAX3232 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C02 bus and the UARTs.
 
 ## Wiring, per UART n (n = 0..7), PLCC-44 (FN) pins
 
@@ -146,8 +146,8 @@ and the MAX3243 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C0
 |---|---|---|
 | 2-9 | D0-D7 | LD0-LD7 |
 | 10 | RCLK | its own /BAUDOUT (pin 17) |
-| 11 | SIN | MAX3243 n, receiver output (RX) |
-| 13 | SOUT | MAX3243 n, driver input (TX) |
+| 11 | SIN | MAX3232 n, R1OUT (RXD) |
+| 13 | SOUT | MAX3232 n, T1IN (TXD) |
 | 14, 15 | CS0, CS1 | +5 V |
 | 16 | /CS2 | U9 `cs_n[n]` |
 | 17 | /BAUDOUT | pin 10 |
@@ -165,11 +165,13 @@ and the MAX3243 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C0
 | 32 | /RXRDY | no connection |
 | 33 | INTRPT | U9 `intrpt[n]` |
 | 35 | /OUT2 | U9 `out2_n[n]` |
-| 36 | /RTS | MAX3243 n, driver input |
-| 37 | /DTR | MAX3243 n, driver input |
+| 36 | /RTS | MAX3232 n, T2IN (RTS) |
+| 37 | /DTR | no connection |
 | 38 | /OUT1 | no connection |
 | 39 | MR | U9 `mr` |
-| 40-43 | /CTS, /DSR, /DCD, /RI | MAX3243 n, receiver outputs |
+| 40 | /CTS | MAX3232 n, R2OUT (CTS) |
+| 41, 42 | /DSR, /DCD | GND (always on; unused) |
+| 43 | /RI | +5 V (never ringing; unused) |
 | 44 | VCC | +5 V |
 | 1, 12, 23, 34 | NC | |
 
@@ -194,9 +196,9 @@ That is 61 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. If yo
 `a[15:7]` can be replaced by a single card-select line from your system decoder.
 
 ## Serial connectors
-One 2x5 header per port (J3-J10), with the standard PC motherboard COM-header pinout, so ordinary
-IDC ribbon cables to DB9 males fit: 1 DCD, 2 DSR, 3 RXD, 4 RTS, 5 TXD, 6 CTS, 7 DTR, 8 RI, 9 GND,
-10 not connected.
+One 2x5 header per port (J3-J10). Only RXD, TXD, RTS and CTS are used, in the standard PC
+motherboard COM-header positions, so ordinary IDC ribbon cables to DB9 males fit: 3 RXD, 4 RTS,
+5 TXD, 6 CTS, 9 GND. Pins 1, 2, 7, 8 and 10 are not connected.
 
 The Eagle 7.7 schematic, footprints, parts list and matching Quartus pin assignments are in `eagle/`.
 
@@ -209,7 +211,7 @@ LCR = $80                  ; DLAB = 1
 DLL = 16, DLM = 0          ; 14.7456 MHz / 16 / 16 = 57600 baud (divisor 1 = 921600)
 FCR = $A1                  ; FIFO on + 64-byte mode (bit 5 needs DLAB = 1), trigger 32
 LCR = $03                  ; 8N1, DLAB = 0
-MCR = $2B                  ; DTR, RTS, OUT2 (interrupt enable), AFE (auto RTS/CTS)
+MCR = $2A                  ; RTS, OUT2 (interrupt enable), AFE (auto RTS/CTS)
 IER = $01                  ; receive-data interrupt (add $02 for transmit)
 ```
 

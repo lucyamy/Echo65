@@ -140,6 +140,7 @@ def dip(n, name, only=None):
 
 dip(20, "DIP20")
 dip(14, "OSC-DIP14", only=(1, 7, 8, 14))
+dip(16, "DIP16")
 
 def soic28w():
     body = ""
@@ -296,20 +297,17 @@ device("74ACT244", "74244", "DIP20", P244, "U")
 rect_symbol("OSC", [("VCC", "pwr"), ("GND", "pwr")], [("OUT", "out")], 12.7)
 device("OSC-DIP14", "OSC", "OSC-DIP14", {"VCC": 14, "GND": 7, "OUT": 8}, "X")
 
-# --- MAX3243 (SOIC-28 wide). PINOUT FROM MEMORY - CHECK WITH THE DATASHEET. ---
-P3243 = {"C2+": 1, "C2-": 2, "V-": 3, "RIN1": 4, "RIN2": 5, "RIN3": 6, "RIN4": 7, "RIN5": 8,
-         "DOUT1": 9, "DOUT2": 10, "DOUT3": 11, "DIN3": 12, "DIN2": 13, "DIN1": 14,
-         "ROUT5": 15, "ROUT4": 16, "ROUT3": 17, "ROUT2": 18, "ROUT1": 19, "ROUT2B": 20,
-         "!INVALID": 21, "!FORCEOFF": 22, "FORCEON": 23, "C1-": 24, "GND": 25, "VCC": 26,
-         "V+": 27, "C1+": 28}
-rect_symbol("MAX3243",
-    [("DIN1", "in"), ("DIN2", "in"), ("DIN3", "in"), None] + [("ROUT%d" % i, "out") for i in range(1, 6)] +
-    [("ROUT2B", "out"), None, ("FORCEON", "in"), ("!FORCEOFF", "in"), ("!INVALID", "out"), None,
+# --- MAX3232 (DIP-16; same pinout as MAX232/MAX232A/MAX202) ---
+P3232 = {"C1+": 1, "V+": 2, "C1-": 3, "C2+": 4, "C2-": 5, "V-": 6, "T2OUT": 7, "R2IN": 8,
+         "R2OUT": 9, "T2IN": 10, "T1IN": 11, "R1OUT": 12, "R1IN": 13, "T1OUT": 14,
+         "GND": 15, "VCC": 16}
+rect_symbol("MAX3232",
+    [("T1IN", "in"), ("T2IN", "in"), None, ("R1OUT", "out"), ("R2OUT", "out"), None,
      ("VCC", "pwr"), ("GND", "pwr")],
-    [("DOUT1", "out"), ("DOUT2", "out"), ("DOUT3", "out"), None] + [("RIN%d" % i, "in") for i in range(1, 6)] +
-    [None, ("C1+", "pas"), ("C1-", "pas"), ("C2+", "pas"), ("C2-", "pas"), None, ("V+", "pas"), ("V-", "pas")],
-    20.32)
-device("MAX3243", "MAX3243", "SOIC28W", P3243, "U")
+    [("T1OUT", "out"), ("T2OUT", "out"), None, ("R1IN", "in"), ("R2IN", "in"), None,
+     ("C1+", "pas"), ("C1-", "pas"), ("C2+", "pas"), ("C2-", "pas"), None, ("V+", "pas"), ("V-", "pas")],
+    15.24)
+device("MAX3232", "MAX3232", "DIP16", P3232, "U")
 
 # --- headers ---
 def header_sym(name, n):
@@ -414,8 +412,9 @@ for n in range(8):
         "RCLK": "BAUD%d" % n, "!BAUDOUT": "BAUD%d" % n,
         "VCC": "+5V", "VSS": "GND",
         "SIN": "SIN%d" % n, "SOUT": "SOUT%d" % n,
-        "!RTS": "RTS%d_N" % n, "!DTR": "DTR%d_N" % n,
-        "!CTS": "CTS%d_N" % n, "!DSR": "DSR%d_N" % n, "!DCD": "DCD%d_N" % n, "!RI": "RI%d_N" % n,
+        "!RTS": "RTS%d_N" % n,
+        "!CTS": "CTS%d_N" % n,
+        "!DSR": "GND", "!DCD": "GND", "!RI": "+5V",   # unused: DSR/DCD always on, no ring
         "INTRPT": "INT%d" % n, "!OUT2": "OUT2_%d_N" % n,
     })
 
@@ -425,20 +424,17 @@ for n in range(8):
     k = n % 4
     y = 228.6 - k * 63.5
     sheet_titles[sh] = "RS-232 ports %d-%d" % (4 * (sh - 5), 4 * (sh - 5) + 3)
-    part("U%d" % (12 + n), "MAX3243", "MAX3243CDW", sh, 63.5, y, {
-        "DIN1": "SOUT%d" % n, "DIN2": "RTS%d_N" % n, "DIN3": "DTR%d_N" % n,
-        "ROUT1": "SIN%d" % n, "ROUT2": "CTS%d_N" % n, "ROUT3": "DSR%d_N" % n,
-        "ROUT4": "DCD%d_N" % n, "ROUT5": "RI%d_N" % n,
-        "FORCEON": "+5V", "!FORCEOFF": "+5V", "VCC": "+5V", "GND": "GND",
-        "DOUT1": "P%d_TXD" % n, "DOUT2": "P%d_RTS" % n, "DOUT3": "P%d_DTR" % n,
-        "RIN1": "P%d_RXD" % n, "RIN2": "P%d_CTS" % n, "RIN3": "P%d_DSR" % n,
-        "RIN4": "P%d_DCD" % n, "RIN5": "P%d_RI" % n,
+    part("U%d" % (12 + n), "MAX3232", "MAX3232CPE", sh, 63.5, y, {
+        "T1IN": "SOUT%d" % n, "T2IN": "RTS%d_N" % n,
+        "R1OUT": "SIN%d" % n, "R2OUT": "CTS%d_N" % n,
+        "VCC": "+5V", "GND": "GND",
+        "T1OUT": "P%d_TXD" % n, "T2OUT": "P%d_RTS" % n,
+        "R1IN": "P%d_RXD" % n, "R2IN": "P%d_CTS" % n,
         "C1+": "C1P_%d" % n, "C1-": "C1N_%d" % n, "C2+": "C2P_%d" % n, "C2-": "C2N_%d" % n,
         "V+": "VP_%d" % n, "V-": "VN_%d" % n,
     })
     part("J%d" % (3 + n), "HDR2X5", "PORT %d (IDC-DB9)" % n, sh, 160.02, y, {
-        "1": "P%d_DCD" % n, "2": "P%d_DSR" % n, "3": "P%d_RXD" % n, "4": "P%d_RTS" % n,
-        "5": "P%d_TXD" % n, "6": "P%d_CTS" % n, "7": "P%d_DTR" % n, "8": "P%d_RI" % n,
+        "3": "P%d_RXD" % n, "4": "P%d_RTS" % n, "5": "P%d_TXD" % n, "6": "P%d_CTS" % n,
         "9": "GND"})
     cx = 210.82
     cap(sh, cx, y + 10.16, "C1P_%d" % n, "C1N_%d" % n, "100nF")
@@ -489,7 +485,7 @@ def sheet_xml(sh):
         title += ('<text x="0" y="278" size="2.54" layer="97">J1 PINOUT IS PROVISIONAL - edit BUS_PINOUT in gen_eagle.py</text>\n'
                   '<text x="0" y="273" size="2.54" layer="97">CPLD pins must match s8glue65_pins.tcl (generated together)</text>\n')
     if sh in (5, 6):
-        title += ('<text x="0" y="278" size="2.54" layer="97">MAX3243 pinout and pump capacitor values: check against the datasheet</text>\n')
+        title += ('<text x="0" y="278" size="2.54" layer="97">MAX3232 (DIP-16, MAX232 pinout). Only TXD/RXD/RTS/CTS are used.</text>\n')
     return ('<sheet>\n<plain>\n%s</plain>\n<instances>\n%s</instances>\n<busses>\n</busses>\n'
             '<nets>\n%s</nets>\n</sheet>\n' % (title, inst, netxml))
 
@@ -536,7 +532,7 @@ def write_netlist(path):
     return nets
 
 SOCKETS = [("PLCC-44 through-hole socket", 8, "U1-U8"), ("PLCC-84 through-hole socket", 1, "U9"),
-           ("DIP-20 socket (0.3in)", 2, "U10, U11"), ("DIP-14 socket / full-size oscillator socket", 1, "X1")]
+           ("DIP-20 socket (0.3in)", 2, "U10, U11"), ("DIP-16 socket (0.3in)", 8, "U12-U19"), ("DIP-14 socket / full-size oscillator socket", 1, "X1")]
 
 def write_bom(path):
     groups = {}
