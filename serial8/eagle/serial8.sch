@@ -4698,9 +4698,19 @@
 <label x="148.59" y="226.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="J3" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="226.06" x2="171.45" y2="226.06" width="0.1524" layer="91"/>
+<label x="171.45" y="226.06" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="J4" gate="G$1" pin="5"/>
 <wire x1="153.67" y1="162.56" x2="148.59" y2="162.56" width="0.1524" layer="91"/>
 <label x="148.59" y="162.56" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="J4" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="162.56" x2="171.45" y2="162.56" width="0.1524" layer="91"/>
+<label x="171.45" y="162.56" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="J5" gate="G$1" pin="5"/>
@@ -4708,9 +4718,19 @@
 <label x="148.59" y="99.06" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="J5" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="99.06" x2="171.45" y2="99.06" width="0.1524" layer="91"/>
+<label x="171.45" y="99.06" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="J6" gate="G$1" pin="5"/>
 <wire x1="153.67" y1="35.56" x2="148.59" y2="35.56" width="0.1524" layer="91"/>
 <label x="148.59" y="35.56" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="J6" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="35.56" x2="171.45" y2="35.56" width="0.1524" layer="91"/>
+<label x="171.45" y="35.56" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U12" gate="G$1" pin="GND"/>
@@ -5474,9 +5494,19 @@
 <label x="148.59" y="35.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="J10" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="35.56" x2="171.45" y2="35.56" width="0.1524" layer="91"/>
+<label x="171.45" y="35.56" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="J7" gate="G$1" pin="5"/>
 <wire x1="153.67" y1="226.06" x2="148.59" y2="226.06" width="0.1524" layer="91"/>
 <label x="148.59" y="226.06" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="J7" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="226.06" x2="171.45" y2="226.06" width="0.1524" layer="91"/>
+<label x="171.45" y="226.06" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="J8" gate="G$1" pin="5"/>
@@ -5484,9 +5514,19 @@
 <label x="148.59" y="162.56" size="1.27" layer="95" rot="R180"/>
 </segment>
 <segment>
+<pinref part="J8" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="162.56" x2="171.45" y2="162.56" width="0.1524" layer="91"/>
+<label x="171.45" y="162.56" size="1.27" layer="95"/>
+</segment>
+<segment>
 <pinref part="J9" gate="G$1" pin="5"/>
 <wire x1="153.67" y1="99.06" x2="148.59" y2="99.06" width="0.1524" layer="91"/>
 <label x="148.59" y="99.06" size="1.27" layer="95" rot="R180"/>
+</segment>
+<segment>
+<pinref part="J9" gate="G$1" pin="6"/>
+<wire x1="166.37" y1="99.06" x2="171.45" y2="99.06" width="0.1524" layer="91"/>
+<label x="171.45" y="99.06" size="1.27" layer="95"/>
 </segment>
 <segment>
 <pinref part="U16" gate="G$1" pin="GND"/>

@@ -72,7 +72,7 @@ for n in range(8):
     for (p1, d1), (p2, d2) in chain:
         if pad_net[p1].get(d1) is None or pad_net[p1].get(d1) != pad_net[p2].get(d2):
             err.append("port %d: %s.%s not joined to %s.%s" % (n, p1, d1, p2, d2))
-    if set(pad_net[j]) != {"1", "2", "3", "4", "5"} or pad_net[j]["5"] != "GND" or partds[j] != "HDR2X3":
+    if set(pad_net[j]) != {"1", "2", "3", "4", "5", "6"} or pad_net[j]["5"] != "GND" or pad_net[j]["6"] != "GND" or partds[j] != "HDR2X3":
         err.append("%s header pins wrong" % j)
 # 6. CPLD pins vs Quartus tcl vs Verilog ports
 tcl = dict(re.findall(r"PIN_(\d+) -to (\S+)", open("s8glue65_pins.tcl").read()))

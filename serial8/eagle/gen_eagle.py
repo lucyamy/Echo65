@@ -436,10 +436,10 @@ for n in range(8):
         "C1+": "C1P_%d" % n, "C1-": "C1N_%d" % n, "C2+": "C2P_%d" % n, "C2-": "C2N_%d" % n,
         "V+": "VP_%d" % n, "V-": "VN_%d" % n,
     })
-    # port header 2x3: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 GND, 6 n/c
+    # port header 2x3: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 GND, 6 GND
     part("J%d" % (3 + n), "HDR2X3", "PORT %d" % n, sh, 160.02, y, {
         "1": "P%d_RXD" % n, "2": "P%d_RTS" % n, "3": "P%d_TXD" % n, "4": "P%d_CTS" % n,
-        "5": "GND"})
+        "5": "GND", "6": "GND"})
     cx = 210.82
     cap(sh, cx, y + 10.16, "C1P_%d" % n, "C1N_%d" % n, "100nF")
     cap(sh, cx, y + 2.54, "C2P_%d" % n, "C2N_%d" % n, "470nF")

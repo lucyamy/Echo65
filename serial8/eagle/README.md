@@ -60,8 +60,8 @@ One 2x3 pin header (0.1 in) per port:
 
 | Header pin | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| Signal | RXD (in) | RTS (out) | TXD (out) | CTS (in) | GND | n/c |
-| DB9 male pin (PC-style DTE) | 2 | 7 | 3 | 8 | 5 | - |
+| Signal | RXD (in) | RTS (out) | TXD (out) | CTS (in) | GND | GND |
+| DB9 male pin (PC-style DTE) | 2 | 7 | 3 | 8 | 5 | 5 (or leave unconnected) |
 
 The card is wired like a PC serial port (DTE). To connect it to another PC-style port, use a null-modem
 cable or adapter (TXD to RXD and RTS to CTS, both ways).
