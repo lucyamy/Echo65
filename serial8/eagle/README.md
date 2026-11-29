@@ -56,12 +56,16 @@ MAX3232 (DIP-16, 2 drivers + 2 receivers) per port is enough.
    `GND` are plain named nets). That is expected.
 
 ## Port headers J3-J10
-Standard PC motherboard COM header, for IDC ribbon cables to DB9 male:
+One 2x3 pin header (0.1 in) per port:
 
-| Header pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Signal | n/c | n/c | RXD | RTS | TXD | CTS | n/c | n/c | GND | n/c |
+| Header pin | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Signal | RXD (in) | RTS (out) | TXD (out) | CTS (in) | GND | n/c |
+| DB9 male pin (PC-style DTE) | 2 | 7 | 3 | 8 | 5 | - |
 
-Pins 1, 2, 7 and 8 (DCD, DSR, DTR, RI on a PC) are left unconnected. On each UART, /DSR and /DCD
+The card is wired like a PC serial port (DTE). To connect it to another PC-style port, use a null-modem
+cable or adapter (TXD to RXD and RTS to CTS, both ways).
+
+On each UART, /DSR and /DCD
 are tied low (always "on") and /RI is tied high (never ringing), so software that checks them
 behaves sensibly.

@@ -21,7 +21,7 @@ is in `isa/`.
                                             └─ RDY  (open-drain) to 65C02 RDY
 U1..U8 INTRPT, /OUT2 ───────────> U9 CPLD
 14.7456 MHz osc X1 ──> U11 74ACT244 (2 gates) ──> U1..U8 XIN
-U1..U8 TXD/RXD/RTS/CTS <──> U12..U19 MAX3232 <──> J3..J10 2x5 headers ──> IDC cables to DB9M
+U1..U8 TXD/RXD/RTS/CTS <──> U12..U19 MAX3232 <──> J3..J10 2x3 headers ──> cables to DB9M
 ```
 
 ## Memory map (128 bytes; base set by the `BASE` parameter, default $C000)
@@ -129,7 +129,7 @@ that, but don't read LSR immediately after RBR.
 | U12-U19 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
 | J1 | 2x50 right-angle pin header | bus connector (pinout provisional) |
-| J3-J10 | 2x5 pin headers | one per port, PC COM-header pinout |
+| J3-J10 | 2x3 pin headers | one per port: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 GND, 6 n/c |
 | J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
 | R1, R2 | 33 Ω | clock series resistors |
 | R3, R4 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
@@ -196,9 +196,15 @@ That is 61 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. If yo
 `a[15:7]` can be replaced by a single card-select line from your system decoder.
 
 ## Serial connectors
-One 2x5 header per port (J3-J10). Only RXD, TXD, RTS and CTS are used, in the standard PC
-motherboard COM-header positions, so ordinary IDC ribbon cables to DB9 males fit: 3 RXD, 4 RTS,
-5 TXD, 6 CTS, 9 GND. Pins 1, 2, 7, 8 and 10 are not connected.
+One 2x3 header per port (J3-J10). Only RXD, TXD, RTS and CTS are used.
+
+| Header pin | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Signal | RXD (in) | RTS (out) | TXD (out) | CTS (in) | GND | n/c |
+| DB9 male pin (PC-style DTE) | 2 | 7 | 3 | 8 | 5 | - |
+
+The card is wired like a PC serial port (DTE). To connect it to another PC-style port, use a null-modem
+cable or adapter (TXD to RXD and RTS to CTS, both ways).
 
 The Eagle 7.7 schematic, footprints, parts list and matching Quartus pin assignments are in `eagle/`.
 

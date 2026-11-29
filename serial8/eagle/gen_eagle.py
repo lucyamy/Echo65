@@ -169,6 +169,7 @@ def header(rows, cols, name, right_angle=False):
     pkg(name, body)
 
 header(2, 5, "HDR2X5")
+header(2, 3, "HDR2X3")
 header(2, 50, "HDR2X50-RA", right_angle=True)
 
 pkg("R-AXIAL-0.4", pad(1, -5.08, 0, 0.8, 1.6) + pad(2, 5.08, 0, 0.8, 1.6) +
@@ -314,8 +315,10 @@ def header_sym(name, n):
     rect_symbol(name, [(str(p), "pas") for p in range(1, n + 1, 2)],
                 [(str(p), "pas") for p in range(2, n + 1, 2)], 7.62)
 header_sym("HDR2X5", 10)
+header_sym("HDR2X3", 6)
 header_sym("HDR2X50", 100)
 device("HDR2X5", "HDR2X5", "HDR2X5", {str(p): p for p in range(1, 11)}, "J")
+device("HDR2X3", "HDR2X3", "HDR2X3", {str(p): p for p in range(1, 7)}, "J")
 device("HDR2X50-RA", "HDR2X50", "HDR2X50-RA", {str(p): p for p in range(1, 101)}, "J")
 
 # --- passives ---
@@ -433,9 +436,10 @@ for n in range(8):
         "C1+": "C1P_%d" % n, "C1-": "C1N_%d" % n, "C2+": "C2P_%d" % n, "C2-": "C2N_%d" % n,
         "V+": "VP_%d" % n, "V-": "VN_%d" % n,
     })
-    part("J%d" % (3 + n), "HDR2X5", "PORT %d (IDC-DB9)" % n, sh, 160.02, y, {
-        "3": "P%d_RXD" % n, "4": "P%d_RTS" % n, "5": "P%d_TXD" % n, "6": "P%d_CTS" % n,
-        "9": "GND"})
+    # port header 2x3: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 GND, 6 n/c
+    part("J%d" % (3 + n), "HDR2X3", "PORT %d" % n, sh, 160.02, y, {
+        "1": "P%d_RXD" % n, "2": "P%d_RTS" % n, "3": "P%d_TXD" % n, "4": "P%d_CTS" % n,
+        "5": "GND"})
     cx = 210.82
     cap(sh, cx, y + 10.16, "C1P_%d" % n, "C1N_%d" % n, "100nF")
     cap(sh, cx, y + 2.54, "C2P_%d" % n, "C2N_%d" % n, "470nF")
@@ -548,7 +552,7 @@ def write_bom(path):
             fh.write('%d,"%s",%s,%s,"%s"\n' % (len(refs), val, ds, pk, " ".join(refs)))
         for what, q, refs in SOCKETS:
             fh.write('%d,"%s",socket,-,"%s"\n' % (q, what, refs))
-        fh.write('8,"IDC 10-way ribbon to DB9 male (PC COM bracket cable)",cable,-,"J3-J10"\n')
+        fh.write('8,"6-way header cable to DB9 male (see README for wiring)",cable,-,"J3-J10"\n')
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
