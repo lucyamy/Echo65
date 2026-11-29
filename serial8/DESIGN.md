@@ -1,6 +1,6 @@
-# 8-port serial card for a 65C02 system: 8 x TL16C750
+# 4-port serial card for a 65C02 system: 4 x TL16C750
 
-A plug-in card for an 8-bit 65C02 bus. It has eight RS-232 ports and one CPLD that produces /RD, /WR
+A plug-in card for an 8-bit 65C02 bus. It has four RS-232 ports (TXD, RXD, RTS, CTS) and one CPLD that produces /RD, /WR
 and the chip selects.
 
 UART pin numbers, polarities, timing and register bits are checked against the TL16C750 datasheet
@@ -11,17 +11,17 @@ is in `isa/`.
 ## Block diagram
 
 ```
-65C02 D7-D0 <──> U10 74ACT245 <──> local data bus LD7-LD0 ──┬── U1..U8 D0-D7
-                    ^ /OE, DIR                              └── U9 CPLD (status register)
-65C02 A15-A0, R/W, PHI2, /RES ──> U9 CPLD ──┬─ /RD, /WR ───────> U1..U8 /RD1, /WR1
-                                            ├─ LA2-LA0 ────────> U1..U8 A2-A0
-                                            ├─ /CS7-/CS0 ──────> U1..U8 /CS2
-                                            ├─ MR ─────────────> U1..U8 MR
+65C02 D7-D0 <──> U6 74ACT245 <──> local data bus LD7-LD0 ──┬── U1..U4 D0-D7
+                    ^ /OE, DIR                             └── U5 CPLD (status register)
+65C02 A15-A0, R/W, PHI2, /RES ──> U5 CPLD ──┬─ /RD, /WR ───────> U1..U4 /RD1, /WR1
+                                            ├─ LA2-LA0 ────────> U1..U4 A2-A0
+                                            ├─ /CS3-/CS0 ──────> U1..U4 /CS2
+                                            ├─ MR ─────────────> U1..U4 MR
                                             ├─ /IRQ (open-drain) to 65C02 /IRQ
                                             └─ RDY  (open-drain) to 65C02 RDY
-U1..U8 INTRPT, /OUT2 ───────────> U9 CPLD
-14.7456 MHz osc X1 ──> U11 74ACT244 (2 gates) ──> U1..U8 XIN
-U1..U8 TXD/RXD/RTS/CTS <──> U12..U19 MAX3232 <──> J3..J10 2x3 headers ──> cables to DB9M
+U1..U4 INTRPT, /OUT2 ───────────> U5 CPLD
+14.7456 MHz osc X1 ──> U7 74ACT244 (1 gate) ──> R1 33R ──> U1..U4 XIN
+U1..U4 TXD/RXD/RTS/CTS <──> U8..U11 MAX3232 <──> J3..J6 2x3 headers ──> cables to DB9M
 ```
 
 ## Memory map (128 bytes; base set by the `BASE` parameter, default $C000)
@@ -30,8 +30,9 @@ U1..U8 TXD/RXD/RTS/CTS <──> U12..U19 MAX3232 <──> J3..J10 2x3 headers �
 |---|---|---|
 | BASE+$00-$07 | UART 0 registers | UART 0 registers |
 | ... | ... | ... |
-| BASE+$38-$3F | UART 7 | UART 7 |
-| BASE+$40 | Interrupt status: bit n = UART n pending | - |
+| BASE+$18-$1F | UART 3 | UART 3 |
+| BASE+$20-$3F | (unused: no UART, no wait states) | |
+| BASE+$40 | Interrupt status: bit n = UART n pending (bits 0-3; 4-7 read 0) | - |
 | BASE+$41-$7F | (unused, nothing responds) | |
 
 `BASE` is the A15-A7 value in `s8glue65.v` ($180 means $C000). Change it and reprogram the CPLD to
@@ -122,25 +123,25 @@ that, but don't read LSR immediately after RBR.
 
 | Ref | Part | Notes |
 |---|---|---|
-| U1-U8 | TL16C750FN in through-hole PLCC-44 sockets | not the TL16C750**E**, which has a different pinout |
-| U9 | EPM7128SLC84-7 in a through-hole PLCC-84 socket | 22 flip-flops, 61 I/O pins; **VCCIO = 5 V** |
-| U10 | 74ACT245 (DIP-20, socketed) | data buffer; A = 65C02 bus, B = local bus |
-| U11 | 74ACT244 (DIP-20, socketed) | clock fan-out (2 gates, one per 4 UARTs); tie unused inputs to GND |
-| U12-U19 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
+| U1-U4 | TL16C750FN in through-hole PLCC-44 sockets (open centre) | not the TL16C750**E**, which has a different pinout |
+| U5 | EPM7128SLC84-7 in a through-hole PLCC-84 socket (open centre) | 18 flip-flops, 49 I/O pins (an EPM7064S also fits); **VCCIO = 5 V** |
+| U6 | 74ACT245 (DIP-20, socketed) | data buffer; A = 65C02 bus, B = local bus |
+| U7 | 74ACT244 (DIP-20, socketed) | clock buffer (1 gate drives all 4 UARTs); unused inputs tied to GND |
+| U8-U11 | MAX3232CPE (DIP-16, socketed) | 2 drivers / 2 receivers per port (TXD, RTS out; RXD, CTS in), 5 V, 250 kbps. MAX232A/MAX202 are pin-compatible but slower |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
 | J1 | 2x40 right-angle pin header (101.6 mm) | bus connector on the 102.87 mm edge (pinout provisional) |
-| J3-J10 | 2x3 pin headers | one per port: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 and 6 GND |
+| J3-J6 | 2x3 pin headers | one per port: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 and 6 GND |
 | J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
 | R1, R2 | 33 Ω | clock series resistors |
 | R3, R4 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
-| C | 100 nF per IC, 2 x 10 µF bulk; per MAX3232: 0.1 µF (C1) and 3 x 0.47 µF | |
+| C | 100 nF per IC, **inside each chip's socket** (4 inside the CPLD socket); 2 x 10 µF bulk; per MAX3232: 0.1 µF (C1) and 3 x 0.47 µF pump caps | Use open-frame/open-centre sockets and small, low-profile caps that fit under the chip |
 
 ## Logic levels: important
 At 5 V the TL16C750 inputs need **at least 3.5 V for a high** (0.7 x VCC). Every UART input here is
 driven by a CMOS-output part: the CPLD at VCCIO = 5 V (check its VOH in the datasheet), the 74ACT245/244,
 and the MAX3232 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C02 bus and the UARTs.
 
-## Wiring, per UART n (n = 0..7), PLCC-44 (FN) pins
+## Wiring, per UART n (n = 0..3), PLCC-44 (FN) pins
 
 | Pin | Signal | Connect to |
 |---|---|---|
@@ -149,26 +150,26 @@ and the MAX3232 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C0
 | 11 | SIN | MAX3232 n, R1OUT (RXD) |
 | 13 | SOUT | MAX3232 n, T1IN (TXD) |
 | 14, 15 | CS0, CS1 | +5 V |
-| 16 | /CS2 | U9 `cs_n[n]` |
+| 16 | /CS2 | U5 `cs_n[n]` |
 | 17 | /BAUDOUT | pin 10 |
-| 18 | XIN | clock: UARTs 0-3 via R1, UARTs 4-7 via R2 |
+| 18 | XIN | clock, from U7 through R1 (33 Ω) |
 | 19 | XOUT | no connection |
-| 20 | /WR1 | U9 `wr_n` |
+| 20 | /WR1 | U5 `wr_n` |
 | 21 | WR2 | GND |
 | 22 | VSS | GND |
-| 24 | /RD1 | U9 `rd_n` |
+| 24 | /RD1 | U5 `rd_n` |
 | 25 | RD2 | GND |
 | 26 | DDIS | no connection |
 | 27 | /TXRDY | no connection |
 | 28 | /ADS | GND |
-| 29, 30, 31 | A2, A1, A0 | U9 `la[2]`, `la[1]`, `la[0]` |
+| 29, 30, 31 | A2, A1, A0 | U5 `la[2]`, `la[1]`, `la[0]` |
 | 32 | /RXRDY | no connection |
-| 33 | INTRPT | U9 `intrpt[n]` |
-| 35 | /OUT2 | U9 `out2_n[n]` |
+| 33 | INTRPT | U5 `intrpt[n]` |
+| 35 | /OUT2 | U5 `out2_n[n]` |
 | 36 | /RTS | MAX3232 n, T2IN (RTS) |
 | 37 | /DTR | no connection |
 | 38 | /OUT1 | no connection |
-| 39 | MR | U9 `mr` |
+| 39 | MR | U5 `mr` |
 | 40 | /CTS | MAX3232 n, R2OUT (CTS) |
 | 41, 42 | /DSR, /DCD | GND (always on; unused) |
 | 43 | /RI | +5 V (never ringing; unused) |
@@ -177,7 +178,7 @@ and the MAX3232 receivers (about 4.4 V). Don't use LS-TTL parts between the 65C0
 
 This matches TI's reference connection (datasheet Fig. 20).
 
-## CPLD U9 connections
+## CPLD U5 connections
 
 | Signal | Dir | Connect to |
 |---|---|---|
@@ -187,16 +188,16 @@ This matches TI's reference connection (datasheet Fig. 20).
 | `irq_n` | out (low or Z) | 65C02 /IRQ |
 | `rdy` | out (low or Z) | 65C02 RDY |
 | `ld[7:0]` | in/out | local data bus |
-| `buf_oe_n`, `buf_dir` | out | U10 /OE (pin 19), DIR (pin 1) |
-| `la[2:0]`, `rd_n`, `wr_n`, `mr` | out | all 8 UARTs |
-| `cs_n[7:0]` | out | UART n /CS2 |
-| `intrpt[7:0]`, `out2_n[7:0]` | in | UART n INTRPT, /OUT2 |
+| `buf_oe_n`, `buf_dir` | out | U6 /OE (pin 19), DIR (pin 1) |
+| `la[2:0]`, `rd_n`, `wr_n`, `mr` | out | all 4 UARTs |
+| `cs_n[3:0]` | out | UART n /CS2 |
+| `intrpt[3:0]`, `out2_n[3:0]` | in | UART n INTRPT, /OUT2 |
 
-That is 61 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. If you're short of pins,
+That is 49 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. The exact pin numbers are in `eagle/s8glue65_pins.tcl`, generated with the schematic. If you're short of pins,
 `a[15:7]` can be replaced by a single card-select line from your system decoder.
 
 ## Serial connectors
-One 2x3 header per port (J3-J10). Only RXD, TXD, RTS and CTS are used.
+One 2x3 header per port (J3-J6). Only RXD, TXD, RTS and CTS are used.
 
 | Header pin | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|

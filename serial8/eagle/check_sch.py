@@ -53,18 +53,19 @@ for part, d in pad_net.items():
 single = [n for n, v in nets.items() if len(v) < 2]
 if single: err.append("single-connection nets: %s" % single)
 # 5. UART pads vs DESIGN.md wiring table (datasheet SLLS191C)
-for n in range(8):
+NP = sum(1 for d in partds.values() if d == "TL16C750")
+for n in range(NP):
     u = "U%d" % (n + 1); g = pad_net[u]
     exp = {**{str(2 + i): "LD%d" % i for i in range(8)}, "10": "BAUD%d" % n, "17": "BAUD%d" % n,
            "11": "SIN%d" % n, "13": "SOUT%d" % n, "14": "+5V", "15": "+5V", "16": "CS%d_N" % n,
-           "18": "CLK0" if n < 4 else "CLK1", "20": "WR_N", "21": "GND", "22": "GND", "24": "RD_N",
+           "18": "CLK", "20": "WR_N", "21": "GND", "22": "GND", "24": "RD_N",
            "25": "GND", "28": "GND", "29": "LA2", "30": "LA1", "31": "LA0", "33": "INT%d" % n,
            "35": "OUT2_%d_N" % n, "36": "RTS%d_N" % n, "39": "MR",
            "40": "CTS%d_N" % n, "41": "GND", "42": "GND", "43": "+5V", "44": "+5V"}
     if g != exp: err.append("%s wiring differs: %s" % (u, set(g.items()) ^ set(exp.items())))
 # 5b. transceiver + header per port: TXD, RXD, RTS, CTS end to end
-for n in range(8):
-    u, j, x = "U%d" % (n + 1), "J%d" % (3 + n), "U%d" % (12 + n)
+for n in range(NP):
+    u, j, x = "U%d" % (n + 1), "J%d" % (3 + n), "U%d" % (8 + n)
     chain = [((u, "13"), (x, "11")), ((x, "14"), (j, "3")),      # TXD: SOUT -> T1IN, T1OUT -> hdr 3
              ((u, "36"), (x, "10")), ((x, "7"), (j, "2")),       # RTS: /RTS -> T2IN, T2OUT -> hdr 2
              ((j, "1"), (x, "13")), ((x, "12"), (u, "11")),      # RXD: hdr 1 -> R1IN, R1OUT -> SIN
@@ -78,7 +79,8 @@ for n in range(8):
 tcl = dict(re.findall(r"PIN_(\d+) -to (\S+)", open("s8glue65_pins.tcl").read()))
 ports = set()
 for m in re.finditer(r"(input|output|inout)\s+(?:wire|reg)?\s*(\[(\d+):0\])?\s*([\w,\s]+?)(?=,\s*(?://.*)?\n\s*(?:input|output|inout|\))|\s*//|\n\s*\))",
-                     open("../s8glue65.v").read()):
+                     re.sub(r"\[NPORTS-1:0\]", "[%d:0]" % (int(re.search(r"parameter\s+NPORTS\s*=\s*(\d+)", open("../s8glue65.v").read()).group(1)) - 1),
+                            open("../s8glue65.v").read())):
     for nm in m.group(4).split(","):
         nm = nm.strip()
         if not nm: continue
@@ -86,7 +88,7 @@ for m in re.finditer(r"(input|output|inout)\s+(?:wire|reg)?\s*(\[(\d+):0\])?\s*(
         else: ports.add(nm)
 if set(tcl.values()) != ports: err.append("tcl/Verilog port mismatch: %s" % (set(tcl.values()) ^ ports))
 for p, sig in tcl.items():
-    if p not in pad_net["U9"]: err.append("CPLD pin %s (%s) not wired" % (p, sig))
+    if p not in pad_net["U5"]: err.append("CPLD pin %s (%s) not wired" % (p, sig))
 print("segments checked: %d, nets: %d, parts: %d" % (nseg, len(nets), len(partds)))
 print("\n".join(err) if err else "ALL CHECKS PASSED")
 sys.exit(1 if err else 0)

@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="7.7.0">
+<drawing>
+<settings>
+<setting alwaysvectorfont="no"/>
+<setting verticaltext="up"/>
+</settings>
+<grid distance="0.05" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.025" altunitdist="inch" altunit="inch"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="19" name="Unrouted" color="6" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="23" name="tOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="28" name="bValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="29" name="tStop" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="30" name="bStop" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="31" name="tCream" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="32" name="bCream" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="35" name="tGlue" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="36" name="bGlue" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="41" name="tRestrict" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="42" name="bRestrict" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="43" name="vRestrict" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="44" name="Drills" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="46" name="Milling" color="3" fill="1" visible="yes" active="yes"/>
+<layer number="47" name="Measures" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="91" name="Nets" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="92" name="Busses" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="93" name="Pins" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="95" name="Names" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="96" name="Values" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="97" name="Info" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="98" name="Guide" color="6" fill="1" visible="yes" active="yes"/>
+</layers>
+<board>
+<plain>
+<wire x1="0" y1="0" x2="102.87" y2="0" width="0" layer="20"/>
+<wire x1="102.87" y1="0" x2="102.87" y2="100.33" width="0" layer="20"/>
+<wire x1="102.87" y1="100.33" x2="0" y2="100.33" width="0" layer="20"/>
+<wire x1="0" y1="100.33" x2="0" y2="0" width="0" layer="20"/>
+<text x="2" y="98.13" size="1.27" layer="21">echo65 4-port serial</text>
+</plain>
+<libraries>
+<library name="echo65">
+<packages>
+<package name="C-0.2">
+<pad name="1" x="-2.54" y="0" drill="0.8" diameter="1.6"/>
+<pad name="2" x="2.54" y="0" drill="0.8" diameter="1.6"/>
+<wire x1="-3.6" y1="-1.2" x2="3.6" y2="-1.2" width="0.2032" layer="21"/>
+<wire x1="3.6" y1="-1.2" x2="3.6" y2="1.2" width="0.2032" layer="21"/>
+<wire x1="3.6" y1="1.2" x2="-3.6" y2="1.2" width="0.2032" layer="21"/>
+<wire x1="-3.6" y1="1.2" x2="-3.6" y2="-1.2" width="0.2032" layer="21"/>
+<text x="-3.6" y="2.7" size="1.27" layer="25">&gt;NAME</text>
+<text x="-3.6" y="1.2" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="CPOL-RAD-0.1">
+<pad name="+" x="-1.27" y="0" drill="0.8" diameter="1.6" shape="square"/>
+<pad name="-" x="1.27" y="0" drill="0.8" diameter="1.6"/>
+<circle x="0" y="0" radius="2.6" width="0.2" layer="21"/>
+<text x="-2.6" y="4" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.6" y="2.5" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="DIP16">
+<pad name="1" x="-3.81" y="8.89" drill="0.8" diameter="1.6" shape="square"/>
+<pad name="2" x="-3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="3" x="-3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="4" x="-3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="5" x="-3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="6" x="-3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="7" x="-3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="8" x="-3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="9" x="3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="10" x="3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="11" x="3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="12" x="3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="13" x="3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="14" x="3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="15" x="3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="16" x="3.81" y="8.89" drill="0.8" diameter="1.6"/>
+<wire x1="-2.6" y1="-10.49" x2="2.6" y2="-10.49" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="-10.49" x2="2.6" y2="10.49" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="10.49" x2="-2.6" y2="10.49" width="0.2032" layer="21"/>
+<wire x1="-2.6" y1="10.49" x2="-2.6" y2="-10.49" width="0.2032" layer="21"/>
+<wire x1="-1" y1="10.49" x2="0" y2="9.49" width="0.127" layer="21"/>
+<wire x1="0" y1="9.49" x2="1" y2="10.49" width="0.127" layer="21"/>
+<text x="-2.6" y="11.99" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.6" y="10.49" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="DIP20">
+<pad name="1" x="-3.81" y="11.43" drill="0.8" diameter="1.6" shape="square"/>
+<pad name="2" x="-3.81" y="8.89" drill="0.8" diameter="1.6"/>
+<pad name="3" x="-3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="4" x="-3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="5" x="-3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="6" x="-3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="7" x="-3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="8" x="-3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="9" x="-3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="10" x="-3.81" y="-11.43" drill="0.8" diameter="1.6"/>
+<pad name="11" x="3.81" y="-11.43" drill="0.8" diameter="1.6"/>
+<pad name="12" x="3.81" y="-8.89" drill="0.8" diameter="1.6"/>
+<pad name="13" x="3.81" y="-6.35" drill="0.8" diameter="1.6"/>
+<pad name="14" x="3.81" y="-3.81" drill="0.8" diameter="1.6"/>
+<pad name="15" x="3.81" y="-1.27" drill="0.8" diameter="1.6"/>
+<pad name="16" x="3.81" y="1.27" drill="0.8" diameter="1.6"/>
+<pad name="17" x="3.81" y="3.81" drill="0.8" diameter="1.6"/>
+<pad name="18" x="3.81" y="6.35" drill="0.8" diameter="1.6"/>
+<pad name="19" x="3.81" y="8.89" drill="0.8" diameter="1.6"/>
+<pad name="20" x="3.81" y="11.43" drill="0.8" diameter="1.6"/>
+<wire x1="-2.6" y1="-13.03" x2="2.6" y2="-13.03" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="-13.03" x2="2.6" y2="13.03" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="13.03" x2="-2.6" y2="13.03" width="0.2032" layer="21"/>
+<wire x1="-2.6" y1="13.03" x2="-2.6" y2="-13.03" width="0.2032" layer="21"/>
+<wire x1="-1" y1="13.03" x2="0" y2="12.03" width="0.127" layer="21"/>
+<wire x1="0" y1="12.03" x2="1" y2="13.03" width="0.127" layer="21"/>
+<text x="-2.6" y="14.53" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.6" y="13.03" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="HDR2X3">
+<pad name="1" x="-2.54" y="-1.27" drill="1" diameter="1.7" shape="square"/>
+<pad name="2" x="-2.54" y="1.27" drill="1" diameter="1.7"/>
+<pad name="3" x="0" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="4" x="0" y="1.27" drill="1" diameter="1.7"/>
+<pad name="5" x="2.54" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="6" x="2.54" y="1.27" drill="1" diameter="1.7"/>
+<wire x1="-3.81" y1="-2.54" x2="3.81" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="3.81" y1="-2.54" x2="3.81" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="3.81" y1="2.54" x2="-3.81" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="-3.81" y1="2.54" x2="-3.81" y2="-2.54" width="0.2032" layer="21"/>
+<text x="-3.81" y="4.07" size="1.27" layer="25">&gt;NAME</text>
+<text x="-3.81" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="HDR2X40-RA">
+<pad name="1" x="-49.53" y="-1.27" drill="1" diameter="1.7" shape="square"/>
+<pad name="2" x="-49.53" y="1.27" drill="1" diameter="1.7"/>
+<pad name="3" x="-46.99" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="4" x="-46.99" y="1.27" drill="1" diameter="1.7"/>
+<pad name="5" x="-44.45" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="6" x="-44.45" y="1.27" drill="1" diameter="1.7"/>
+<pad name="7" x="-41.91" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="8" x="-41.91" y="1.27" drill="1" diameter="1.7"/>
+<pad name="9" x="-39.37" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="10" x="-39.37" y="1.27" drill="1" diameter="1.7"/>
+<pad name="11" x="-36.83" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="12" x="-36.83" y="1.27" drill="1" diameter="1.7"/>
+<pad name="13" x="-34.29" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="14" x="-34.29" y="1.27" drill="1" diameter="1.7"/>
+<pad name="15" x="-31.75" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="16" x="-31.75" y="1.27" drill="1" diameter="1.7"/>
+<pad name="17" x="-29.21" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="18" x="-29.21" y="1.27" drill="1" diameter="1.7"/>
+<pad name="19" x="-26.67" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="20" x="-26.67" y="1.27" drill="1" diameter="1.7"/>
+<pad name="21" x="-24.13" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="22" x="-24.13" y="1.27" drill="1" diameter="1.7"/>
+<pad name="23" x="-21.59" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="24" x="-21.59" y="1.27" drill="1" diameter="1.7"/>
+<pad name="25" x="-19.05" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="26" x="-19.05" y="1.27" drill="1" diameter="1.7"/>
+<pad name="27" x="-16.51" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="28" x="-16.51" y="1.27" drill="1" diameter="1.7"/>
+<pad name="29" x="-13.97" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="30" x="-13.97" y="1.27" drill="1" diameter="1.7"/>
+<pad name="31" x="-11.43" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="32" x="-11.43" y="1.27" drill="1" diameter="1.7"/>
+<pad name="33" x="-8.89" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="34" x="-8.89" y="1.27" drill="1" diameter="1.7"/>
+<pad name="35" x="-6.35" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="36" x="-6.35" y="1.27" drill="1" diameter="1.7"/>
+<pad name="37" x="-3.81" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="38" x="-3.81" y="1.27" drill="1" diameter="1.7"/>
+<pad name="39" x="-1.27" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="40" x="-1.27" y="1.27" drill="1" diameter="1.7"/>
+<pad name="41" x="1.27" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="42" x="1.27" y="1.27" drill="1" diameter="1.7"/>
+<pad name="43" x="3.81" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="44" x="3.81" y="1.27" drill="1" diameter="1.7"/>
+<pad name="45" x="6.35" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="46" x="6.35" y="1.27" drill="1" diameter="1.7"/>
+<pad name="47" x="8.89" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="48" x="8.89" y="1.27" drill="1" diameter="1.7"/>
+<pad name="49" x="11.43" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="50" x="11.43" y="1.27" drill="1" diameter="1.7"/>
+<pad name="51" x="13.97" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="52" x="13.97" y="1.27" drill="1" diameter="1.7"/>
+<pad name="53" x="16.51" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="54" x="16.51" y="1.27" drill="1" diameter="1.7"/>
+<pad name="55" x="19.05" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="56" x="19.05" y="1.27" drill="1" diameter="1.7"/>
+<pad name="57" x="21.59" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="58" x="21.59" y="1.27" drill="1" diameter="1.7"/>
+<pad name="59" x="24.13" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="60" x="24.13" y="1.27" drill="1" diameter="1.7"/>
+<pad name="61" x="26.67" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="62" x="26.67" y="1.27" drill="1" diameter="1.7"/>
+<pad name="63" x="29.21" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="64" x="29.21" y="1.27" drill="1" diameter="1.7"/>
+<pad name="65" x="31.75" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="66" x="31.75" y="1.27" drill="1" diameter="1.7"/>
+<pad name="67" x="34.29" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="68" x="34.29" y="1.27" drill="1" diameter="1.7"/>
+<pad name="69" x="36.83" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="70" x="36.83" y="1.27" drill="1" diameter="1.7"/>
+<pad name="71" x="39.37" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="72" x="39.37" y="1.27" drill="1" diameter="1.7"/>
+<pad name="73" x="41.91" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="74" x="41.91" y="1.27" drill="1" diameter="1.7"/>
+<pad name="75" x="44.45" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="76" x="44.45" y="1.27" drill="1" diameter="1.7"/>
+<pad name="77" x="46.99" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="78" x="46.99" y="1.27" drill="1" diameter="1.7"/>
+<pad name="79" x="49.53" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="80" x="49.53" y="1.27" drill="1" diameter="1.7"/>
+<wire x1="-50.8" y1="-2.54" x2="50.8" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-2.54" x2="50.8" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="2.54" x2="-50.8" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="2.54" x2="-50.8" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="-4.27" x2="50.8" y2="-4.27" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-4.27" x2="50.8" y2="-6.81" width="0.2032" layer="21"/>
+<wire x1="50.8" y1="-6.81" x2="-50.8" y2="-6.81" width="0.2032" layer="21"/>
+<wire x1="-50.8" y1="-6.81" x2="-50.8" y2="-4.27" width="0.2032" layer="21"/>
+<text x="-50.8" y="4.07" size="1.27" layer="25">&gt;NAME</text>
+<text x="-50.8" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="HDR2X5">
+<pad name="1" x="-5.08" y="-1.27" drill="1" diameter="1.7" shape="square"/>
+<pad name="2" x="-5.08" y="1.27" drill="1" diameter="1.7"/>
+<pad name="3" x="-2.54" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="4" x="-2.54" y="1.27" drill="1" diameter="1.7"/>
+<pad name="5" x="0" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="6" x="0" y="1.27" drill="1" diameter="1.7"/>
+<pad name="7" x="2.54" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="8" x="2.54" y="1.27" drill="1" diameter="1.7"/>
+<pad name="9" x="5.08" y="-1.27" drill="1" diameter="1.7"/>
+<pad name="10" x="5.08" y="1.27" drill="1" diameter="1.7"/>
+<wire x1="-6.35" y1="-2.54" x2="6.35" y2="-2.54" width="0.2032" layer="21"/>
+<wire x1="6.35" y1="-2.54" x2="6.35" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="6.35" y1="2.54" x2="-6.35" y2="2.54" width="0.2032" layer="21"/>
+<wire x1="-6.35" y1="2.54" x2="-6.35" y2="-2.54" width="0.2032" layer="21"/>
+<text x="-6.35" y="4.07" size="1.27" layer="25">&gt;NAME</text>
+<text x="-6.35" y="2.57" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="OSC-DIP14">
+<pad name="1" x="-3.81" y="7.62" drill="0.8" diameter="1.6" shape="square"/>
+<pad name="7" x="-3.81" y="-7.62" drill="0.8" diameter="1.6"/>
+<pad name="8" x="3.81" y="-7.62" drill="0.8" diameter="1.6"/>
+<pad name="14" x="3.81" y="7.62" drill="0.8" diameter="1.6"/>
+<wire x1="-2.6" y1="-9.22" x2="2.6" y2="-9.22" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="-9.22" x2="2.6" y2="9.22" width="0.2032" layer="21"/>
+<wire x1="2.6" y1="9.22" x2="-2.6" y2="9.22" width="0.2032" layer="21"/>
+<wire x1="-2.6" y1="9.22" x2="-2.6" y2="-9.22" width="0.2032" layer="21"/>
+<wire x1="-1" y1="9.22" x2="0" y2="8.22" width="0.127" layer="21"/>
+<wire x1="0" y1="8.22" x2="1" y2="9.22" width="0.127" layer="21"/>
+<text x="-2.6" y="10.72" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.6" y="9.22" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="PLCC44-TH">
+<pad name="1" x="0" y="7.62" drill="0.9" diameter="1.6" shape="square"/>
+<pad name="2" x="-1.27" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="3" x="-2.54" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="4" x="-3.81" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="5" x="-5.08" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="6" x="-6.35" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="7" x="-10.16" y="6.35" drill="0.9" diameter="1.6"/>
+<pad name="8" x="-7.62" y="5.08" drill="0.9" diameter="1.6"/>
+<pad name="9" x="-10.16" y="3.81" drill="0.9" diameter="1.6"/>
+<pad name="10" x="-7.62" y="2.54" drill="0.9" diameter="1.6"/>
+<pad name="11" x="-10.16" y="1.27" drill="0.9" diameter="1.6"/>
+<pad name="12" x="-7.62" y="0" drill="0.9" diameter="1.6"/>
+<pad name="13" x="-10.16" y="-1.27" drill="0.9" diameter="1.6"/>
+<pad name="14" x="-7.62" y="-2.54" drill="0.9" diameter="1.6"/>
+<pad name="15" x="-10.16" y="-3.81" drill="0.9" diameter="1.6"/>
+<pad name="16" x="-7.62" y="-5.08" drill="0.9" diameter="1.6"/>
+<pad name="17" x="-10.16" y="-6.35" drill="0.9" diameter="1.6"/>
+<pad name="18" x="-6.35" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="19" x="-5.08" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="20" x="-3.81" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="21" x="-2.54" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="22" x="-1.27" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="23" x="0" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="24" x="1.27" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="25" x="2.54" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="26" x="3.81" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="27" x="5.08" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="28" x="6.35" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="29" x="10.16" y="-6.35" drill="0.9" diameter="1.6"/>
+<pad name="30" x="7.62" y="-5.08" drill="0.9" diameter="1.6"/>
+<pad name="31" x="10.16" y="-3.81" drill="0.9" diameter="1.6"/>
+<pad name="32" x="7.62" y="-2.54" drill="0.9" diameter="1.6"/>
+<pad name="33" x="10.16" y="-1.27" drill="0.9" diameter="1.6"/>
+<pad name="34" x="7.62" y="0" drill="0.9" diameter="1.6"/>
+<pad name="35" x="10.16" y="1.27" drill="0.9" diameter="1.6"/>
+<pad name="36" x="7.62" y="2.54" drill="0.9" diameter="1.6"/>
+<pad name="37" x="10.16" y="3.81" drill="0.9" diameter="1.6"/>
+<pad name="38" x="7.62" y="5.08" drill="0.9" diameter="1.6"/>
+<pad name="39" x="10.16" y="6.35" drill="0.9" diameter="1.6"/>
+<pad name="40" x="6.35" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="41" x="5.08" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="42" x="3.81" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="43" x="2.54" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="44" x="1.27" y="10.16" drill="0.9" diameter="1.6"/>
+<wire x1="-12.16" y1="-12.16" x2="12.16" y2="-12.16" width="0.2032" layer="21"/>
+<wire x1="12.16" y1="-12.16" x2="12.16" y2="12.16" width="0.2032" layer="21"/>
+<wire x1="12.16" y1="12.16" x2="-12.16" y2="12.16" width="0.2032" layer="21"/>
+<wire x1="-12.16" y1="12.16" x2="-12.16" y2="-12.16" width="0.2032" layer="21"/>
+<wire x1="-1.5" y1="12.16" x2="0" y2="10.66" width="0.127" layer="21"/>
+<wire x1="0" y1="10.66" x2="1.5" y2="12.16" width="0.127" layer="21"/>
+<text x="-12.16" y="13.66" size="1.27" layer="25">&gt;NAME</text>
+<text x="-12.16" y="12.16" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="PLCC84-TH">
+<pad name="1" x="0" y="16.51" drill="0.9" diameter="1.6" shape="square"/>
+<pad name="2" x="-1.27" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="3" x="-2.54" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="4" x="-3.81" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="5" x="-5.08" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="6" x="-6.35" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="7" x="-7.62" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="8" x="-8.89" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="9" x="-10.16" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="10" x="-11.43" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="11" x="-12.7" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="12" x="-16.51" y="12.7" drill="0.9" diameter="1.6"/>
+<pad name="13" x="-13.97" y="11.43" drill="0.9" diameter="1.6"/>
+<pad name="14" x="-16.51" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="15" x="-13.97" y="8.89" drill="0.9" diameter="1.6"/>
+<pad name="16" x="-16.51" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="17" x="-13.97" y="6.35" drill="0.9" diameter="1.6"/>
+<pad name="18" x="-16.51" y="5.08" drill="0.9" diameter="1.6"/>
+<pad name="19" x="-13.97" y="3.81" drill="0.9" diameter="1.6"/>
+<pad name="20" x="-16.51" y="2.54" drill="0.9" diameter="1.6"/>
+<pad name="21" x="-13.97" y="1.27" drill="0.9" diameter="1.6"/>
+<pad name="22" x="-16.51" y="0" drill="0.9" diameter="1.6"/>
+<pad name="23" x="-13.97" y="-1.27" drill="0.9" diameter="1.6"/>
+<pad name="24" x="-16.51" y="-2.54" drill="0.9" diameter="1.6"/>
+<pad name="25" x="-13.97" y="-3.81" drill="0.9" diameter="1.6"/>
+<pad name="26" x="-16.51" y="-5.08" drill="0.9" diameter="1.6"/>
+<pad name="27" x="-13.97" y="-6.35" drill="0.9" diameter="1.6"/>
+<pad name="28" x="-16.51" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="29" x="-13.97" y="-8.89" drill="0.9" diameter="1.6"/>
+<pad name="30" x="-16.51" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="31" x="-13.97" y="-11.43" drill="0.9" diameter="1.6"/>
+<pad name="32" x="-16.51" y="-12.7" drill="0.9" diameter="1.6"/>
+<pad name="33" x="-12.7" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="34" x="-11.43" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="35" x="-10.16" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="36" x="-8.89" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="37" x="-7.62" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="38" x="-6.35" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="39" x="-5.08" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="40" x="-3.81" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="41" x="-2.54" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="42" x="-1.27" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="43" x="0" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="44" x="1.27" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="45" x="2.54" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="46" x="3.81" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="47" x="5.08" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="48" x="6.35" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="49" x="7.62" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="50" x="8.89" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="51" x="10.16" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="52" x="11.43" y="-13.97" drill="0.9" diameter="1.6"/>
+<pad name="53" x="12.7" y="-16.51" drill="0.9" diameter="1.6"/>
+<pad name="54" x="16.51" y="-12.7" drill="0.9" diameter="1.6"/>
+<pad name="55" x="13.97" y="-11.43" drill="0.9" diameter="1.6"/>
+<pad name="56" x="16.51" y="-10.16" drill="0.9" diameter="1.6"/>
+<pad name="57" x="13.97" y="-8.89" drill="0.9" diameter="1.6"/>
+<pad name="58" x="16.51" y="-7.62" drill="0.9" diameter="1.6"/>
+<pad name="59" x="13.97" y="-6.35" drill="0.9" diameter="1.6"/>
+<pad name="60" x="16.51" y="-5.08" drill="0.9" diameter="1.6"/>
+<pad name="61" x="13.97" y="-3.81" drill="0.9" diameter="1.6"/>
+<pad name="62" x="16.51" y="-2.54" drill="0.9" diameter="1.6"/>
+<pad name="63" x="13.97" y="-1.27" drill="0.9" diameter="1.6"/>
+<pad name="64" x="16.51" y="0" drill="0.9" diameter="1.6"/>
+<pad name="65" x="13.97" y="1.27" drill="0.9" diameter="1.6"/>
+<pad name="66" x="16.51" y="2.54" drill="0.9" diameter="1.6"/>
+<pad name="67" x="13.97" y="3.81" drill="0.9" diameter="1.6"/>
+<pad name="68" x="16.51" y="5.08" drill="0.9" diameter="1.6"/>
+<pad name="69" x="13.97" y="6.35" drill="0.9" diameter="1.6"/>
+<pad name="70" x="16.51" y="7.62" drill="0.9" diameter="1.6"/>
+<pad name="71" x="13.97" y="8.89" drill="0.9" diameter="1.6"/>
+<pad name="72" x="16.51" y="10.16" drill="0.9" diameter="1.6"/>
+<pad name="73" x="13.97" y="11.43" drill="0.9" diameter="1.6"/>
+<pad name="74" x="16.51" y="12.7" drill="0.9" diameter="1.6"/>
+<pad name="75" x="12.7" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="76" x="11.43" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="77" x="10.16" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="78" x="8.89" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="79" x="7.62" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="80" x="6.35" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="81" x="5.08" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="82" x="3.81" y="13.97" drill="0.9" diameter="1.6"/>
+<pad name="83" x="2.54" y="16.51" drill="0.9" diameter="1.6"/>
+<pad name="84" x="1.27" y="13.97" drill="0.9" diameter="1.6"/>
+<wire x1="-18.51" y1="-18.51" x2="18.51" y2="-18.51" width="0.2032" layer="21"/>
+<wire x1="18.51" y1="-18.51" x2="18.51" y2="18.51" width="0.2032" layer="21"/>
+<wire x1="18.51" y1="18.51" x2="-18.51" y2="18.51" width="0.2032" layer="21"/>
+<wire x1="-18.51" y1="18.51" x2="-18.51" y2="-18.51" width="0.2032" layer="21"/>
+<wire x1="-1.5" y1="18.51" x2="0" y2="17.01" width="0.127" layer="21"/>
+<wire x1="0" y1="17.01" x2="1.5" y2="18.51" width="0.127" layer="21"/>
+<text x="-18.51" y="20.01" size="1.27" layer="25">&gt;NAME</text>
+<text x="-18.51" y="18.51" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+<package name="R-AXIAL-0.4">
+<pad name="1" x="-5.08" y="0" drill="0.8" diameter="1.6"/>
+<pad name="2" x="5.08" y="0" drill="0.8" diameter="1.6"/>
+<wire x1="-3" y1="-1" x2="3" y2="-1" width="0.2032" layer="21"/>
+<wire x1="3" y1="-1" x2="3" y2="1" width="0.2032" layer="21"/>
+<wire x1="3" y1="1" x2="-3" y2="1" width="0.2032" layer="21"/>
+<wire x1="-3" y1="1" x2="-3" y2="-1" width="0.2032" layer="21"/>
+<text x="-3" y="2.5" size="1.27" layer="25">&gt;NAME</text>
+<text x="-3" y="1" size="1.27" layer="27">&gt;VALUE</text>
+</package>
+</packages>
+</library>
+</libraries>
+<attributes>
+</attributes>
+<variantdefs>
+</variantdefs>
+<classes>
+<class number="0" name="default" width="0" drill="0">
+</class>
+</classes>
+<elements>
+<element name="C1" library="echo65" package="C-0.2" value="100nF" x="13.9" y="64"/>
+<element name="C10" library="echo65" package="C-0.2" value="100nF" x="58" y="34"/>
+<element name="C11" library="echo65" package="C-0.2" value="100nF" x="88" y="34"/>
+<element name="C12" library="echo65" package="C-0.2" value="100nF" x="13.9" y="84"/>
+<element name="C13" library="echo65" package="C-0.2" value="100nF" x="38.9" y="84"/>
+<element name="C14" library="echo65" package="C-0.2" value="100nF" x="63.9" y="84"/>
+<element name="C15" library="echo65" package="C-0.2" value="100nF" x="88.9" y="84"/>
+<element name="C16" library="echo65" package="C-0.2" value="100nF" x="5.6" y="92.5"/>
+<element name="C17" library="echo65" package="C-0.2" value="470nF" x="5.6" y="97.5"/>
+<element name="C18" library="echo65" package="C-0.2" value="470nF" x="22.2" y="92.5"/>
+<element name="C19" library="echo65" package="C-0.2" value="470nF" x="22.2" y="97.5"/>
+<element name="C2" library="echo65" package="C-0.2" value="100nF" x="38.9" y="64"/>
+<element name="C20" library="echo65" package="C-0.2" value="100nF" x="30.6" y="92.5"/>
+<element name="C21" library="echo65" package="C-0.2" value="470nF" x="30.6" y="97.5"/>
+<element name="C22" library="echo65" package="C-0.2" value="470nF" x="47.2" y="92.5"/>
+<element name="C23" library="echo65" package="C-0.2" value="470nF" x="47.2" y="97.5"/>
+<element name="C24" library="echo65" package="C-0.2" value="100nF" x="55.6" y="92.5"/>
+<element name="C25" library="echo65" package="C-0.2" value="470nF" x="55.6" y="97.5"/>
+<element name="C26" library="echo65" package="C-0.2" value="470nF" x="72.2" y="92.5"/>
+<element name="C27" library="echo65" package="C-0.2" value="470nF" x="72.2" y="97.5"/>
+<element name="C28" library="echo65" package="C-0.2" value="100nF" x="80.6" y="92.5"/>
+<element name="C29" library="echo65" package="C-0.2" value="470nF" x="80.6" y="97.5"/>
+<element name="C3" library="echo65" package="C-0.2" value="100nF" x="63.9" y="64"/>
+<element name="C30" library="echo65" package="C-0.2" value="470nF" x="97.2" y="92.5"/>
+<element name="C31" library="echo65" package="C-0.2" value="470nF" x="97.2" y="97.5"/>
+<element name="C32" library="echo65" package="CPOL-RAD-0.1" value="10uF 16V" x="93" y="45.5"/>
+<element name="C33" library="echo65" package="CPOL-RAD-0.1" value="10uF 16V" x="99" y="45.5"/>
+<element name="C4" library="echo65" package="C-0.2" value="100nF" x="88.9" y="64"/>
+<element name="C5" library="echo65" package="C-0.2" value="100nF" x="15.5" y="35.5"/>
+<element name="C6" library="echo65" package="C-0.2" value="100nF" x="27.5" y="35.5"/>
+<element name="C7" library="echo65" package="C-0.2" value="100nF" x="15.5" y="25.5"/>
+<element name="C8" library="echo65" package="C-0.2" value="100nF" x="27.5" y="25.5"/>
+<element name="C9" library="echo65" package="C-0.2" value="100nF" x="58" y="18"/>
+<element name="J1" library="echo65" package="HDR2X40-RA" value="BUS 2x40 RA" x="51.435" y="7"/>
+<element name="J2" library="echo65" package="HDR2X5" value="JTAG (ByteBlaster)" x="88" y="18"/>
+<element name="J3" library="echo65" package="HDR2X3" value="PORT 0" x="13.9" y="96"/>
+<element name="J4" library="echo65" package="HDR2X3" value="PORT 1" x="38.9" y="96"/>
+<element name="J5" library="echo65" package="HDR2X3" value="PORT 2" x="63.9" y="96"/>
+<element name="J6" library="echo65" package="HDR2X3" value="PORT 3" x="88.9" y="96"/>
+<element name="R1" library="echo65" package="R-AXIAL-0.4" value="33R" x="52" y="43"/>
+<element name="R2" library="echo65" package="R-AXIAL-0.4" value="3k3" x="66" y="43"/>
+<element name="R3" library="echo65" package="R-AXIAL-0.4" value="3k3" x="80" y="43"/>
+<element name="R4" library="echo65" package="R-AXIAL-0.4" value="1k" x="52" y="48"/>
+<element name="R5" library="echo65" package="R-AXIAL-0.4" value="1k" x="66" y="48"/>
+<element name="R6" library="echo65" package="R-AXIAL-0.4" value="1k" x="80" y="48"/>
+<element name="U1" library="echo65" package="PLCC44-TH" value="TL16C750FN" x="13.9" y="64"/>
+<element name="U10" library="echo65" package="DIP16" value="MAX3232CPE" x="63.9" y="84" rot="R90"/>
+<element name="U11" library="echo65" package="DIP16" value="MAX3232CPE" x="88.9" y="84" rot="R90"/>
+<element name="U2" library="echo65" package="PLCC44-TH" value="TL16C750FN" x="38.9" y="64"/>
+<element name="U3" library="echo65" package="PLCC44-TH" value="TL16C750FN" x="63.9" y="64"/>
+<element name="U4" library="echo65" package="PLCC44-TH" value="TL16C750FN" x="88.9" y="64"/>
+<element name="U5" library="echo65" package="PLCC84-TH" value="EPM7128SLC84-7" x="21.5" y="30.5"/>
+<element name="U6" library="echo65" package="DIP20" value="74ACT245" x="58" y="18" rot="R90"/>
+<element name="U7" library="echo65" package="DIP20" value="74ACT244" x="58" y="34" rot="R90"/>
+<element name="U8" library="echo65" package="DIP16" value="MAX3232CPE" x="13.9" y="84" rot="R90"/>
+<element name="U9" library="echo65" package="DIP16" value="MAX3232CPE" x="38.9" y="84" rot="R90"/>
+<element name="X1" library="echo65" package="OSC-DIP14" value="14.7456MHz" x="88" y="34" rot="R90"/>
+</elements>
+<signals>
+<signal name="+5V">
+<contactref element="C1" pad="1"/>
+<contactref element="C10" pad="1"/>
+<contactref element="C11" pad="1"/>
+<contactref element="C12" pad="1"/>
+<contactref element="C13" pad="1"/>
+<contactref element="C14" pad="1"/>
+<contactref element="C15" pad="1"/>
+<contactref element="C2" pad="1"/>
+<contactref element="C3" pad="1"/>
+<contactref element="C32" pad="+"/>
+<contactref element="C33" pad="+"/>
+<contactref element="C4" pad="1"/>
+<contactref element="C5" pad="1"/>
+<contactref element="C6" pad="1"/>
+<contactref element="C7" pad="1"/>
+<contactref element="C8" pad="1"/>
+<contactref element="C9" pad="1"/>
+<contactref element="J1" pad="3"/>
+<contactref element="J1" pad="4"/>
+<contactref element="J1" pad="77"/>
+<contactref element="J1" pad="78"/>
+<contactref element="J2" pad="4"/>
+<contactref element="R2" pad="2"/>
+<contactref element="R3" pad="2"/>
+<contactref element="R5" pad="2"/>
+<contactref element="R6" pad="2"/>
+<contactref element="U1" pad="14"/>
+<contactref element="U1" pad="15"/>
+<contactref element="U1" pad="43"/>
+<contactref element="U1" pad="44"/>
+<contactref element="U10" pad="16"/>
+<contactref element="U11" pad="16"/>
+<contactref element="U2" pad="14"/>
+<contactref element="U2" pad="15"/>
+<contactref element="U2" pad="43"/>
+<contactref element="U2" pad="44"/>
+<contactref element="U3" pad="14"/>
+<contactref element="U3" pad="15"/>
+<contactref element="U3" pad="43"/>
+<contactref element="U3" pad="44"/>
+<contactref element="U4" pad="14"/>
+<contactref element="U4" pad="15"/>
+<contactref element="U4" pad="43"/>
+<contactref element="U4" pad="44"/>
+<contactref element="U5" pad="3"/>
+<contactref element="U5" pad="13"/>
+<contactref element="U5" pad="26"/>
+<contactref element="U5" pad="38"/>
+<contactref element="U5" pad="43"/>
+<contactref element="U5" pad="53"/>
+<contactref element="U5" pad="66"/>
+<contactref element="U5" pad="78"/>
+<contactref element="U6" pad="20"/>
+<contactref element="U7" pad="20"/>
+<contactref element="U8" pad="16"/>
+<contactref element="U9" pad="16"/>
+<contactref element="X1" pad="14"/>
+</signal>
+<signal name="A0">
+<contactref element="J1" pad="5"/>
+<contactref element="U5" pad="4"/>
+</signal>
+<signal name="A1">
+<contactref element="J1" pad="6"/>
+<contactref element="U5" pad="5"/>
+</signal>
+<signal name="A10">
+<contactref element="J1" pad="15"/>
+<contactref element="U5" pad="17"/>
+</signal>
+<signal name="A11">
+<contactref element="J1" pad="16"/>
+<contactref element="U5" pad="18"/>
+</signal>
+<signal name="A12">
+<contactref element="J1" pad="17"/>
+<contactref element="U5" pad="20"/>
+</signal>
+<signal name="A13">
+<contactref element="J1" pad="18"/>
+<contactref element="U5" pad="21"/>
+</signal>
+<signal name="A14">
+<contactref element="J1" pad="19"/>
+<contactref element="U5" pad="22"/>
+</signal>
+<signal name="A15">
+<contactref element="J1" pad="20"/>
+<contactref element="U5" pad="24"/>
+</signal>
+<signal name="A2">
+<contactref element="J1" pad="7"/>
+<contactref element="U5" pad="6"/>
+</signal>
+<signal name="A3">
+<contactref element="J1" pad="8"/>
+<contactref element="U5" pad="8"/>
+</signal>
+<signal name="A4">
+<contactref element="J1" pad="9"/>
+<contactref element="U5" pad="9"/>
+</signal>
+<signal name="A5">
+<contactref element="J1" pad="10"/>
+<contactref element="U5" pad="10"/>
+</signal>
+<signal name="A6">
+<contactref element="J1" pad="11"/>
+<contactref element="U5" pad="11"/>
+</signal>
+<signal name="A7">
+<contactref element="J1" pad="12"/>
+<contactref element="U5" pad="12"/>
+</signal>
+<signal name="A8">
+<contactref element="J1" pad="13"/>
+<contactref element="U5" pad="15"/>
+</signal>
+<signal name="A9">
+<contactref element="J1" pad="14"/>
+<contactref element="U5" pad="16"/>
+</signal>
+<signal name="BAUD0">
+<contactref element="U1" pad="10"/>
+<contactref element="U1" pad="17"/>
+</signal>
+<signal name="BAUD1">
+<contactref element="U2" pad="10"/>
+<contactref element="U2" pad="17"/>
+</signal>
+<signal name="BAUD2">
+<contactref element="U3" pad="10"/>
+<contactref element="U3" pad="17"/>
+</signal>
+<signal name="BAUD3">
+<contactref element="U4" pad="10"/>
+<contactref element="U4" pad="17"/>
+</signal>
+<signal name="BUF_DIR">
+<contactref element="U5" pad="40"/>
+<contactref element="U6" pad="1"/>
+</signal>
+<signal name="BUF_OE_N">
+<contactref element="U5" pad="39"/>
+<contactref element="U6" pad="19"/>
+</signal>
+<signal name="C1N_0">
+<contactref element="C16" pad="2"/>
+<contactref element="U8" pad="3"/>
+</signal>
+<signal name="C1N_1">
+<contactref element="C20" pad="2"/>
+<contactref element="U9" pad="3"/>
+</signal>
+<signal name="C1N_2">
+<contactref element="C24" pad="2"/>
+<contactref element="U10" pad="3"/>
+</signal>
+<signal name="C1N_3">
+<contactref element="C28" pad="2"/>
+<contactref element="U11" pad="3"/>
+</signal>
+<signal name="C1P_0">
+<contactref element="C16" pad="1"/>
+<contactref element="U8" pad="1"/>
+</signal>
+<signal name="C1P_1">
+<contactref element="C20" pad="1"/>
+<contactref element="U9" pad="1"/>
+</signal>
+<signal name="C1P_2">
+<contactref element="C24" pad="1"/>
+<contactref element="U10" pad="1"/>
+</signal>
+<signal name="C1P_3">
+<contactref element="C28" pad="1"/>
+<contactref element="U11" pad="1"/>
+</signal>
+<signal name="C2N_0">
+<contactref element="C17" pad="2"/>
+<contactref element="U8" pad="5"/>
+</signal>
+<signal name="C2N_1">
+<contactref element="C21" pad="2"/>
+<contactref element="U9" pad="5"/>
+</signal>
+<signal name="C2N_2">
+<contactref element="C25" pad="2"/>
+<contactref element="U10" pad="5"/>
+</signal>
+<signal name="C2N_3">
+<contactref element="C29" pad="2"/>
+<contactref element="U11" pad="5"/>
+</signal>
+<signal name="C2P_0">
+<contactref element="C17" pad="1"/>
+<contactref element="U8" pad="4"/>
+</signal>
+<signal name="C2P_1">
+<contactref element="C21" pad="1"/>
+<contactref element="U9" pad="4"/>
+</signal>
+<signal name="C2P_2">
+<contactref element="C25" pad="1"/>
+<contactref element="U10" pad="4"/>
+</signal>
+<signal name="C2P_3">
+<contactref element="C29" pad="1"/>
+<contactref element="U11" pad="4"/>
+</signal>
+<signal name="CLK">
+<contactref element="R1" pad="2"/>
+<contactref element="U1" pad="18"/>
+<contactref element="U2" pad="18"/>
+<contactref element="U3" pad="18"/>
+<contactref element="U4" pad="18"/>
+</signal>
+<signal name="CLK_R">
+<contactref element="R1" pad="1"/>
+<contactref element="U7" pad="18"/>
+</signal>
+<signal name="CS0_N">
+<contactref element="U1" pad="16"/>
+<contactref element="U5" pad="50"/>
+</signal>
+<signal name="CS1_N">
+<contactref element="U2" pad="16"/>
+<contactref element="U5" pad="51"/>
+</signal>
+<signal name="CS2_N">
+<contactref element="U3" pad="16"/>
+<contactref element="U5" pad="52"/>
+</signal>
+<signal name="CS3_N">
+<contactref element="U4" pad="16"/>
+<contactref element="U5" pad="54"/>
+</signal>
+<signal name="CTS0_N">
+<contactref element="U1" pad="40"/>
+<contactref element="U8" pad="9"/>
+</signal>
+<signal name="CTS1_N">
+<contactref element="U2" pad="40"/>
+<contactref element="U9" pad="9"/>
+</signal>
+<signal name="CTS2_N">
+<contactref element="U10" pad="9"/>
+<contactref element="U3" pad="40"/>
+</signal>
+<signal name="CTS3_N">
+<contactref element="U11" pad="9"/>
+<contactref element="U4" pad="40"/>
+</signal>
+<signal name="D0">
+<contactref element="J1" pad="21"/>
+<contactref element="U6" pad="2"/>
+</signal>
+<signal name="D1">
+<contactref element="J1" pad="22"/>
+<contactref element="U6" pad="3"/>
+</signal>
+<signal name="D2">
+<contactref element="J1" pad="23"/>
+<contactref element="U6" pad="4"/>
+</signal>
+<signal name="D3">
+<contactref element="J1" pad="24"/>
+<contactref element="U6" pad="5"/>
+</signal>
+<signal name="D4">
+<contactref element="J1" pad="25"/>
+<contactref element="U6" pad="6"/>
+</signal>
+<signal name="D5">
+<contactref element="J1" pad="26"/>
+<contactref element="U6" pad="7"/>
+</signal>
+<signal name="D6">
+<contactref element="J1" pad="27"/>
+<contactref element="U6" pad="8"/>
+</signal>
+<signal name="D7">
+<contactref element="J1" pad="28"/>
+<contactref element="U6" pad="9"/>
+</signal>
+<signal name="GND">
+<contactref element="C1" pad="2"/>
+<contactref element="C10" pad="2"/>
+<contactref element="C11" pad="2"/>
+<contactref element="C12" pad="2"/>
+<contactref element="C13" pad="2"/>
+<contactref element="C14" pad="2"/>
+<contactref element="C15" pad="2"/>
+<contactref element="C18" pad="2"/>
+<contactref element="C19" pad="1"/>
+<contactref element="C2" pad="2"/>
+<contactref element="C22" pad="2"/>
+<contactref element="C23" pad="1"/>
+<contactref element="C26" pad="2"/>
+<contactref element="C27" pad="1"/>
+<contactref element="C3" pad="2"/>
+<contactref element="C30" pad="2"/>
+<contactref element="C31" pad="1"/>
+<contactref element="C32" pad="-"/>
+<contactref element="C33" pad="-"/>
+<contactref element="C4" pad="2"/>
+<contactref element="C5" pad="2"/>
+<contactref element="C6" pad="2"/>
+<contactref element="C7" pad="2"/>
+<contactref element="C8" pad="2"/>
+<contactref element="C9" pad="2"/>
+<contactref element="J1" pad="1"/>
+<contactref element="J1" pad="2"/>
+<contactref element="J1" pad="79"/>
+<contactref element="J1" pad="80"/>
+<contactref element="J2" pad="2"/>
+<contactref element="J2" pad="10"/>
+<contactref element="J3" pad="5"/>
+<contactref element="J3" pad="6"/>
+<contactref element="J4" pad="5"/>
+<contactref element="J4" pad="6"/>
+<contactref element="J5" pad="5"/>
+<contactref element="J5" pad="6"/>
+<contactref element="J6" pad="5"/>
+<contactref element="J6" pad="6"/>
+<contactref element="R4" pad="2"/>
+<contactref element="U1" pad="21"/>
+<contactref element="U1" pad="22"/>
+<contactref element="U1" pad="25"/>
+<contactref element="U1" pad="28"/>
+<contactref element="U1" pad="41"/>
+<contactref element="U1" pad="42"/>
+<contactref element="U10" pad="15"/>
+<contactref element="U11" pad="15"/>
+<contactref element="U2" pad="21"/>
+<contactref element="U2" pad="22"/>
+<contactref element="U2" pad="25"/>
+<contactref element="U2" pad="28"/>
+<contactref element="U2" pad="41"/>
+<contactref element="U2" pad="42"/>
+<contactref element="U3" pad="21"/>
+<contactref element="U3" pad="22"/>
+<contactref element="U3" pad="25"/>
+<contactref element="U3" pad="28"/>
+<contactref element="U3" pad="41"/>
+<contactref element="U3" pad="42"/>
+<contactref element="U4" pad="21"/>
+<contactref element="U4" pad="22"/>
+<contactref element="U4" pad="25"/>
+<contactref element="U4" pad="28"/>
+<contactref element="U4" pad="41"/>
+<contactref element="U4" pad="42"/>
+<contactref element="U5" pad="2"/>
+<contactref element="U5" pad="7"/>
+<contactref element="U5" pad="19"/>
+<contactref element="U5" pad="32"/>
+<contactref element="U5" pad="42"/>
+<contactref element="U5" pad="47"/>
+<contactref element="U5" pad="59"/>
+<contactref element="U5" pad="72"/>
+<contactref element="U5" pad="82"/>
+<contactref element="U5" pad="84"/>
+<contactref element="U6" pad="10"/>
+<contactref element="U7" pad="1"/>
+<contactref element="U7" pad="4"/>
+<contactref element="U7" pad="6"/>
+<contactref element="U7" pad="8"/>
+<contactref element="U7" pad="10"/>
+<contactref element="U7" pad="11"/>
+<contactref element="U7" pad="13"/>
+<contactref element="U7" pad="15"/>
+<contactref element="U7" pad="17"/>
+<contactref element="U7" pad="19"/>
+<contactref element="U8" pad="15"/>
+<contactref element="U9" pad="15"/>
+<contactref element="X1" pad="7"/>
+</signal>
+<signal name="INT0">
+<contactref element="U1" pad="33"/>
+<contactref element="U5" pad="55"/>
+</signal>
+<signal name="INT1">
+<contactref element="U2" pad="33"/>
+<contactref element="U5" pad="56"/>
+</signal>
+<signal name="INT2">
+<contactref element="U3" pad="33"/>
+<contactref element="U5" pad="57"/>
+</signal>
+<signal name="INT3">
+<contactref element="U4" pad="33"/>
+<contactref element="U5" pad="58"/>
+</signal>
+<signal name="IRQ_N">
+<contactref element="J1" pad="32"/>
+<contactref element="R2" pad="1"/>
+<contactref element="U5" pad="27"/>
+</signal>
+<signal name="LA0">
+<contactref element="U1" pad="31"/>
+<contactref element="U2" pad="31"/>
+<contactref element="U3" pad="31"/>
+<contactref element="U4" pad="31"/>
+<contactref element="U5" pad="41"/>
+</signal>
+<signal name="LA1">
+<contactref element="U1" pad="30"/>
+<contactref element="U2" pad="30"/>
+<contactref element="U3" pad="30"/>
+<contactref element="U4" pad="30"/>
+<contactref element="U5" pad="44"/>
+</signal>
+<signal name="LA2">
+<contactref element="U1" pad="29"/>
+<contactref element="U2" pad="29"/>
+<contactref element="U3" pad="29"/>
+<contactref element="U4" pad="29"/>
+<contactref element="U5" pad="45"/>
+</signal>
+<signal name="LD0">
+<contactref element="U1" pad="2"/>
+<contactref element="U2" pad="2"/>
+<contactref element="U3" pad="2"/>
+<contactref element="U4" pad="2"/>
+<contactref element="U5" pad="29"/>
+<contactref element="U6" pad="18"/>
+</signal>
+<signal name="LD1">
+<contactref element="U1" pad="3"/>
+<contactref element="U2" pad="3"/>
+<contactref element="U3" pad="3"/>
+<contactref element="U4" pad="3"/>
+<contactref element="U5" pad="30"/>
+<contactref element="U6" pad="17"/>
+</signal>
+<signal name="LD2">
+<contactref element="U1" pad="4"/>
+<contactref element="U2" pad="4"/>
+<contactref element="U3" pad="4"/>
+<contactref element="U4" pad="4"/>
+<contactref element="U5" pad="31"/>
+<contactref element="U6" pad="16"/>
+</signal>
+<signal name="LD3">
+<contactref element="U1" pad="5"/>
+<contactref element="U2" pad="5"/>
+<contactref element="U3" pad="5"/>
+<contactref element="U4" pad="5"/>
+<contactref element="U5" pad="33"/>
+<contactref element="U6" pad="15"/>
+</signal>
+<signal name="LD4">
+<contactref element="U1" pad="6"/>
+<contactref element="U2" pad="6"/>
+<contactref element="U3" pad="6"/>
+<contactref element="U4" pad="6"/>
+<contactref element="U5" pad="34"/>
+<contactref element="U6" pad="14"/>
+</signal>
+<signal name="LD5">
+<contactref element="U1" pad="7"/>
+<contactref element="U2" pad="7"/>
+<contactref element="U3" pad="7"/>
+<contactref element="U4" pad="7"/>
+<contactref element="U5" pad="35"/>
+<contactref element="U6" pad="13"/>
+</signal>
+<signal name="LD6">
+<contactref element="U1" pad="8"/>
+<contactref element="U2" pad="8"/>
+<contactref element="U3" pad="8"/>
+<contactref element="U4" pad="8"/>
+<contactref element="U5" pad="36"/>
+<contactref element="U6" pad="12"/>
+</signal>
+<signal name="LD7">
+<contactref element="U1" pad="9"/>
+<contactref element="U2" pad="9"/>
+<contactref element="U3" pad="9"/>
+<contactref element="U4" pad="9"/>
+<contactref element="U5" pad="37"/>
+<contactref element="U6" pad="11"/>
+</signal>
+<signal name="MR">
+<contactref element="U1" pad="39"/>
+<contactref element="U2" pad="39"/>
+<contactref element="U3" pad="39"/>
+<contactref element="U4" pad="39"/>
+<contactref element="U5" pad="49"/>
+</signal>
+<signal name="OSC">
+<contactref element="U7" pad="2"/>
+<contactref element="X1" pad="8"/>
+</signal>
+<signal name="OUT2_0_N">
+<contactref element="U1" pad="35"/>
+<contactref element="U5" pad="60"/>
+</signal>
+<signal name="OUT2_1_N">
+<contactref element="U2" pad="35"/>
+<contactref element="U5" pad="61"/>
+</signal>
+<signal name="OUT2_2_N">
+<contactref element="U3" pad="35"/>
+<contactref element="U5" pad="63"/>
+</signal>
+<signal name="OUT2_3_N">
+<contactref element="U4" pad="35"/>
+<contactref element="U5" pad="64"/>
+</signal>
+<signal name="P0_CTS">
+<contactref element="J3" pad="4"/>
+<contactref element="U8" pad="8"/>
+</signal>
+<signal name="P0_RTS">
+<contactref element="J3" pad="2"/>
+<contactref element="U8" pad="7"/>
+</signal>
+<signal name="P0_RXD">
+<contactref element="J3" pad="1"/>
+<contactref element="U8" pad="13"/>
+</signal>
+<signal name="P0_TXD">
+<contactref element="J3" pad="3"/>
+<contactref element="U8" pad="14"/>
+</signal>
+<signal name="P1_CTS">
+<contactref element="J4" pad="4"/>
+<contactref element="U9" pad="8"/>
+</signal>
+<signal name="P1_RTS">
+<contactref element="J4" pad="2"/>
+<contactref element="U9" pad="7"/>
+</signal>
+<signal name="P1_RXD">
+<contactref element="J4" pad="1"/>
+<contactref element="U9" pad="13"/>
+</signal>
+<signal name="P1_TXD">
+<contactref element="J4" pad="3"/>
+<contactref element="U9" pad="14"/>
+</signal>
+<signal name="P2_CTS">
+<contactref element="J5" pad="4"/>
+<contactref element="U10" pad="8"/>
+</signal>
+<signal name="P2_RTS">
+<contactref element="J5" pad="2"/>
+<contactref element="U10" pad="7"/>
+</signal>
+<signal name="P2_RXD">
+<contactref element="J5" pad="1"/>
+<contactref element="U10" pad="13"/>
+</signal>
+<signal name="P2_TXD">
+<contactref element="J5" pad="3"/>
+<contactref element="U10" pad="14"/>
+</signal>
+<signal name="P3_CTS">
+<contactref element="J6" pad="4"/>
+<contactref element="U11" pad="8"/>
+</signal>
+<signal name="P3_RTS">
+<contactref element="J6" pad="2"/>
+<contactref element="U11" pad="7"/>
+</signal>
+<signal name="P3_RXD">
+<contactref element="J6" pad="1"/>
+<contactref element="U11" pad="13"/>
+</signal>
+<signal name="P3_TXD">
+<contactref element="J6" pad="3"/>
+<contactref element="U11" pad="14"/>
+</signal>
+<signal name="PHI2">
+<contactref element="J1" pad="30"/>
+<contactref element="U5" pad="83"/>
+</signal>
+<signal name="RDY">
+<contactref element="J1" pad="33"/>
+<contactref element="R3" pad="1"/>
+<contactref element="U5" pad="28"/>
+</signal>
+<signal name="RD_N">
+<contactref element="U1" pad="24"/>
+<contactref element="U2" pad="24"/>
+<contactref element="U3" pad="24"/>
+<contactref element="U4" pad="24"/>
+<contactref element="U5" pad="46"/>
+</signal>
+<signal name="RES_N">
+<contactref element="J1" pad="31"/>
+<contactref element="U5" pad="1"/>
+</signal>
+<signal name="RTS0_N">
+<contactref element="U1" pad="36"/>
+<contactref element="U8" pad="10"/>
+</signal>
+<signal name="RTS1_N">
+<contactref element="U2" pad="36"/>
+<contactref element="U9" pad="10"/>
+</signal>
+<signal name="RTS2_N">
+<contactref element="U10" pad="10"/>
+<contactref element="U3" pad="36"/>
+</signal>
+<signal name="RTS3_N">
+<contactref element="U11" pad="10"/>
+<contactref element="U4" pad="36"/>
+</signal>
+<signal name="RW">
+<contactref element="J1" pad="29"/>
+<contactref element="U5" pad="25"/>
+</signal>
+<signal name="SIN0">
+<contactref element="U1" pad="11"/>
+<contactref element="U8" pad="12"/>
+</signal>
+<signal name="SIN1">
+<contactref element="U2" pad="11"/>
+<contactref element="U9" pad="12"/>
+</signal>
+<signal name="SIN2">
+<contactref element="U10" pad="12"/>
+<contactref element="U3" pad="11"/>
+</signal>
+<signal name="SIN3">
+<contactref element="U11" pad="12"/>
+<contactref element="U4" pad="11"/>
+</signal>
+<signal name="SOUT0">
+<contactref element="U1" pad="13"/>
+<contactref element="U8" pad="11"/>
+</signal>
+<signal name="SOUT1">
+<contactref element="U2" pad="13"/>
+<contactref element="U9" pad="11"/>
+</signal>
+<signal name="SOUT2">
+<contactref element="U10" pad="11"/>
+<contactref element="U3" pad="13"/>
+</signal>
+<signal name="SOUT3">
+<contactref element="U11" pad="11"/>
+<contactref element="U4" pad="13"/>
+</signal>
+<signal name="TCK">
+<contactref element="J2" pad="1"/>
+<contactref element="R4" pad="1"/>
+<contactref element="U5" pad="62"/>
+</signal>
+<signal name="TDI">
+<contactref element="J2" pad="9"/>
+<contactref element="R6" pad="1"/>
+<contactref element="U5" pad="14"/>
+</signal>
+<signal name="TDO">
+<contactref element="J2" pad="3"/>
+<contactref element="U5" pad="71"/>
+</signal>
+<signal name="TMS">
+<contactref element="J2" pad="5"/>
+<contactref element="R5" pad="1"/>
+<contactref element="U5" pad="23"/>
+</signal>
+<signal name="VN_0">
+<contactref element="C19" pad="2"/>
+<contactref element="U8" pad="6"/>
+</signal>
+<signal name="VN_1">
+<contactref element="C23" pad="2"/>
+<contactref element="U9" pad="6"/>
+</signal>
+<signal name="VN_2">
+<contactref element="C27" pad="2"/>
+<contactref element="U10" pad="6"/>
+</signal>
+<signal name="VN_3">
+<contactref element="C31" pad="2"/>
+<contactref element="U11" pad="6"/>
+</signal>
+<signal name="VP_0">
+<contactref element="C18" pad="1"/>
+<contactref element="U8" pad="2"/>
+</signal>
+<signal name="VP_1">
+<contactref element="C22" pad="1"/>
+<contactref element="U9" pad="2"/>
+</signal>
+<signal name="VP_2">
+<contactref element="C26" pad="1"/>
+<contactref element="U10" pad="2"/>
+</signal>
+<signal name="VP_3">
+<contactref element="C30" pad="1"/>
+<contactref element="U11" pad="2"/>
+</signal>
+<signal name="WR_N">
+<contactref element="U1" pad="20"/>
+<contactref element="U2" pad="20"/>
+<contactref element="U3" pad="20"/>
+<contactref element="U4" pad="20"/>
+<contactref element="U5" pad="48"/>
+</signal>
+</signals>
+</board>
+</drawing>
+</eagle>

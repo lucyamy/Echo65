@@ -1,13 +1,14 @@
 // ============================================================================
-// s8glue65.v - card CPLD for an 8-port serial card (8 x TL16C750) on a
+// s8glue65.v - card CPLD for a 4-port serial card (4 x TL16C750) on a
 //              65C02 bus with PHI2 = 1, 2, 4, 8 or 16 MHz.
 // Target EPM7128SLC84-7 (an EPM7064S also fits). VCCIO = 5 V.
 //
-// Generates /RD, /WR, the card select, the 8 UART /CS2 lines, A2..A0 for the
+// Generates /RD, /WR, the card select, the UART /CS2 lines, A2..A0 for the
 // UARTs, the data-buffer controls, UART reset, a wired-OR /IRQ and RDY.
 //
 // Memory map: 128-byte block at BASE (A15..A7 match)
-//   BASE+$00..$07 UART 0 ... BASE+$38..$3F UART 7
+//   BASE+$00..$07 UART 0 ... BASE+$18..$1F UART 3 (NPORTS = 4)
+//   BASE+$20..$3F unused (no UART answers)
 //   BASE+$40      read: interrupt status, bit n = UART n pending
 //                 (INTRPT high AND that UART's MCR OUT2 bit set)
 //
@@ -30,7 +31,8 @@
 // ============================================================================
 module s8glue65 #(
     parameter [8:0] BASE  = 9'h180,  // A15..A7 -> card at $C000-$C07F
-    parameter       WAITS = 2        // 1..3
+    parameter       WAITS = 2,       // 1..3
+    parameter       NPORTS = 4       // 1..8 UARTs fitted
 )(
     // 65C02 bus
     input  wire [15:0] a,
@@ -46,14 +48,14 @@ module s8glue65 #(
     output reg  [2:0]  la,          // UART A2..A0
     output wire        rd_n,        // UART /RD1 (all 8)
     output wire        wr_n,        // UART /WR1 (all 8)
-    output reg  [7:0]  cs_n,        // UART /CS2
+    output reg  [NPORTS-1:0] cs_n,  // UART /CS2
     output wire        mr,          // UART MR
-    input  wire [7:0]  intrpt,
-    input  wire [7:0]  out2_n
+    input  wire [NPORTS-1:0] intrpt,
+    input  wire [NPORTS-1:0] out2_n
 );
     // combinational decode (valid from about 40 ns into each cycle)
     wire hit    = (a[15:7] == BASE);
-    wire hit_u  = hit & ~a[6];
+    wire hit_u  = hit & ~a[6] & (a[5:3] < NPORTS);
     wire hit_s  = hit & (a[6:0] == 7'h40);
 
     // ---------------- access sequencer (PHI2 fall) ---------------------------
@@ -62,10 +64,10 @@ module s8glue65 #(
     integer i;
     always @(negedge phi2 or negedge res_n)
         if (!res_n) begin
-            cnt <= 2'd0; cs_n <= 8'hFF; la <= 3'd0;
+            cnt <= 2'd0; cs_n <= {NPORTS{1'b1}}; la <= 3'd0;
             sel_u <= 1'b0; sel_s <= 1'b0; rw_q <= 1'b1;
         end else begin
-            for (i = 0; i < 8; i = i + 1)
+            for (i = 0; i < NPORTS; i = i + 1)
                 cs_n[i] <= ~(hit_u & (a[5:3] == i));
             la    <= a[2:0];
             sel_u <= hit_u;
@@ -109,7 +111,7 @@ module s8glue65 #(
     assign buf_dir  = ~rw_q;
 
     // ---------------- interrupts and status ----------------------------------
-    wire [7:0] pend = intrpt & ~out2_n;
+    wire [7:0] pend = {{(8-NPORTS){1'b0}}, intrpt & ~out2_n};
     assign irq_n = (|pend) ? 1'b0 : 1'bz;
     assign ld    = st_on ? pend : 8'bzzzzzzzz;
 

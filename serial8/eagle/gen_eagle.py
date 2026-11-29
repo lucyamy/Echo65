@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-gen_eagle.py - generate the Eagle 7.7 schematic for the echo65 8-port serial card.
+gen_eagle.py - generate the Eagle 7.7 schematic and board for the echo65 4-port serial card.
 
-    python3 gen_eagle.py            -> serial8.sch, s8glue65_pins.tcl, netlist.txt
+    python3 gen_eagle.py  -> serial8.sch, serial8.brd, s8glue65_pins.tcl, netlist.txt, bom.csv
 
 Everything is in tables below, so the bus connector pinout, CPLD pin choice and
 footprints can be changed here and the files regenerated.
@@ -23,6 +23,11 @@ def f(v):
 # =============================================================================
 # 1. EDITABLE TABLES
 # =============================================================================
+
+NPORTS = 4                                     # must match NPORTS in s8glue65.v
+
+# --- board outline (mm). J1 sits on the bottom edge (y = 0). ---
+BOARD_W, BOARD_H = 102.87, 100.33
 
 # --- J1: 2x40 right-angle bus header (101.6 mm). PROVISIONAL pinout - edit when final. ---
 BUS_PINOUT = {
@@ -48,9 +53,9 @@ CPLD_SIGNALS = (
     [("buf_oe_n", "BUF_OE_N"), ("buf_dir", "BUF_DIR")] +
     [("la[%d]" % i, "LA%d" % i) for i in range(3)] +
     [("rd_n", "RD_N"), ("wr_n", "WR_N"), ("mr", "MR")] +
-    [("cs_n[%d]" % i, "CS%d_N" % i) for i in range(8)] +
-    [("intrpt[%d]" % i, "INT%d" % i) for i in range(8)] +
-    [("out2_n[%d]" % i, "OUT2_%d_N" % i) for i in range(8)]
+    [("cs_n[%d]" % i, "CS%d_N" % i) for i in range(NPORTS)] +
+    [("intrpt[%d]" % i, "INT%d" % i) for i in range(NPORTS)] +
+    [("out2_n[%d]" % i, "OUT2_%d_N" % i) for i in range(NPORTS)]
 )
 
 # --- through-hole PLCC socket geometry (CHECK against your socket's drawing) ---
@@ -348,9 +353,21 @@ def cap(sheet, x, y, n1, n2, value="100nF"):
     part(name, "C", value, sheet, x, y, {"1": n1, "2": n2})
     return name
 
+# Reference designators
+UART = ["U%d" % (1 + n) for n in range(NPORTS)]          # U1-U4
+CPLD, BUF, CLKBUF = "U5", "U6", "U7"
+XCVR = ["U%d" % (8 + n) for n in range(NPORTS)]          # U8-U11
+PORTJ = ["J%d" % (3 + n) for n in range(NPORTS)]         # J3-J6
+INSIDE = {}            # decoupling cap -> socket it sits inside on the board
+
+def cap(name, sheet, x, y, n1, n2, value="100nF", inside=None):
+    part(name, "C", value, sheet, x, y, {"1": n1, "2": n2})
+    if inside:
+        INSIDE[name] = inside
+
 # ---------- sheet 1: bus connector, CPLD, data buffer, JTAG ----------
 sheet_titles[1] = "Bus connector, card CPLD, data buffer, JTAG"
-part("J1", "HDR2X40-RA", "BUS 2x40 RA", 1, 25.4, 190.5,
+part("J1", "HDR2X40-RA", "BUS 2x40 RA", 1, 25.4, 165.1,
      {str(p): n for p, n in BUS_PINOUT.items()})
 
 used = set(CPLD_VCC) | set(CPLD_GND) | set(CPLD_JTAG.values()) | {1, 2, 83, 84}
@@ -367,51 +384,46 @@ for p in CPLD_VCC: cconn[cpld_pin_name(p)] = "+5V"
 for p in CPLD_GND: cconn[cpld_pin_name(p)] = "GND"
 for p in CPLD_TIE_GND: cconn[cpld_pin_name(p)] = "GND"
 for k, p in CPLD_JTAG.items(): cconn[cpld_pin_name(p)] = k
-part("U9", "EPM7128SLC84", "EPM7128SLC84-7", 1, 127.0, 190.5, cconn)
+part(CPLD, "EPM7128SLC84", "EPM7128SLC84-7", 1, 127.0, 190.5, cconn)
 
-part("U10", "74ACT245", "74ACT245", 1, 228.6, 228.6,
+part(BUF, "74ACT245", "74ACT245", 1, 228.6, 228.6,
      {"DIR": "BUF_DIR", "!OE": "BUF_OE_N", "VCC": "+5V", "GND": "GND",
       **{"A%d" % i: "D%d" % (i - 1) for i in range(1, 9)},
       **{"B%d" % i: "LD%d" % (i - 1) for i in range(1, 9)}})
 part("J2", "HDR2X5", "JTAG (ByteBlaster)", 1, 228.6, 170.18,
      {"1": "TCK", "2": "GND", "3": "TDO", "4": "+5V", "5": "TMS", "9": "TDI", "10": "GND"})
-part("R5", "R", "1k", 1, 228.6, 149.86, {"1": "TCK", "2": "GND"})
-part("R6", "R", "1k", 1, 228.6, 142.24, {"1": "TMS", "2": "+5V"})
-part("R7", "R", "1k", 1, 228.6, 134.62, {"1": "TDI", "2": "+5V"})
-part("R3", "R", "3k3", 1, 228.6, 121.92, {"1": "IRQ_N", "2": "+5V"})
-part("R4", "R", "3k3", 1, 228.6, 114.3, {"1": "RDY", "2": "+5V"})
+part("R2", "R", "3k3", 1, 228.6, 149.86, {"1": "IRQ_N", "2": "+5V"})
+part("R3", "R", "3k3", 1, 228.6, 142.24, {"1": "RDY", "2": "+5V"})
+part("R4", "R", "1k", 1, 228.6, 134.62, {"1": "TCK", "2": "GND"})
+part("R5", "R", "1k", 1, 228.6, 127.0, {"1": "TMS", "2": "+5V"})
+part("R6", "R", "1k", 1, 228.6, 119.38, {"1": "TDI", "2": "+5V"})
 
 # ---------- sheet 2: clock and decoupling ----------
-sheet_titles[2] = "Clock distribution, decoupling"
+sheet_titles[2] = "Clock, decoupling (each 100nF sits inside its chip's socket)"
 part("X1", "OSC-DIP14", "14.7456MHz", 2, 38.1, 190.5, {"VCC": "+5V", "GND": "GND", "OUT": "OSC"})
-part("U11", "74ACT244", "74ACT244", 2, 101.6, 190.5,
-     {"!1OE": "GND", "1A1": "OSC", "1A2": "OSC", "1A3": "GND", "1A4": "GND",
+part(CLKBUF, "74ACT244", "74ACT244", 2, 101.6, 190.5,
+     {"!1OE": "GND", "1A1": "OSC", "1A2": "GND", "1A3": "GND", "1A4": "GND",
       "!2OE": "GND", "2A1": "GND", "2A2": "GND", "2A3": "GND", "2A4": "GND",
-      "1Y1": "CLKA_R", "1Y2": "CLKB_R", "VCC": "+5V", "GND": "GND"})
-part("R1", "R", "33R", 2, 162.56, 203.2, {"1": "CLKA_R", "2": "CLK0"})
-part("R2", "R", "33R", 2, 162.56, 195.58, {"1": "CLKB_R", "2": "CLK1"})
-# decoupling: UARTs (8), CPLD (4), U10, U11, X1, bulk 2
-dec = ["U%d" % i for i in range(1, 9)] + ["U9"] * 4 + ["U10", "U11", "X1"]
-for i, who in enumerate(dec):
-    c = cap(2, 30.48 + (i % 5) * 30.48, 127.0 - (i // 5) * 15.24, "+5V", "GND")
-    parts[c]["value"] = "100nF"
-    parts[c]["note"] = "near " + who
-part("C100", "CPOL", "10uF 16V", 2, 30.48, 60.96, {"+": "+5V", "-": "GND"})
-part("C101", "CPOL", "10uF 16V", 2, 60.96, 60.96, {"+": "+5V", "-": "GND"})
+      "1Y1": "CLK_R", "VCC": "+5V", "GND": "GND"})
+part("R1", "R", "33R", 2, 162.56, 203.2, {"1": "CLK_R", "2": "CLK"})
+owners = UART + [CPLD] * 4 + [BUF, CLKBUF, "X1"] + XCVR
+for i, who in enumerate(owners):
+    cap("C%d" % (i + 1), 2, 30.48 + (i % 5) * 30.48, 127.0 - (i // 5) * 15.24, "+5V", "GND", inside=who)
+NDEC = len(owners)                                        # C1-C15
+part("C%d" % (NDEC + 4 * NPORTS + 1), "CPOL", "10uF 16V", 2, 30.48, 60.96, {"+": "+5V", "-": "GND"})
+part("C%d" % (NDEC + 4 * NPORTS + 2), "CPOL", "10uF 16V", 2, 60.96, 60.96, {"+": "+5V", "-": "GND"})
 
-# ---------- sheets 3-4: UARTs ----------
-for n in range(8):
-    sh = 3 + n // 4
-    k = n % 4
-    x = 50.8 + (k % 2) * 127.0
-    y = 203.2 - (k // 2) * 101.6
-    sheet_titles[sh] = "UARTs %d-%d (TL16C750)" % (4 * (sh - 3), 4 * (sh - 3) + 3)
-    part("U%d" % (n + 1), "TL16C750", "TL16C750FN", sh, x, y, {
+# ---------- sheet 3: UARTs ----------
+sheet_titles[3] = "UARTs 0-%d (TL16C750)" % (NPORTS - 1)
+for n in range(NPORTS):
+    x = 50.8 + (n % 2) * 127.0
+    y = 203.2 - (n // 2) * 101.6
+    part(UART[n], "TL16C750", "TL16C750FN", 3, x, y, {
         **{"D%d" % i: "LD%d" % i for i in range(8)},
         "A0": "LA0", "A1": "LA1", "A2": "LA2", "!ADS": "GND",
         "CS0": "+5V", "CS1": "+5V", "!CS2": "CS%d_N" % n,
         "!RD1": "RD_N", "RD2": "GND", "!WR1": "WR_N", "WR2": "GND",
-        "MR": "MR", "XIN": "CLK0" if n < 4 else "CLK1",
+        "MR": "MR", "XIN": "CLK",
         "RCLK": "BAUD%d" % n, "!BAUDOUT": "BAUD%d" % n,
         "VCC": "+5V", "VSS": "GND",
         "SIN": "SIN%d" % n, "SOUT": "SOUT%d" % n,
@@ -421,13 +433,12 @@ for n in range(8):
         "INTRPT": "INT%d" % n, "!OUT2": "OUT2_%d_N" % n,
     })
 
-# ---------- sheets 5-6: RS-232 transceivers and port headers ----------
-for n in range(8):
-    sh = 5 + n // 4
-    k = n % 4
-    y = 228.6 - k * 63.5
-    sheet_titles[sh] = "RS-232 ports %d-%d" % (4 * (sh - 5), 4 * (sh - 5) + 3)
-    part("U%d" % (12 + n), "MAX3232", "MAX3232CPE", sh, 63.5, y, {
+# ---------- sheet 4: RS-232 transceivers and port headers ----------
+sheet_titles[4] = "RS-232 ports 0-%d" % (NPORTS - 1)
+PUMP = {}                                                 # port -> its 4 pump caps
+for n in range(NPORTS):
+    y = 228.6 - n * 63.5
+    part(XCVR[n], "MAX3232", "MAX3232CPE", 4, 63.5, y, {
         "T1IN": "SOUT%d" % n, "T2IN": "RTS%d_N" % n,
         "R1OUT": "SIN%d" % n, "R2OUT": "CTS%d_N" % n,
         "VCC": "+5V", "GND": "GND",
@@ -437,15 +448,15 @@ for n in range(8):
         "V+": "VP_%d" % n, "V-": "VN_%d" % n,
     })
     # port header 2x3: 1 RXD, 2 RTS, 3 TXD, 4 CTS, 5 GND, 6 GND
-    part("J%d" % (3 + n), "HDR2X3", "PORT %d" % n, sh, 160.02, y, {
+    part(PORTJ[n], "HDR2X3", "PORT %d" % n, 4, 160.02, y, {
         "1": "P%d_RXD" % n, "2": "P%d_RTS" % n, "3": "P%d_TXD" % n, "4": "P%d_CTS" % n,
         "5": "GND", "6": "GND"})
-    cx = 210.82
-    cap(sh, cx, y + 10.16, "C1P_%d" % n, "C1N_%d" % n, "100nF")
-    cap(sh, cx, y + 2.54, "C2P_%d" % n, "C2N_%d" % n, "470nF")
-    cap(sh, cx, y - 5.08, "VP_%d" % n, "GND", "470nF")
-    cap(sh, cx, y - 12.7, "GND", "VN_%d" % n, "470nF")
-    cap(sh, cx, y - 20.32, "+5V", "GND", "100nF")
+    c0 = NDEC + 1 + 4 * n
+    PUMP[n] = ["C%d" % (c0 + k) for k in range(4)]
+    cap(PUMP[n][0], 4, 210.82, y + 10.16, "C1P_%d" % n, "C1N_%d" % n, "100nF")
+    cap(PUMP[n][1], 4, 210.82, y + 2.54, "C2P_%d" % n, "C2N_%d" % n, "470nF")
+    cap(PUMP[n][2], 4, 210.82, y - 5.08, "VP_%d" % n, "GND", "470nF")
+    cap(PUMP[n][3], 4, 210.82, y - 12.7, "GND", "VN_%d" % n, "470nF")
 
 # =============================================================================
 # 5. WRITE THE .SCH
@@ -483,12 +494,12 @@ def sheet_xml(sh):
             nets.setdefault(net, []).append(seg)
     netxml = "".join('<net name="%s" class="0">\n%s</net>\n' % (escape(n), "".join(s))
                      for n, s in sorted(nets.items()))
-    title = ('<text x="0" y="285" size="3.81" layer="97">echo65 8-port serial card - sheet %d: %s</text>\n'
+    title = ('<text x="0" y="285" size="3.81" layer="97">echo65 4-port serial card - sheet %d: %s</text>\n'
              % (sh, escape(sheet_titles[sh])))
     if sh == 1:
         title += ('<text x="0" y="278" size="2.54" layer="97">J1 PINOUT IS PROVISIONAL - edit BUS_PINOUT in gen_eagle.py</text>\n'
                   '<text x="0" y="273" size="2.54" layer="97">CPLD pins must match s8glue65_pins.tcl (generated together)</text>\n')
-    if sh in (5, 6):
+    if sh == 4:
         title += ('<text x="0" y="278" size="2.54" layer="97">MAX3232 (DIP-16, MAX232 pinout). Only TXD/RXD/RTS/CTS are used.</text>\n')
     return ('<sheet>\n<plain>\n%s</plain>\n<instances>\n%s</instances>\n<busses>\n</busses>\n'
             '<nets>\n%s</nets>\n</sheet>\n' % (title, inst, netxml))
@@ -535,8 +546,11 @@ def write_netlist(path):
             fh.write("%-12s %s\n" % (n, " ".join(sorted(nets[n]))))
     return nets
 
-SOCKETS = [("PLCC-44 through-hole socket", 8, "U1-U8"), ("PLCC-84 through-hole socket", 1, "U9"),
-           ("DIP-20 socket (0.3in)", 2, "U10, U11"), ("DIP-16 socket (0.3in)", 8, "U12-U19"), ("DIP-14 socket / full-size oscillator socket", 1, "X1")]
+SOCKETS = [("PLCC-44 through-hole socket, open centre", NPORTS, "U1-U4"),
+           ("PLCC-84 through-hole socket, open centre", 1, "U5"),
+           ("DIP-20 socket (0.3in), open frame", 2, "U6, U7"),
+           ("DIP-16 socket (0.3in), open frame", NPORTS, "U8-U11"),
+           ("Full-size DIP-14 oscillator socket, open frame", 1, "X1")]
 
 def write_bom(path):
     groups = {}
@@ -552,11 +566,84 @@ def write_bom(path):
             fh.write('%d,"%s",%s,%s,"%s"\n' % (len(refs), val, ds, pk, " ".join(refs)))
         for what, q, refs in SOCKETS:
             fh.write('%d,"%s",socket,-,"%s"\n' % (q, what, refs))
-        fh.write('8,"6-way header cable to DB9 male (see README for wiring)",cable,-,"J3-J10"\n')
+        fh.write('%d,"6-way header cable to DB9 male (see README for wiring)",cable,-,"J3-J6"\n' % NPORTS)
+
+
+# =============================================================================
+# 6. BOARD: outline and first placement (x, y in mm, rotation in degrees)
+#    J1 along the bottom edge; CPLD bottom-left; UARTs in a row across the
+#    middle; each port's MAX3232, header and pump caps in a column above its
+#    UART. Every 100 nF decoupling cap sits INSIDE its chip's socket.
+# =============================================================================
+COLX = [13.9 + 25.0 * n for n in range(NPORTS)]           # port column centres
+PLACE = {
+    "J1": (BOARD_W / 2, 7.0, 0),
+    CPLD: (21.5, 30.5, 0),
+    BUF: (58.0, 18.0, 90),
+    CLKBUF: (58.0, 34.0, 90),
+    "X1": (88.0, 34.0, 90),
+    "J2": (88.0, 18.0, 0),
+    "R1": (52.0, 43.0, 0), "R2": (66.0, 43.0, 0), "R3": (80.0, 43.0, 0),
+    "R4": (52.0, 48.0, 0), "R5": (66.0, 48.0, 0), "R6": (80.0, 48.0, 0),
+    "C%d" % (NDEC + 4 * NPORTS + 1): (93.0, 45.5, 0),
+    "C%d" % (NDEC + 4 * NPORTS + 2): (99.0, 45.5, 0),
+}
+for n in range(NPORTS):
+    cx = COLX[n]
+    PLACE[UART[n]] = (cx, 64.0, 0)
+    PLACE[XCVR[n]] = (cx, 84.0, 90)
+    PLACE[PORTJ[n]] = (cx, 96.0, 0)
+    for k, (dx, y) in enumerate(((-8.3, 92.5), (-8.3, 97.5), (8.3, 92.5), (8.3, 97.5))):
+        PLACE[PUMP[n][k]] = (cx + dx, y, 0)
+# decoupling caps inside their sockets
+_cpld_slots = [(-6.0, 5.0), (6.0, 5.0), (-6.0, -5.0), (6.0, -5.0)]
+for c, who in sorted(INSIDE.items(), key=lambda t: int(t[0][1:])):
+    ox, oy, _ = PLACE[who]
+    if who == CPLD:
+        dx, dy = _cpld_slots.pop(0)
+        PLACE[c] = (ox + dx, oy + dy, 0)
+    else:
+        PLACE[c] = (ox, oy, 0)
+assert set(PLACE) == set(parts), set(PLACE) ^ set(parts)
+
+def write_brd(path):
+    used = sorted({DEV[p["ds"]][1] for p in parts.values()})
+    lib = ('<library name="echo65">\n<packages>\n%s</packages>\n</library>\n'
+           % "".join(packages[u] for u in used))
+    outline = "".join(wire(x1, y1, x2, y2, 20, 0) for x1, y1, x2, y2 in (
+        (0, 0, BOARD_W, 0), (BOARD_W, 0, BOARD_W, BOARD_H),
+        (BOARD_W, BOARD_H, 0, BOARD_H), (0, BOARD_H, 0, 0)))
+    outline += ('<text x="2" y="%s" size="1.27" layer="21">echo65 4-port serial</text>\n' % f(BOARD_H - 2.2))
+    elems = ""
+    for name in sorted(parts):
+        p = parts[name]; x, y, rot = PLACE[name]
+        elems += '<element name="%s" library="echo65" package="%s" value="%s" x="%s" y="%s"%s/>\n' % (
+            name, DEV[p["ds"]][1], escape(p["value"]), f(x), f(y), ' rot="R%d"' % rot if rot else "")
+    sig = {}
+    for name, p in parts.items():
+        pinpad = DEV[p["ds"]][2]
+        for pin, net in p["conn"].items():
+            sig.setdefault(net, []).append((name, pinpad[pin]))
+    sigs = "".join('<signal name="%s">\n%s</signal>\n' % (escape(n), "".join(
+        '<contactref element="%s" pad="%s"/>\n' % (e, pd) for e, pd in sorted(c)))
+        for n, c in sorted(sig.items()))
+    layers = "".join('<layer number="%d" name="%s" color="%d" fill="1" visible="yes" active="yes"/>\n'
+                     % l for l in LAYERS)
+    doc = ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE eagle SYSTEM "eagle.dtd">\n'
+           '<eagle version="7.7.0">\n<drawing>\n<settings>\n<setting alwaysvectorfont="no"/>\n'
+           '<setting verticaltext="up"/>\n</settings>\n'
+           '<grid distance="0.05" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" '
+           'altdistance="0.025" altunitdist="inch" altunit="inch"/>\n<layers>\n%s</layers>\n'
+           '<board>\n<plain>\n%s</plain>\n<libraries>\n%s</libraries>\n<attributes>\n</attributes>\n'
+           '<variantdefs>\n</variantdefs>\n<classes>\n<class number="0" name="default" width="0" drill="0">\n'
+           '</class>\n</classes>\n<elements>\n%s</elements>\n<signals>\n%s</signals>\n</board>\n'
+           '</drawing>\n</eagle>\n' % (layers, outline, lib, elems, sigs))
+    open(path, "w").write(doc)
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     write_sch(os.path.join(here, "serial8.sch"))
+    write_brd(os.path.join(here, "serial8.brd"))
     write_pins(os.path.join(here, "s8glue65_pins.tcl"))
     write_netlist(os.path.join(here, "netlist.txt"))
     write_bom(os.path.join(here, "bom.csv"))

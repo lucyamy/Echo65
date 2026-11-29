@@ -4,7 +4,7 @@ Hardware for a 65C02 system, written in Verilog for Altera MAX 7000S CPLDs (EPM7
 
 | Folder | What it is |
 |---|---|
-| `serial8/` | 8-port RS-232 card for the 65C02 bus: 8 x TL16C750 UARTs plus one card CPLD (`s8glue65.v`). Start with `serial8/DESIGN.md`. Eagle 7.7 schematic in `serial8/eagle/`. The older ISA-bus version is in `serial8/isa/`. |
+| `serial8/` | 4-port RS-232 card for the 65C02 bus: 4 x TL16C750 UARTs plus one card CPLD (`s8glue65.v`), RTS/CTS flow control. Start with `serial8/DESIGN.md`. Eagle 7.7 schematic and board in `serial8/eagle/`. The older 8-port ISA-bus version is in `serial8/isa/`. |
 | `netuart/` | `netuart.v`: a 2 Mbaud UART with 9-bit addressing in one EPM7128S. Works on an RS-485 multidrop bus or with the switch below. |
 | `netswitch/` | `netswitch.v`: a 4-port circuit-switched serial network switch in one EPM7128S. Several can be cascaded as a root plus leaves. Supports multicast and broadcast. |
 
