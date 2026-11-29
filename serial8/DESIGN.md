@@ -146,6 +146,8 @@ later be reprogrammed through JTAG, only in a programmer, which suits a socketed
   Bottom = GND pour. All parts are through-hole, so power and ground pins connect straight to the
   pours through thermal reliefs and need no routing.
 * J1 runs along the **top** edge; the port headers J3-J6 are on the bottom edge.
+* All signals are routed on the inner layers: 8 mil tracks and clearances, 0.4/0.8 mm vias. An exact
+  design-rule check passes.
 * Eagle files, placement and checks: `eagle/README.md`.
 
 ## Logic levels: important

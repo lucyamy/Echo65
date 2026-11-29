@@ -3,7 +3,9 @@
 | File | What it is |
 |---|---|
 | `serial8.sch` | The schematic, 4 sheets. Open it in Eagle 7.7. All symbols and footprints are inside it (library `echo65`), so no other library is needed. |
-| `serial8.brd` | The board: 102.87 x 100.33 mm, 4 layers, +5V and GND pours, and a first placement of every part. No signal tracks yet. |
+| `serial8.brd` | The board: 102.87 x 100.33 mm, 4 layers, +5V and GND pours, every part placed, and **all signals routed** on the inner layers. |
+| `route_board.py` | The autorouter that routed it (inner layers only). |
+| `drc_board.py` | Exact design-rule and connectivity check of the routed board. |
 | `gen_eagle.py` | Generates all the files here. Edit its tables and re-run `python3 gen_eagle.py`. |
 | `check_sch.py` | Re-reads `serial8.sch` and checks it (see below). |
 | `check_brd.py` | Re-reads `serial8.brd` and checks it against the schematic (see below). |
@@ -16,11 +18,33 @@
 ## Opening the board
 1. Open `serial8.sch`, then `serial8.brd`. They are generated together, so Eagle should find them
    consistent, and forward/back annotation works.
-2. Click **RATSNEST** to show the airwires. The board file holds the connections, but not the drawn
-   airwires.
-3. Route the signals on the two inner layers only (Route2 and Route15). In the autorouter dialog,
-   set Top and Bottom to **N/A** so it doesn't put tracks on the power layers.
-4. Click **RATSNEST** again after routing. This also fills the pours.
+2. Click **RATSNEST**. This fills the +5V and GND pours, and should report **no airwires left**:
+   every signal is already routed.
+3. Run Eagle's **DRC**. The board carries matching design rules (below), so it should be clean. If
+   you load your own `.dru` instead, keep at least these values.
+4. If you reroute anything, keep tracks to the inner layers: in the autorouter dialog, set Top and
+   Bottom to **N/A**.
+
+## Routing
+* 120 signal nets, all on the inner layers: about 4000 track segments and 168 vias.
+* Tracks 0.2032 mm (8 mil), clearance 0.2032 mm (8 mil), vias 0.4 mm drill / 0.8 mm pad, copper at
+  least 0.5 mm from the board edge.
+* Power needs no tracks: every +5V pin joins the Top pour and every GND pin joins the Bottom pour.
+* Routed by `route_board.py`, a grid router (0.25 mm grid) with rip-up and reroute. Its tracks
+  stair-step on the grid. They are electrically fine, but you may want to tidy the longer runs in
+  Eagle before ordering.
+* Checked by `drc_board.py`, which measures real distances, not grid cells: smallest clearance
+  0.204 mm, all nets connected with strict end-point joins, no dangling ends, no tracks on the
+  pour layers.
+
+To regenerate everything from scratch:
+
+```
+python3 gen_eagle.py && python3 route_board.py && python3 drc_board.py
+python3 check_sch.py && python3 check_brd.py
+```
+
+Routing takes about 8 minutes.
 
 ## Layer stack (4 layers)
 | Layer | Eagle name | Use |
@@ -30,7 +54,8 @@
 | 15 | Route15 | signals |
 | 16 | Bottom | GND pour over the whole board |
 
-The board's design rules set `layerSetup = (1*(2*15)*16)`. All parts are through-hole, so every +5V
+The board's design rules set `layerSetup = (1*(2*15)*16)`, 8 mil minimum width and clearances,
+0.4 mm minimum drill, 0.5 mm copper-to-edge and 0.2 mm via annular ring, to match the routing. All parts are through-hole, so every +5V
 and GND pin joins its pour through a thermal relief, and no power tracks are needed. If Eagle
 reports problems with the design rules, load your usual `.dru` file and set Layers to
 `(1*(2*15)*16)`.

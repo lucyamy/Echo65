@@ -638,7 +638,7 @@ def write_brd(path):
         for n, c in sorted(sig.items()))
     rules = ('<designrules name="echo65-4layer">\n<description>4 layers: Top +5V pour, Route2 and '
              'Route15 signals, Bottom GND pour</description>\n'
-             '<param name="layerSetup" value="(1*(2*15)*16)"/>\n</designrules>\n')
+             '<param name="layerSetup" value="(1*(2*15)*16)"/>\n<param name="mdWireWire" value="8mil"/>\n<param name="mdWirePad" value="8mil"/>\n<param name="mdWireVia" value="8mil"/>\n<param name="mdPadPad" value="8mil"/>\n<param name="mdPadVia" value="8mil"/>\n<param name="mdViaVia" value="8mil"/>\n<param name="mdCopperDimension" value="0.5mm"/>\n<param name="mdDrill" value="0.25mm"/>\n<param name="msWidth" value="8mil"/>\n<param name="msDrill" value="0.4mm"/>\n<param name="rlMinViaOuter" value="0.2mm"/>\n<param name="rlMinViaInner" value="0.2mm"/>\n</designrules>\n')
     layers = "".join('<layer number="%d" name="%s" color="%d" fill="1" visible="yes" active="yes"/>\n'
                      % l for l in LAYERS)
     doc = ('<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE eagle SYSTEM "eagle.dtd">\n'
