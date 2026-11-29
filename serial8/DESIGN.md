@@ -21,7 +21,7 @@ is in `isa/`.
                                             └─ RDY  (open-drain) to 65C02 RDY
 U1..U8 INTRPT, /OUT2 ───────────> U9 CPLD
 14.7456 MHz osc X1 ──> U11 74ACT244 (2 gates) ──> U1..U8 XIN
-U1..U8 serial pins <──> U12..U19 MAX3243 <──> J1 DB-78 ──> octopus cable to 8 x DB9M
+U1..U8 serial pins <──> U12..U19 MAX3243 <──> J3..J10 2x5 headers ──> IDC cables to DB9M
 ```
 
 ## Memory map (128 bytes; base set by the `BASE` parameter, default $C000)
@@ -122,14 +122,15 @@ that, but don't read LSR immediately after RBR.
 
 | Ref | Part | Notes |
 |---|---|---|
-| U1-U8 | TL16C750FN (PLCC-44, socketed) | not the TL16C750**E**, which has a different pinout |
-| U9 | EPM7128SLC84-7 (or EPM7064SLC84-7) | 22 flip-flops, 61 I/O pins; **VCCIO = 5 V** |
-| U10 | 74ACT245 | data buffer; A = 65C02 bus, B = local bus |
-| U11 | 74ACT244 | clock fan-out (2 gates, one per 4 UARTs); tie unused inputs to GND |
-| U12-U19 | MAX3243 | 3 drivers / 5 receivers per port, 5 V, 250 kbps |
+| U1-U8 | TL16C750FN in through-hole PLCC-44 sockets | not the TL16C750**E**, which has a different pinout |
+| U9 | EPM7128SLC84-7 in a through-hole PLCC-84 socket | 22 flip-flops, 61 I/O pins; **VCCIO = 5 V** |
+| U10 | 74ACT245 (DIP-20, socketed) | data buffer; A = 65C02 bus, B = local bus |
+| U11 | 74ACT244 (DIP-20, socketed) | clock fan-out (2 gates, one per 4 UARTs); tie unused inputs to GND |
+| U12-U19 | MAX3243CDW (SOIC-28) | 3 drivers / 5 receivers per port, 5 V, 250 kbps. The only surface-mount parts: no through-hole part with this driver/receiver mix exists |
 | X1 | 14.7456 MHz 5 V CMOS oscillator | up to 921.6 kbaud. UART max 16 MHz at 5 V; a 16 MHz can gives exactly 1 Mbaud |
-| J1 | DB-78 female | 9 pins per port |
-| J2 | 10-pin JTAG header | CPLD programming |
+| J1 | 2x50 right-angle pin header | bus connector (pinout provisional) |
+| J3-J10 | 2x5 pin headers | one per port, PC COM-header pinout |
+| J2 | 2x5 JTAG header | CPLD programming (ByteBlaster pinout), with 1k pull-ups on TMS/TDI and pull-down on TCK |
 | R1, R2 | 33 Ω | clock series resistors |
 | R3, R4 | 3.3k | /IRQ and RDY pull-ups, only if your system doesn't already have them |
 | C | 100 nF per IC, 2 x 10 µF bulk; MAX3243 pump caps per its datasheet | |
@@ -192,10 +193,12 @@ This matches TI's reference connection (datasheet Fig. 20).
 That is 61 pins; the 84-pin CPLD has 64 usable I/O pins with JTAG enabled. If you're short of pins,
 `a[15:7]` can be replaced by a single card-select line from your system decoder.
 
-## Serial connector
-Use 9 DB-78 pins per port: TX, RX, RTS, CTS, DTR, DSR, DCD, RI, GND. That uses 72 pins; make the
-other 6 extra grounds. Wire the octopus cable to DB9 males in the standard PC pinout:
-1 DCD, 2 RX, 3 TX, 4 DTR, 5 GND, 6 DSR, 7 RTS, 8 CTS, 9 RI.
+## Serial connectors
+One 2x5 header per port (J3-J10), with the standard PC motherboard COM-header pinout, so ordinary
+IDC ribbon cables to DB9 males fit: 1 DCD, 2 DSR, 3 RXD, 4 RTS, 5 TXD, 6 CTS, 7 DTR, 8 RI, 9 GND,
+10 not connected.
+
+The Eagle 7.7 schematic, footprints, parts list and matching Quartus pin assignments are in `eagle/`.
 
 ## Software
 
